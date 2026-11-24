@@ -1,18 +1,33 @@
-# This .gitignore is appropriate for repositories deployed to GitHub Pages and using
-# a Gemfile as specified at https://github.com/github/pages-gem#conventional
+# Dépendances
+node_modules/
 
-# Basic Jekyll gitignores (synchronize to Jekyll.gitignore)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Build
+dist/
+dist-ssr/
+coverage/
 
-# Additional Ruby/bundler ignore for when you run: bundle install
-/vendor
+# Env (garder .env.example)
+.env
+.env.*
+!.env.example
 
-# Specific ignore for GitHub Pages
-# GitHub Pages will always use its own deployed version of pages-gem
-# This means GitHub Pages will NOT use your Gemfile.lock and therefore it is
-# counterproductive to check this file into the repository.
-# Details at https://github.com/github/pages-gem/issues/768
-Gemfile.lock
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+
+# OS
+.DS_Store
+
+# Documents du projet (ne pas versionner)
+*.docx
+*.doc
+*.pdf
+
+# Claude Code (réglages personnels)
+.claude/settings.local.json

@@ -1,0 +1,33 @@
+# Lootopia, frontend
+
+Prototype de chasse au trésor par étapes pour le client Out of Cache (projet fil rouge M2, équipe de 4). Un Organisateur crée et publie une chasse, un Joueur la rejoint, valide les étapes une à une et gagne un badge. Le site web sert aux deux rôles et doit être responsive (360 px) et accessible.
+
+## Dépôts
+
+- lootopia-frontend (ce dépôt) : React + TypeScript (Vite), React Router, TanStack Query. GitHub : RenaissanceLootopia/lootopia-frontend.
+- lootopia-backend : Spring Boot 4, Java 21, PostgreSQL. Son CLAUDE.md contient le contexte complet du projet et la liste des tickets.
+- Une application mobile Expo pour le Joueur viendra plus tard.
+
+## Où trouver quoi
+
+- Cahier des charges : `02-cahier-des-charges.md` dans lootopia-backend, en local seulement (ignoré par git). Source de vérité pour les EF-xxx, RG-xx, ENF-xxx et CR-xx.
+- Décisions d'architecture : `docs/adr/` dans lootopia-backend (bientôt dans Confluence). À lire en priorité : ADR-002 (jetons), ADR-003 (format des erreurs), ADR-004 (stack frontend).
+- Backlog : Jira, projet LOOT sur jasonngueguim.atlassian.net. Les stories front ont le label `frontend` et un titre qui commence par [Front].
+
+## Règles propres au front
+
+- L'URL de l'API vient de `VITE_API_URL`.
+- Un seul client HTTP : il ajoute le jeton d'accès et fait un refresh automatique sur un 401 (ADR-002). Jeton d'accès en mémoire, jeton de rafraîchissement dans le localStorage.
+- Une seule fonction traduit les erreurs RFC 9457 de l'API en messages pour l'utilisateur (DOC-02 §8, ADR-003). Jamais de détail technique affiché.
+- Aucun état de progression gardé côté client : on redemande toujours la participation à l'API (RG-12).
+- Tous les textes visibles sont en français. Chaque champ a un libellé, tout se fait au clavier, pas de défilement horizontal à 360 px.
+- Pas de `dangerouslySetInnerHTML`.
+
+## Conventions
+
+Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/story/SKILL.md`).
+
+- Branche par ticket : `LOOT-xxx-description-courte`. Commit et titre de PR commencent par la clé Jira.
+- Les commits et pull requests sont au nom du développeur, sans aucune mention de Claude (réglé dans `.claude/settings.json`).
+- Jamais de tiret cadratin ni demi-cadratin dans le code, les commits, les PR, Jira ou Confluence.
+- Aucun secret dans le dépôt.
