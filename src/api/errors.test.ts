@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest'
+import { ApiError, getErrorMessage, getFieldErrors, MESSAGES } from './errors'
+
+const http = (status: number, problem: object = {}) =>
+  new ApiError('http', status, { status, ...problem })
+
+describe('getErrorMessage (DOC-02 §8)', () => {
+  it('affiche le message réseau quand le serveur ne répond pas', () => {
+    expect(getErrorMessage(new ApiError('network'))).toBe(
+      'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
+    )
+  })
+
+  it.each([
+    [403, '/errors/forbidden', MESSAGES.forbidden],
+    [404, '/errors/not-found', MESSAGES.notFound],
+    [400, '/errors/validation', MESSAGES.validation],
+    [500, '/errors/internal', MESSAGES.internal],
+  ])('traduit un %i (%s)', (status, type, message) => {
+    expect(getErrorMessage(http(status, { type }))).toBe(message)
+  })
+
+  it('distingue identifiants faux et session expirée pour un 401', () => {
+    const error = http(401, { type: '/errors/unauthenticated' })
+    expect(getErrorMessage(error, { context: 'login' })).toBe('E-mail ou mot de passe incorrect')
+    expect(getErrorMessage(error)).toBe(MESSAGES.sessionExpired)
+  })
+
+  it('affiche le détail en français des 409', () => {
+    const error = http(409, { type: '/errors/conflict', detail: 'Ce pseudo est déjà pris.' })
+    expect(getErrorMessage(error)).toBe('Ce pseudo est déjà pris.')
+  })
+
+  it('indique le délai d’attente des 429', () => {
+    const error = http(429, { type: '/errors/too-many-attempts', retryAfterSeconds: 60 })
+    expect(getErrorMessage(error)).toBe('Trop de tentatives, réessayez dans 1 minute.')
+  })
+
+  it('se rabat sur le code HTTP quand le type manque', () => {
+    expect(getErrorMessage(new ApiError('http', 403))).toBe(MESSAGES.forbidden)
+  })
+
+  it("n'affiche jamais le détail technique d'une erreur inattendue", () => {
+    const error = http(500, { type: '/errors/internal', detail: 'NullPointerException at ...' })
+    expect(getErrorMessage(error)).toBe(MESSAGES.internal)
+    expect(getErrorMessage(new TypeError('x is undefined'))).toBe(MESSAGES.internal)
+  })
+
+  it('donne le message de chaque champ d’un 400', () => {
+    const error = http(400, {
+      type: '/errors/validation',
+      errors: [{ field: 'email', message: "L'e-mail est invalide" }],
+    })
+    expect(getFieldErrors(error)).toEqual({ email: "L'e-mail est invalide" })
+  })
+})
