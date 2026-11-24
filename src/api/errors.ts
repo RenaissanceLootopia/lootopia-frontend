@@ -1,0 +1,97 @@
+/** Corps d'erreur RFC 9457 renvoyé par l'API (ADR-003). */
+export interface ProblemDetail {
+  type?: string
+  title?: string
+  status?: number
+  detail?: string
+  errors?: { field: string; message: string }[]
+  missing?: string[]
+  retryAfterSeconds?: number
+}
+
+export class ApiError extends Error {
+  readonly kind: 'http' | 'network'
+  readonly status?: number
+  readonly problem?: ProblemDetail
+
+  constructor(kind: 'http' | 'network', status?: number, problem?: ProblemDetail) {
+    super(kind === 'network' ? 'Erreur réseau' : `Erreur HTTP ${status}`)
+    this.name = 'ApiError'
+    this.kind = kind
+    this.status = status
+    this.problem = problem
+  }
+}
+
+export const MESSAGES = {
+  network: 'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
+  validation: 'Certains champs ne sont pas valides, corrigez-les puis réessayez.',
+  invalidCredentials: 'E-mail ou mot de passe incorrect',
+  sessionExpired: 'Votre session a expiré, reconnectez-vous.',
+  forbidden: "Vous n'avez pas accès à cette page",
+  notFound: "Cette chasse n'existe pas ou n'est plus disponible",
+  conflict: "L'action n'a pas pu aboutir, rechargez la page puis réessayez.",
+  tooManyAttempts: 'Trop de tentatives, réessayez plus tard.',
+  internal: 'Une erreur est survenue, réessayez plus tard',
+} as const
+
+const TYPE_BY_STATUS: Record<number, string> = {
+  400: '/errors/validation',
+  401: '/errors/unauthenticated',
+  403: '/errors/forbidden',
+  404: '/errors/not-found',
+  409: '/errors/conflict',
+  429: '/errors/too-many-attempts',
+}
+
+function formatDelay(seconds: number): string {
+  if (seconds < 60) return seconds <= 1 ? '1 seconde' : `${seconds} secondes`
+  const minutes = Math.ceil(seconds / 60)
+  return minutes === 1 ? '1 minute' : `${minutes} minutes`
+}
+
+interface ErrorMessageOptions {
+  /** Sur l'écran de connexion, un 401 veut dire identifiants faux et non session expirée. */
+  context?: 'login'
+}
+
+/**
+ * Traduit n'importe quelle erreur en message pour l'utilisateur, d'après DOC-02 §8.
+ * Seul le "detail" des 409 est affiché tel quel : l'API l'écrit en français pour ce cas (ADR-003).
+ */
+export function getErrorMessage(error: unknown, options: ErrorMessageOptions = {}): string {
+  if (!(error instanceof ApiError)) return MESSAGES.internal
+  if (error.kind === 'network') return MESSAGES.network
+
+  const type = error.problem?.type ?? (error.status ? TYPE_BY_STATUS[error.status] : undefined)
+  switch (type) {
+    case '/errors/validation':
+      return MESSAGES.validation
+    case '/errors/unauthenticated':
+      return options.context === 'login' ? MESSAGES.invalidCredentials : MESSAGES.sessionExpired
+    case '/errors/forbidden':
+      return MESSAGES.forbidden
+    case '/errors/not-found':
+      return MESSAGES.notFound
+    case '/errors/conflict':
+      return error.problem?.detail?.trim() || MESSAGES.conflict
+    case '/errors/too-many-attempts': {
+      const seconds = error.problem?.retryAfterSeconds
+      return seconds && seconds > 0
+        ? `Trop de tentatives, réessayez dans ${formatDelay(seconds)}.`
+        : MESSAGES.tooManyAttempts
+    }
+    default:
+      return MESSAGES.internal
+  }
+}
+
+/** Messages par champ d'un 400, pour les afficher sous chaque champ du formulaire. */
+export function getFieldErrors(error: unknown): Record<string, string> {
+  if (!(error instanceof ApiError) || !error.problem?.errors) return {}
+  const fields: Record<string, string> = {}
+  for (const { field, message } of error.problem.errors) {
+    fields[field] ??= message
+  }
+  return fields
+}
