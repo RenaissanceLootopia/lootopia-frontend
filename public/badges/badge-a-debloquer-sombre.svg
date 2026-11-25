@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Badge à débloquer, thème sombre</title>
+  <circle cx="64" cy="58" r="45" fill="#120E0C" stroke="#8E7F75" stroke-width="2" stroke-dasharray="6 5"/>
+  <path id="pictogramme" d="M54 52 V46 A10 10 0 0 1 74 46 V52" fill="none" stroke="#BDAFA5" stroke-width="6" stroke-linecap="round"/>
+  <rect x="48" y="52" width="32" height="24" rx="4" fill="#BDAFA5"/>
+  <path id="ruban" d="M18 92 H98 L112 106 L98 120 H18 Z" fill="#120E0C" stroke="#8E7F75" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

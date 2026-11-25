@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiRequest } from './api/httpClient'
 import { createQueryClient } from './api/queryClient'
 import { session } from './api/session'
-import { ErrorMessage } from './components/ErrorMessage'
+import { ErrorMessage } from './components/ErrorMessage/ErrorMessage'
 import { fakeAccessToken, jsonResponse, renderRoute } from './test/renderRoute'
 
 const fetchMock = vi.fn<typeof fetch>()
