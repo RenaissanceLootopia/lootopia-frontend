@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-12 Confidentialité, maquettes Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <p><a href="index.html">Toutes les maquettes</a></p>
+      <h1>E-12 Confidentialité</h1>
+      <p>
+        Tous, sans connexion. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 : P-01,
+        P-16.
+      </p>
+      <p>
+        Chaque état s'ouvre seul, à la taille exacte de son format, avec son ancre (par exemple
+        <code>e-12-confidentialite.html#e-12-mobile</code>).
+      </p>
+      <ul class="planche__etats">
+        <li><a href="#e-12-mobile">État 1 : page complète, visiteur non connecté (EF-008)</a></li>
+        <li><a href="#e-12-bureau">État 2 : page complète avec sommaire</a></li>
+      </ul>
+    </header>
+    <main>
+      <section class="etat" id="e-12-mobile" aria-labelledby="e-12-mobile-legende">
+        <h2 class="etat__legende" id="e-12-mobile-legende">
+          État 1 : page complète, visiteur non connecté (EF-008) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="140"
+                height="38" /></a
+            ><a class="lien" href="e-01-connexion.html">Se connecter</a>
+          </header>
+          <main class="page">
+            <a class="lien lien-retour" href="e-02-inscription.html"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" /></svg
+              ><span>Retour à l'inscription</span></a
+            >
+            <div class="en-tete-page">
+              <h1>Confidentialité</h1>
+              <p class="intro">
+                Quelles données Lootopia collecte, pourquoi, combien de temps elles sont gardées et
+                comment exercer vos droits.
+              </p>
+              <p class="texte-petit texte-secondaire">Mise à jour le 24 novembre 2026</p>
+            </div>
+            <nav aria-labelledby="sommaire-titre">
+              <h2 id="sommaire-titre" class="texte-petit fort">Sur cette page</h2>
+              <ul class="sommaire">
+                <li><a class="lien" href="#responsable">Responsable du traitement</a></li>
+                <li><a class="lien" href="#donnees">Données collectées</a></li>
+                <li><a class="lien" href="#finalites">Finalités et bases légales</a></li>
+                <li><a class="lien" href="#durees">Durées de conservation</a></li>
+                <li><a class="lien" href="#destinataires">Destinataires</a></li>
+                <li><a class="lien" href="#droits">Vos droits</a></li>
+                <li><a class="lien" href="#reclamation">Réclamation</a></li>
+                <li><a class="lien" href="#cookies">Cookies</a></li>
+                <li><a class="lien" href="#age">Âge minimum</a></li>
+              </ul>
+            </nav>
+            <div class="texte-long">
+              <section id="responsable">
+                <h2>Responsable du traitement</h2>
+                <p>
+                  Lootopia est un prototype réalisé par une équipe projet de quatre étudiants. Pour
+                  toute question sur vos données, écrivez à
+                  <a class="lien" href="mailto:confidentialite@lootopia.example"
+                    >confidentialite@lootopia.example</a
+                  >.
+                </p>
+              </section>
+              <section id="donnees">
+                <h2>Données collectées</h2>
+                <ul>
+                  <li>Votre adresse e-mail, qui sert d'identifiant de connexion.</li>
+                  <li>
+                    Votre pseudo, affiché dans le jeu et dans le suivi des chasses que vous
+                    rejoignez.
+                  </li>
+                  <li>
+                    Votre mot de passe, jamais conservé en clair : seule une empreinte est gardée,
+                    qui ne permet pas de le retrouver.
+                  </li>
+                  <li>La date à laquelle vous avez accepté les conditions d'utilisation.</li>
+                  <li>
+                    Votre progression, vos tentatives (juste ou fausse, sans le texte saisi) et vos
+                    badges.
+                  </li>
+                  <li>Les événements de sécurité : connexions, accès refusés, sans adresse IP.</li>
+                </ul>
+                <p>
+                  <span class="fort">Nous ne collectons pas</span> : nom, prénom, date de naissance,
+                  position, texte de vos réponses, appareil utilisé.
+                </p>
+              </section>
+              <section id="finalites">
+                <h2>Finalités et bases légales</h2>
+                <div class="tableau-conteneur">
+                  <table class="tableau tableau--compact">
+                    <thead>
+                      <tr>
+                        <th scope="col">Pourquoi</th>
+                        <th scope="col">Base légale</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Créer votre compte et vous faire jouer</td>
+                        <td>Exécution du contrat (RGPD, art. 6.1.b)</td>
+                      </tr>
+                      <tr>
+                        <td>Sécuriser le service (journal des événements)</td>
+                        <td>Intérêt légitime (art. 6.1.f)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  La case cochée à l'inscription vaut acceptation des conditions d'utilisation.
+                  Aucun consentement n'est demandé, car aucune donnée n'est utilisée en dehors du
+                  service.
+                </p>
+              </section>
+              <section id="durees">
+                <h2>Durées de conservation</h2>
+                <div class="tableau-conteneur">
+                  <table class="tableau tableau--compact">
+                    <thead>
+                      <tr>
+                        <th scope="col">Donnée</th>
+                        <th scope="col">Durée</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          Compte : e-mail, pseudo, empreinte du mot de passe, date d'acceptation
+                        </td>
+                        <td>Jusqu'à la suppression du compte</td>
+                      </tr>
+                      <tr>
+                        <td>Progression, tentatives et badges</td>
+                        <td>Rendus anonymes à la suppression du compte</td>
+                      </tr>
+                      <tr>
+                        <td>Événements de sécurité</td>
+                        <td>6 mois</td>
+                      </tr>
+                      <tr>
+                        <td>Session de connexion</td>
+                        <td>7 jours au plus</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section id="destinataires">
+                <h2>Destinataires</h2>
+                <p>
+                  L'équipe projet, et les hébergeurs techniques du site, de l'API et de la base de
+                  données, qui n'utilisent pas vos données pour leur propre compte.
+                </p>
+              </section>
+              <section id="droits">
+                <h2>Vos droits</h2>
+                <ul>
+                  <li>
+                    <span class="fort">Accès</span> : votre profil et «&nbsp;Mon espace&nbsp;», ou
+                    sur demande par e-mail.
+                  </li>
+                  <li>
+                    <span class="fort">Rectification</span> : modifiez votre pseudo dans votre
+                    profil ; pour l'e-mail, écrivez-nous.
+                  </li>
+                  <li>
+                    <span class="fort">Effacement</span> : bouton «&nbsp;Supprimer mon compte&nbsp;»
+                    dans votre profil, ou demande par e-mail depuis l'adresse de votre compte.
+                  </li>
+                  <li><span class="fort">Portabilité</span> : sur demande par e-mail.</li>
+                </ul>
+                <p>
+                  Écrivez à
+                  <a class="lien" href="mailto:confidentialite@lootopia.example"
+                    >confidentialite@lootopia.example</a
+                  >. Nous répondons dans un délai d'un mois.
+                </p>
+              </section>
+              <section id="reclamation">
+                <h2>Réclamation</h2>
+                <p>
+                  Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL
+                  (<a class="lien" href="#">cnil.fr</a>).
+                </p>
+              </section>
+              <section id="cookies">
+                <h2>Cookies</h2>
+                <p>
+                  Un seul cookie, <code>lootopia_refresh</code>, strictement nécessaire pour rester
+                  connecté. Il ne demande pas de consentement. Aucun traceur de mesure d'audience ni
+                  de publicité.
+                </p>
+              </section>
+              <section id="age">
+                <h2>Âge minimum</h2>
+                <p>Lootopia est réservé aux personnes de 15 ans ou plus.</p>
+              </section>
+            </div>
+          </main>
+          <footer class="pied"><span>Lootopia, chasses au trésor par étapes</span></footer>
+        </div>
+      </section>
+      <section class="etat" id="e-12-bureau" aria-labelledby="e-12-bureau-legende">
+        <h2 class="etat__legende" id="e-12-bureau-legende">
+          État 2 : page complète avec sommaire (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44" /></a
+            ><span class="entete__nav"></span>
+            <div class="entete__compte">
+              <a class="lien" href="e-01-connexion.html">Se connecter</a
+              ><a class="bouton bouton--secondaire bouton--compact" href="e-02-inscription.html"
+                ><span>Créer un compte</span></a
+              >
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page">
+              <h1>Confidentialité</h1>
+              <p class="intro">
+                Quelles données Lootopia collecte, pourquoi, combien de temps elles sont gardées et
+                comment exercer vos droits.
+              </p>
+              <p class="texte-petit texte-secondaire">Mise à jour le 24 novembre 2026</p>
+            </div>
+            <div class="mise-en-page-doc">
+              <div class="panneau--collant">
+                <nav aria-labelledby="sommaire-titre">
+                  <h2 id="sommaire-titre" class="texte-petit fort">Sur cette page</h2>
+                  <ul class="sommaire">
+                    <li>
+                      <a class="lien" href="#responsable" aria-current="true"
+                        >Responsable du traitement</a
+                      >
+                    </li>
+                    <li><a class="lien" href="#donnees">Données collectées</a></li>
+                    <li><a class="lien" href="#finalites">Finalités et bases légales</a></li>
+                    <li><a class="lien" href="#durees">Durées de conservation</a></li>
+                    <li><a class="lien" href="#destinataires">Destinataires</a></li>
+                    <li><a class="lien" href="#droits">Vos droits</a></li>
+                    <li><a class="lien" href="#reclamation">Réclamation</a></li>
+                    <li><a class="lien" href="#cookies">Cookies</a></li>
+                    <li><a class="lien" href="#age">Âge minimum</a></li>
+                  </ul>
+                </nav>
+              </div>
+              <div class="texte-long">
+                <section id="responsable">
+                  <h2>Responsable du traitement</h2>
+                  <p>
+                    Lootopia est un prototype réalisé par une équipe projet de quatre étudiants.
+                    Pour toute question sur vos données, écrivez à
+                    <a class="lien" href="mailto:confidentialite@lootopia.example"
+                      >confidentialite@lootopia.example</a
+                    >.
+                  </p>
+                </section>
+                <section id="donnees">
+                  <h2>Données collectées</h2>
+                  <ul>
+                    <li>Votre adresse e-mail, qui sert d'identifiant de connexion.</li>
+                    <li>
+                      Votre pseudo, affiché dans le jeu et dans le suivi des chasses que vous
+                      rejoignez.
+                    </li>
+                    <li>
+                      Votre mot de passe, jamais conservé en clair : seule une empreinte est gardée,
+                      qui ne permet pas de le retrouver.
+                    </li>
+                    <li>La date à laquelle vous avez accepté les conditions d'utilisation.</li>
+                    <li>
+                      Votre progression, vos tentatives (juste ou fausse, sans le texte saisi) et
+                      vos badges.
+                    </li>
+                    <li>
+                      Les événements de sécurité : connexions, accès refusés, sans adresse IP.
+                    </li>
+                  </ul>
+                  <p>
+                    <span class="fort">Nous ne collectons pas</span> : nom, prénom, date de
+                    naissance, position, texte de vos réponses, appareil utilisé.
+                  </p>
+                </section>
+                <section id="finalites">
+                  <h2>Finalités et bases légales</h2>
+                  <div class="tableau-conteneur">
+                    <table class="tableau tableau--compact">
+                      <thead>
+                        <tr>
+                          <th scope="col">Pourquoi</th>
+                          <th scope="col">Base légale</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Créer votre compte et vous faire jouer</td>
+                          <td>Exécution du contrat (RGPD, art. 6.1.b)</td>
+                        </tr>
+                        <tr>
+                          <td>Sécuriser le service (journal des événements)</td>
+                          <td>Intérêt légitime (art. 6.1.f)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    La case cochée à l'inscription vaut acceptation des conditions d'utilisation.
+                    Aucun consentement n'est demandé, car aucune donnée n'est utilisée en dehors du
+                    service.
+                  </p>
+                </section>
+                <section id="durees">
+                  <h2>Durées de conservation</h2>
+                  <div class="tableau-conteneur">
+                    <table class="tableau tableau--compact">
+                      <thead>
+                        <tr>
+                          <th scope="col">Donnée</th>
+                          <th scope="col">Durée</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            Compte : e-mail, pseudo, empreinte du mot de passe, date d'acceptation
+                          </td>
+                          <td>Jusqu'à la suppression du compte</td>
+                        </tr>
+                        <tr>
+                          <td>Progression, tentatives et badges</td>
+                          <td>Rendus anonymes à la suppression du compte</td>
+                        </tr>
+                        <tr>
+                          <td>Événements de sécurité</td>
+                          <td>6 mois</td>
+                        </tr>
+                        <tr>
+                          <td>Session de connexion</td>
+                          <td>7 jours au plus</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <section id="destinataires">
+                  <h2>Destinataires</h2>
+                  <p>
+                    L'équipe projet, et les hébergeurs techniques du site, de l'API et de la base de
+                    données, qui n'utilisent pas vos données pour leur propre compte.
+                  </p>
+                </section>
+                <section id="droits">
+                  <h2>Vos droits</h2>
+                  <ul>
+                    <li>
+                      <span class="fort">Accès</span> : votre profil et «&nbsp;Mon espace&nbsp;», ou
+                      sur demande par e-mail.
+                    </li>
+                    <li>
+                      <span class="fort">Rectification</span> : modifiez votre pseudo dans votre
+                      profil ; pour l'e-mail, écrivez-nous.
+                    </li>
+                    <li>
+                      <span class="fort">Effacement</span> : bouton «&nbsp;Supprimer mon
+                      compte&nbsp;» dans votre profil, ou demande par e-mail depuis l'adresse de
+                      votre compte.
+                    </li>
+                    <li><span class="fort">Portabilité</span> : sur demande par e-mail.</li>
+                  </ul>
+                  <p>
+                    Écrivez à
+                    <a class="lien" href="mailto:confidentialite@lootopia.example"
+                      >confidentialite@lootopia.example</a
+                    >. Nous répondons dans un délai d'un mois.
+                  </p>
+                </section>
+                <section id="reclamation">
+                  <h2>Réclamation</h2>
+                  <p>
+                    Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL
+                    (<a class="lien" href="#">cnil.fr</a>).
+                  </p>
+                </section>
+                <section id="cookies">
+                  <h2>Cookies</h2>
+                  <p>
+                    Un seul cookie, <code>lootopia_refresh</code>, strictement nécessaire pour
+                    rester connecté. Il ne demande pas de consentement. Aucun traceur de mesure
+                    d'audience ni de publicité.
+                  </p>
+                </section>
+                <section id="age">
+                  <h2>Âge minimum</h2>
+                  <p>Lootopia est réservé aux personnes de 15 ans ou plus.</p>
+                </section>
+              </div>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

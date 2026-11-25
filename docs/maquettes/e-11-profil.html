@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-11 Profil, maquettes Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <p><a href="index.html">Toutes les maquettes</a></p>
+      <h1>E-11 Profil</h1>
+      <p>
+        Joueur et Organisateur. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 :
+        P-02 (déconnexion), P-16.
+      </p>
+      <p>
+        Chaque état s'ouvre seul, à la taille exacte de son format, avec son ancre (par exemple
+        <code>e-11-profil.html#e-11-profil</code>).
+      </p>
+      <ul class="planche__etats">
+        <li><a href="#e-11-profil">État 1 : profil Joueur</a></li>
+        <li><a href="#e-11-pseudo-pris">État 2 : pseudo déjà utilisé (409)</a></li>
+        <li>
+          <a href="#e-11-suppression"
+            >État 3 : confirmation de suppression du compte (P-16 étape 1)</a
+          >
+        </li>
+        <li>
+          <a href="#e-11-mdp-faux"
+            >État 4 : mot de passe faux, rien n'est supprimé (401, P-16 L-01)</a
+          >
+        </li>
+        <li><a href="#e-11-bureau">État 5 : profil Organisateur, pseudo enregistré</a></li>
+      </ul>
+    </header>
+    <main>
+      <section class="etat" id="e-11-profil" aria-labelledby="e-11-profil-legende">
+        <h2 class="etat__legende" id="e-11-profil-legende">
+          État 1 : profil Joueur (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="140"
+                height="38"
+            /></a>
+          </header>
+          <main class="page">
+            <div class="en-tete-page"><h1>Mon profil</h1></div>
+            <section class="carte" aria-labelledby="p-infos">
+              <h2 id="p-infos">Informations</h2>
+              <dl class="liste-infos">
+                <dt>E-mail</dt>
+                <dd>camille@exemple.fr</dd>
+                <dt>Rôle</dt>
+                <dd>Joueur</dd>
+              </dl>
+              <form class="formulaire" novalidate>
+                <div class="champ">
+                  <label class="champ__libelle" for="p-pseudo">Pseudo</label>
+                  <p class="champ__aide" id="p-pseudo-aide">
+                    3 à 20 caractères : lettres, chiffres, _ ou -.
+                  </p>
+                  <input
+                    class="champ__saisie"
+                    id="p-pseudo"
+                    type="text"
+                    value="camille_rando"
+                    aria-describedby="p-pseudo-aide"
+                    autocomplete="username"
+                  />
+                </div>
+                <div class="groupe-boutons">
+                  <button class="bouton bouton--secondaire" type="submit">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                      />
+                      <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                      <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                    ><span>Enregistrer le pseudo</span>
+                  </button>
+                </div>
+              </form>
+              <p class="texte-petit texte-secondaire">
+                Le rôle est choisi à l'inscription et ne peut pas être modifié. Pour changer
+                d'adresse e-mail, écrivez-nous (voir
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>).
+              </p>
+            </section>
+            <section class="carte" aria-labelledby="p-app">
+              <h2 id="p-app">Apparence</h2>
+              <fieldset class="choix">
+                <legend>Thème d'affichage</legend>
+                <div class="segment">
+                  <label class="segment__option segment__option--choisi" for="theme-0"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="theme"
+                      id="theme-0"
+                      checked
+                    /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect width="20" height="14" x="2" y="3" rx="2" />
+                      <line x1="8" x2="16" y1="21" y2="21" />
+                      <line x1="12" x2="12" y1="17" y2="21" /></svg
+                    ><span>Système</span></label
+                  ><label class="segment__option" for="theme-1"
+                    ><input class="visuellement-cache" type="radio" name="theme" id="theme-1" /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2" />
+                      <path d="M12 20v2" />
+                      <path d="m4.93 4.93 1.41 1.41" />
+                      <path d="m17.66 17.66 1.41 1.41" />
+                      <path d="M2 12h2" />
+                      <path d="M20 12h2" />
+                      <path d="m6.34 17.66-1.41 1.41" />
+                      <path d="m19.07 4.93-1.41 1.41" /></svg
+                    ><span>Clair</span></label
+                  ><label class="segment__option" for="theme-2"
+                    ><input class="visuellement-cache" type="radio" name="theme" id="theme-2" /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                      /></svg
+                    ><span>Sombre</span></label
+                  >
+                </div>
+                <p class="champ__aide">
+                  «&nbsp;Système&nbsp;» suit le réglage de votre appareil. Votre choix est mémorisé
+                  sur ce navigateur.
+                </p>
+              </fieldset>
+            </section>
+            <section class="carte" aria-labelledby="p-session">
+              <h2 id="p-session">Session</h2>
+              <p class="texte-secondaire">Vous serez déconnecté de ce navigateur.</p>
+              <div class="groupe-boutons">
+                <button class="bouton bouton--secondaire" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                  ><span>Se déconnecter</span>
+                </button>
+              </div>
+            </section>
+            <section class="carte zone-danger" aria-labelledby="p-danger">
+              <h2 id="p-danger">Supprimer mon compte</h2>
+              <p>
+                Votre e-mail, votre pseudo et votre mot de passe sont effacés. Vos participations
+                sont conservées sans lien avec vous et apparaissent comme «&nbsp;Joueur
+                supprimé&nbsp;» dans le suivi des organisateurs.
+              </p>
+              <div class="groupe-boutons">
+                <a class="bouton bouton--danger" href="#e-11-suppression"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+                  ><span>Supprimer mon compte</span></a
+                >
+              </div>
+            </section>
+          </main>
+          <nav class="nav-onglets" aria-label="Navigation principale">
+            <a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+              ><span>Catalogue</span></a
+            ><a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                />
+                <circle cx="12" cy="8" r="6" /></svg
+              ><span>Mon espace</span></a
+            ><a class="nav-onglets__lien" href="#" aria-current="page"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" /></svg
+              ><span>Profil</span></a
+            >
+          </nav>
+        </div>
+      </section>
+      <section class="etat" id="e-11-pseudo-pris" aria-labelledby="e-11-pseudo-pris-legende">
+        <h2 class="etat__legende" id="e-11-pseudo-pris-legende">
+          État 2 : pseudo déjà utilisé (409) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="140"
+                height="38"
+            /></a>
+          </header>
+          <main class="page">
+            <div class="en-tete-page"><h1>Mon profil</h1></div>
+            <section class="carte" aria-labelledby="p-infos">
+              <h2 id="p-infos">Informations</h2>
+              <dl class="liste-infos">
+                <dt>E-mail</dt>
+                <dd>camille@exemple.fr</dd>
+                <dt>Rôle</dt>
+                <dd>Joueur</dd>
+              </dl>
+              <form class="formulaire" novalidate>
+                <div class="champ champ--erreur">
+                  <label class="champ__libelle" for="p-pseudo">Pseudo</label>
+                  <p class="champ__aide" id="p-pseudo-aide">
+                    3 à 20 caractères : lettres, chiffres, _ ou -.
+                  </p>
+                  <input
+                    class="champ__saisie"
+                    id="p-pseudo"
+                    type="text"
+                    value="marius13"
+                    aria-describedby="p-pseudo-aide p-pseudo-erreur"
+                    aria-invalid="true"
+                    autocomplete="username"
+                  />
+                  <p class="champ__erreur" id="p-pseudo-erreur">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m15 9-6 6" />
+                      <path d="m9 9 6 6" /></svg
+                    ><span>Ce pseudo est déjà utilisé</span>
+                  </p>
+                </div>
+                <div class="groupe-boutons">
+                  <button class="bouton bouton--secondaire" type="submit">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                      />
+                      <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                      <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                    ><span>Enregistrer le pseudo</span>
+                  </button>
+                </div>
+              </form>
+              <p class="texte-petit texte-secondaire">
+                Le rôle est choisi à l'inscription et ne peut pas être modifié. Pour changer
+                d'adresse e-mail, écrivez-nous (voir
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>).
+              </p>
+            </section>
+            <section class="carte" aria-labelledby="p-app">
+              <h2 id="p-app">Apparence</h2>
+              <fieldset class="choix">
+                <legend>Thème d'affichage</legend>
+                <div class="segment">
+                  <label class="segment__option segment__option--choisi" for="theme-0"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="theme"
+                      id="theme-0"
+                      checked
+                    /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect width="20" height="14" x="2" y="3" rx="2" />
+                      <line x1="8" x2="16" y1="21" y2="21" />
+                      <line x1="12" x2="12" y1="17" y2="21" /></svg
+                    ><span>Système</span></label
+                  ><label class="segment__option" for="theme-1"
+                    ><input class="visuellement-cache" type="radio" name="theme" id="theme-1" /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2" />
+                      <path d="M12 20v2" />
+                      <path d="m4.93 4.93 1.41 1.41" />
+                      <path d="m17.66 17.66 1.41 1.41" />
+                      <path d="M2 12h2" />
+                      <path d="M20 12h2" />
+                      <path d="m6.34 17.66-1.41 1.41" />
+                      <path d="m19.07 4.93-1.41 1.41" /></svg
+                    ><span>Clair</span></label
+                  ><label class="segment__option" for="theme-2"
+                    ><input class="visuellement-cache" type="radio" name="theme" id="theme-2" /><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                      /></svg
+                    ><span>Sombre</span></label
+                  >
+                </div>
+                <p class="champ__aide">
+                  «&nbsp;Système&nbsp;» suit le réglage de votre appareil. Votre choix est mémorisé
+                  sur ce navigateur.
+                </p>
+              </fieldset>
+            </section>
+            <section class="carte" aria-labelledby="p-session">
+              <h2 id="p-session">Session</h2>
+              <p class="texte-secondaire">Vous serez déconnecté de ce navigateur.</p>
+              <div class="groupe-boutons">
+                <button class="bouton bouton--secondaire" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                  ><span>Se déconnecter</span>
+                </button>
+              </div>
+            </section>
+            <section class="carte zone-danger" aria-labelledby="p-danger">
+              <h2 id="p-danger">Supprimer mon compte</h2>
+              <p>
+                Votre e-mail, votre pseudo et votre mot de passe sont effacés. Vos participations
+                sont conservées sans lien avec vous et apparaissent comme «&nbsp;Joueur
+                supprimé&nbsp;» dans le suivi des organisateurs.
+              </p>
+              <div class="groupe-boutons">
+                <a class="bouton bouton--danger" href="#e-11-suppression"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+                  ><span>Supprimer mon compte</span></a
+                >
+              </div>
+            </section>
+          </main>
+          <nav class="nav-onglets" aria-label="Navigation principale">
+            <a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+              ><span>Catalogue</span></a
+            ><a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                />
+                <circle cx="12" cy="8" r="6" /></svg
+              ><span>Mon espace</span></a
+            ><a class="nav-onglets__lien" href="#" aria-current="page"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" /></svg
+              ><span>Profil</span></a
+            >
+          </nav>
+        </div>
+      </section>
+      <section class="etat" id="e-11-suppression" aria-labelledby="e-11-suppression-legende">
+        <h2 class="etat__legende" id="e-11-suppression-legende">
+          État 3 : confirmation de suppression du compte (P-16 étape 1) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="140"
+                height="38"
+            /></a>
+          </header>
+          <main class="page">
+            <a class="lien lien-retour" href="#e-11-profil"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" /></svg
+              ><span>Retour au profil</span></a
+            >
+            <div class="en-tete-page"><h1>Supprimer mon compte</h1></div>
+            <section class="pile pile--serree">
+              <h2>Ce qui est effacé</h2>
+              <ul class="liste-puces">
+                <li>Votre adresse e-mail, votre pseudo et votre mot de passe</li>
+                <li>Vos sessions ouvertes, sur tous vos appareils</li>
+              </ul>
+            </section>
+            <section class="pile pile--serree">
+              <h2>Ce qui est conservé</h2>
+              <ul class="liste-puces">
+                <li>Vos participations et vos badges, sans aucun lien avec vous</li>
+                <li>
+                  Dans le suivi des organisateurs, vous apparaîtrez comme «&nbsp;Joueur
+                  supprimé&nbsp;»
+                </li>
+              </ul>
+            </section>
+            <div class="message message--avertissement" role="status">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">Cette action est définitive.</p>
+                <p>Vous pourrez recréer un compte plus tard, il sera vierge.</p>
+              </div>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ">
+                <label class="champ__libelle" for="s-mdp">Confirmez avec votre mot de passe</label>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="s-mdp"
+                    type="password"
+                    value=""
+                    autocomplete="current-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="groupe-boutons groupe-boutons--pile">
+                <button class="bouton bouton--danger" type="submit">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+                  ><span>Supprimer définitivement mon compte</span></button
+                ><a class="bouton bouton--secondaire" href="#e-11-profil"><span>Annuler</span></a>
+              </div>
+            </form>
+          </main>
+          <nav class="nav-onglets" aria-label="Navigation principale">
+            <a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+              ><span>Catalogue</span></a
+            ><a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                />
+                <circle cx="12" cy="8" r="6" /></svg
+              ><span>Mon espace</span></a
+            ><a class="nav-onglets__lien" href="#" aria-current="page"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" /></svg
+              ><span>Profil</span></a
+            >
+          </nav>
+        </div>
+      </section>
+      <section class="etat" id="e-11-mdp-faux" aria-labelledby="e-11-mdp-faux-legende">
+        <h2 class="etat__legende" id="e-11-mdp-faux-legende">
+          État 4 : mot de passe faux, rien n'est supprimé (401, P-16 L-01) (mobile 360 px, thème
+          clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="140"
+                height="38"
+            /></a>
+          </header>
+          <main class="page">
+            <a class="lien lien-retour" href="#e-11-profil"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" /></svg
+              ><span>Retour au profil</span></a
+            >
+            <div class="en-tete-page"><h1>Supprimer mon compte</h1></div>
+            <section class="pile pile--serree">
+              <h2>Ce qui est effacé</h2>
+              <ul class="liste-puces">
+                <li>Votre adresse e-mail, votre pseudo et votre mot de passe</li>
+                <li>Vos sessions ouvertes, sur tous vos appareils</li>
+              </ul>
+            </section>
+            <section class="pile pile--serree">
+              <h2>Ce qui est conservé</h2>
+              <ul class="liste-puces">
+                <li>Vos participations et vos badges, sans aucun lien avec vous</li>
+                <li>
+                  Dans le suivi des organisateurs, vous apparaîtrez comme «&nbsp;Joueur
+                  supprimé&nbsp;»
+                </li>
+              </ul>
+            </section>
+            <div class="message message--avertissement" role="status">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">Cette action est définitive.</p>
+                <p>Vous pourrez recréer un compte plus tard, il sera vierge.</p>
+              </div>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ champ--erreur">
+                <label class="champ__libelle" for="s-mdp">Confirmez avec votre mot de passe</label>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie est-focus"
+                    id="s-mdp"
+                    type="password"
+                    value=""
+                    aria-describedby="s-mdp-erreur"
+                    aria-invalid="true"
+                    autocomplete="current-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="champ__erreur" id="s-mdp-erreur">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" /></svg
+                  ><span>Mot de passe incorrect. Votre compte n'a pas été supprimé.</span>
+                </p>
+              </div>
+              <div class="groupe-boutons groupe-boutons--pile">
+                <button class="bouton bouton--danger" type="submit">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+                  ><span>Supprimer définitivement mon compte</span></button
+                ><a class="bouton bouton--secondaire" href="#e-11-profil"><span>Annuler</span></a>
+              </div>
+            </form>
+          </main>
+          <nav class="nav-onglets" aria-label="Navigation principale">
+            <a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+              ><span>Catalogue</span></a
+            ><a class="nav-onglets__lien" href="#"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                />
+                <circle cx="12" cy="8" r="6" /></svg
+              ><span>Mon espace</span></a
+            ><a class="nav-onglets__lien" href="#" aria-current="page"
+              ><svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" /></svg
+              ><span>Profil</span></a
+            >
+          </nav>
+        </div>
+      </section>
+      <section class="etat" id="e-11-bureau" aria-labelledby="e-11-bureau-legende">
+        <h2 class="etat__legende" id="e-11-bureau-legende">
+          État 5 : profil Organisateur, pseudo enregistré (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#">Mes chasses</a
+              ><a class="entete__lien" href="#" aria-current="page">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="pile pile--large colonne-etroite">
+              <div class="en-tete-page"><h1>Mon profil</h1></div>
+              <div class="message message--succes" role="status">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <div class="message__corps"><p class="message__titre">Pseudo enregistré.</p></div>
+              </div>
+              <section class="carte" aria-labelledby="p-infos">
+                <h2 id="p-infos">Informations</h2>
+                <dl class="liste-infos">
+                  <dt>E-mail</dt>
+                  <dd>contact@saint-aurele.example</dd>
+                  <dt>Rôle</dt>
+                  <dd>Organisateur</dd>
+                </dl>
+                <form class="formulaire" novalidate>
+                  <div class="champ">
+                    <label class="champ__libelle" for="p-pseudo">Pseudo</label>
+                    <p class="champ__aide" id="p-pseudo-aide">
+                      3 à 20 caractères : lettres, chiffres, _ ou -.
+                    </p>
+                    <input
+                      class="champ__saisie"
+                      id="p-pseudo"
+                      type="text"
+                      value="ot-saint-aurele"
+                      aria-describedby="p-pseudo-aide"
+                      autocomplete="username"
+                    />
+                  </div>
+                  <div class="groupe-boutons">
+                    <button class="bouton bouton--secondaire" type="submit">
+                      <svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                        />
+                        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                        <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                      ><span>Enregistrer le pseudo</span>
+                    </button>
+                  </div>
+                </form>
+                <p class="texte-petit texte-secondaire">
+                  Le rôle est choisi à l'inscription et ne peut pas être modifié. Pour changer
+                  d'adresse e-mail, écrivez-nous (voir
+                  <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>).
+                </p>
+              </section>
+              <section class="carte" aria-labelledby="p-app">
+                <h2 id="p-app">Apparence</h2>
+                <fieldset class="choix">
+                  <legend>Thème d'affichage</legend>
+                  <div class="segment">
+                    <label class="segment__option segment__option--choisi" for="theme-0"
+                      ><input
+                        class="visuellement-cache"
+                        type="radio"
+                        name="theme"
+                        id="theme-0"
+                        checked
+                      /><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <rect width="20" height="14" x="2" y="3" rx="2" />
+                        <line x1="8" x2="16" y1="21" y2="21" />
+                        <line x1="12" x2="12" y1="17" y2="21" /></svg
+                      ><span>Système</span></label
+                    ><label class="segment__option" for="theme-1"
+                      ><input
+                        class="visuellement-cache"
+                        type="radio"
+                        name="theme"
+                        id="theme-1"
+                      /><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" /></svg
+                      ><span>Clair</span></label
+                    ><label class="segment__option" for="theme-2"
+                      ><input
+                        class="visuellement-cache"
+                        type="radio"
+                        name="theme"
+                        id="theme-2"
+                      /><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                        /></svg
+                      ><span>Sombre</span></label
+                    >
+                  </div>
+                  <p class="champ__aide">
+                    «&nbsp;Système&nbsp;» suit le réglage de votre appareil. Votre choix est
+                    mémorisé sur ce navigateur.
+                  </p>
+                </fieldset>
+              </section>
+              <section class="carte zone-danger" aria-labelledby="p-danger">
+                <h2 id="p-danger">Supprimer mon compte</h2>
+                <p>
+                  Vos brouillons sont supprimés. Vos chasses publiées sont clôturées et conservées
+                  sans lien avec vous : les joueurs en cours pourront les terminer. Votre e-mail,
+                  votre pseudo et votre mot de passe sont effacés.
+                </p>
+                <div class="groupe-boutons">
+                  <a class="bouton bouton--danger" href="#e-11-suppression"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                      <path d="M3 6h18" />
+                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+                    ><span>Supprimer mon compte</span></a
+                  >
+                </div>
+              </section>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
