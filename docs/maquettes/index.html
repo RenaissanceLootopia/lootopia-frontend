@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquettes des écrans, Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <h1>Maquettes des écrans E-01 à E-12</h1>
+      <p>
+        Document 9 du dossier. Écrans Joueur en mobile 360 px, écrans Organisateur en ordinateur
+        1280 px, écrans communs dans les deux formats. 71 états au total, construits avec les
+        variables de la charte graphique (<a href="../charte-graphique.md"
+          >docs/charte-graphique.md</a
+        >).
+      </p>
+      <p>
+        Chaque vignette ouvre l'état à sa taille réelle. Détail des états, des parcours couverts et
+        inventaire des composants : <a href="README.md">README.md</a>.
+      </p>
+      <ul class="planche__etats">
+        <li><a href="#e-01">E-01 Connexion</a> (9 états)</li>
+        <li><a href="#e-02">E-02 Inscription</a> (7 états)</li>
+        <li><a href="#e-03">E-03 Catalogue des chasses</a> (6 états)</li>
+        <li><a href="#e-04">E-04 Détail d'une chasse</a> (7 états)</li>
+        <li><a href="#e-05">E-05 Étape en cours</a> (11 états)</li>
+        <li><a href="#e-06">E-06 Fin de chasse</a> (3 états)</li>
+        <li><a href="#e-07">E-07 Mon espace (chasses et badges)</a> (4 états)</li>
+        <li><a href="#e-08">E-08 Tableau de bord Organisateur</a> (7 états)</li>
+        <li><a href="#e-09">E-09 Création et édition d'une chasse</a> (5 états)</li>
+        <li><a href="#e-10">E-10 Suivi d'une chasse</a> (5 états)</li>
+        <li><a href="#e-11">E-11 Profil</a> (5 états)</li>
+        <li><a href="#e-12">E-12 Confidentialité</a> (2 états)</li>
+      </ul>
+    </header>
+    <main class="index">
+      <section class="index-ecran" id="e-01">
+        <h2><a href="e-01-connexion.html">E-01 Connexion</a></h2>
+        <p>
+          Visiteur. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 : P-02 (et fin de
+          P-01).
+        </p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-repos"
+              ><img src="png/e-01-repos.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : formulaire vide</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-repos.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-compte-cree"
+              ><img src="png/e-01-compte-cree.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : compte créé, e-mail prérempli (P-01 étape 5)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-compte-cree.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-erreur-champ"
+              ><img src="png/e-01-erreur-champ.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : erreurs de champ avant envoi</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-erreur-champ.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-identifiants"
+              ><img src="png/e-01-identifiants.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : identifiants incorrects (401, P-02 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-identifiants.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-blocage"
+              ><img src="png/e-01-blocage.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 5 : connexions bloquées 15 minutes (429, RG-23)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-blocage.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-chargement"
+              ><img src="png/e-01-chargement.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 6 : chargement, service en cours de réveil (P-02 L-06)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-chargement.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-01-connexion.html#e-01-reseau"
+              ><img src="png/e-01-reseau.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 7 : erreur réseau, au-delà de 30 secondes</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-01-reseau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-01-connexion.html#e-01-bureau"
+              ><img src="png/e-01-bureau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 8 : formulaire vide</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-01-bureau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-01-connexion.html#e-01-bureau-session"
+              ><img src="png/e-01-bureau-session.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 9 : session expirée (RG-24)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-01-bureau-session.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-02">
+        <h2><a href="e-02-inscription.html">E-02 Inscription</a></h2>
+        <p>Visiteur. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 : P-01.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-02-inscription.html#e-02-repos"
+              ><img src="png/e-02-repos.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : formulaire vide, bouton inactif tant que les cases ne sont pas
+                cochées</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-02-repos.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-02-inscription.html#e-02-erreur-champ"
+              ><img src="png/e-02-erreur-champ.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : erreurs de champ au fil de la saisie (RG-01, RG-02)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-02-erreur-champ.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-02-inscription.html#e-02-email-pris"
+              ><img src="png/e-02-email-pris.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : e-mail déjà utilisé (409, P-01 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-02-email-pris.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-02-inscription.html#e-02-envoi"
+              ><img src="png/e-02-envoi.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : envoi en cours, bouton désactivé (P-01 L-07)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-02-envoi.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-02-inscription.html#e-02-reseau"
+              ><img src="png/e-02-reseau.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 5 : erreur réseau, saisie conservée sauf le mot de passe (P-01 L-08)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-02-reseau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-02-inscription.html#e-02-bureau"
+              ><img src="png/e-02-bureau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 6 : formulaire prêt à l'envoi, rôle Organisateur</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-02-bureau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-02-inscription.html#e-02-bureau-pseudo-pris"
+              ><img src="png/e-02-bureau-pseudo-pris.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 7 : pseudo déjà utilisé (409, P-01 L-02)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair,
+              <a href="png/e-02-bureau-pseudo-pris.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-03">
+        <h2><a href="e-03-catalogue.html">E-03 Catalogue des chasses</a></h2>
+        <p>Joueur. Formats : mobile 360 px. Parcours DOC-03 : P-03.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-liste"
+              ><img src="png/e-03-liste.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : liste des chasses publiées</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-03-liste.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-liste-sombre"
+              ><img src="png/e-03-liste-sombre.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : liste des chasses publiées</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème sombre, <a href="png/e-03-liste-sombre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-chargement"
+              ><img src="png/e-03-chargement.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : chargement</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-03-chargement.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-vide"
+              ><img src="png/e-03-vide.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : aucune chasse publiée (P-03 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-03-vide.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-reseau"
+              ><img src="png/e-03-reseau.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 5 : erreur réseau</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-03-reseau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-03-catalogue.html#e-03-acces-refuse"
+              ><img src="png/e-03-acces-refuse.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 6 : accès refusé à un Organisateur (403, P-03 L-03)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-03-acces-refuse.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-04">
+        <h2><a href="e-04-detail-chasse.html">E-04 Détail d'une chasse</a></h2>
+        <p>Joueur. Formats : mobile 360 px. Parcours DOC-03 : P-04, P-05.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-rejoindre"
+              ><img src="png/e-04-rejoindre.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : chasse pas encore rejointe</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-rejoindre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-en-cours"
+              ><img src="png/e-04-en-cours.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : chasse en cours (RG-12)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-en-cours.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-terminee"
+              ><img src="png/e-04-terminee.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : chasse terminée</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-terminee.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-envoi"
+              ><img src="png/e-04-envoi.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : inscription à la chasse en cours d'envoi</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-envoi.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-cloturee"
+              ><img src="png/e-04-cloturee.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 5 : chasse clôturée entre l'affichage et le clic (409, P-05 L-02)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-cloturee.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-introuvable"
+              ><img src="png/e-04-introuvable.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 6 : chasse introuvable, brouillon ou clôturée (404, P-04 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-introuvable.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-04-detail-chasse.html#e-04-chargement"
+              ><img src="png/e-04-chargement.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 7 : chargement</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-04-chargement.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-05">
+        <h2><a href="e-05-etape.html">E-05 Étape en cours</a></h2>
+        <p>Joueur. Formats : mobile 360 px. Parcours DOC-03 : P-06, P-07, P-08.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-enigme"
+              ><img src="png/e-05-enigme.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : étape de type énigme, champ vide</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-enigme.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-enigme-sombre"
+              ><img src="png/e-05-enigme-sombre.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : étape de type énigme</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème sombre, <a href="png/e-05-enigme-sombre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-code-lieu"
+              ><img src="png/e-05-code-lieu.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : étape de type code de lieu (RG-19)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-code-lieu.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-envoi"
+              ><img src="png/e-05-envoi.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : réponse en cours d'envoi</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-envoi.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-bonne-reponse"
+              ><img src="png/e-05-bonne-reponse.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 5 : bonne réponse, étape suivante affichée (P-07 étape 5)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-bonne-reponse.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-reponse-fausse"
+              ><img src="png/e-05-reponse-fausse.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 6 : réponse fausse, champ vidé et focus conservé (P-08 étape 1)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-reponse-fausse.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-blocage"
+              ><img src="png/e-05-blocage.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 7 : blocage après 5 réponses fausses en 60 secondes (429, RG-11)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-blocage.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-blocage-sombre"
+              ><img src="png/e-05-blocage-sombre.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 8 : blocage RG-11</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème sombre, <a href="png/e-05-blocage-sombre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-champ-vide"
+              ><img src="png/e-05-champ-vide.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 9 : réponse vide refusée avant envoi</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-champ-vide.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-reseau"
+              ><img src="png/e-05-reseau.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 10 : réseau perdu après l'envoi, état incertain (P-07 L-07)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-reseau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-05-etape.html#e-05-chargement"
+              ><img src="png/e-05-chargement.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 11 : chargement de l'étape courante</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-05-chargement.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-06">
+        <h2><a href="e-06-fin-chasse.html">E-06 Fin de chasse</a></h2>
+        <p>Joueur. Formats : mobile 360 px. Parcours DOC-03 : P-09, P-10.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-06-fin-chasse.html#e-06-badge"
+              ><img src="png/e-06-badge.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : fin de chasse avec badge (P-09)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-06-badge.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-06-fin-chasse.html#e-06-badge-sombre"
+              ><img src="png/e-06-badge-sombre.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : fin de chasse avec badge</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème sombre, <a href="png/e-06-badge-sombre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-06-fin-chasse.html#e-06-deja-terminee"
+              ><img src="png/e-06-deja-terminee.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : chasse déjà terminée, arrivée depuis une étape (409, P-09 L-01 et P-06
+                L-03)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-06-deja-terminee.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-07">
+        <h2><a href="e-07-mon-espace.html">E-07 Mon espace (chasses et badges)</a></h2>
+        <p>Joueur. Formats : mobile 360 px. Parcours DOC-03 : P-10.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-07-mon-espace.html#e-07-rempli"
+              ><img src="png/e-07-rempli.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : chasses en cours, terminées et badges (P-10)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-07-rempli.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-07-mon-espace.html#e-07-vide"
+              ><img src="png/e-07-vide.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : aucun badge ni chasse (P-10 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-07-vide.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-07-mon-espace.html#e-07-chargement"
+              ><img src="png/e-07-chargement.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : chargement</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-07-chargement.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-07-mon-espace.html#e-07-reseau"
+              ><img src="png/e-07-reseau.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : erreur réseau</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-07-reseau.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-08">
+        <h2><a href="e-08-tableau-de-bord.html">E-08 Tableau de bord Organisateur</a></h2>
+        <p>Organisateur. Formats : ordinateur 1280 px. Parcours DOC-03 : P-11, P-13, P-14, P-15.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-liste"
+              ><img src="png/e-08-liste.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 1 : liste des chasses, après une publication (P-13 étape 4)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-liste.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-liste-sombre"
+              ><img src="png/e-08-liste-sombre.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 2 : liste des chasses</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème sombre, <a href="png/e-08-liste-sombre.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-vide"
+              ><img src="png/e-08-vide.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 3 : aucune chasse créée</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-vide.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-chargement"
+              ><img src="png/e-08-chargement.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 4 : chargement</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-chargement.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-reseau"
+              ><img src="png/e-08-reseau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 5 : erreur réseau</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-reseau.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-cloture"
+              ><img src="png/e-08-cloture.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 6 : confirmation de clôture (P-14 étape 1)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-cloture.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-08-tableau-de-bord.html#e-08-acces-refuse"
+              ><img src="png/e-08-acces-refuse.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 7 : accès refusé à un Joueur (403)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-08-acces-refuse.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-09">
+        <h2><a href="e-09-edition-chasse.html">E-09 Création et édition d'une chasse</a></h2>
+        <p>Organisateur. Formats : ordinateur 1280 px. Parcours DOC-03 : P-11, P-12, P-13, P-14.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--bureau">
+            <a href="e-09-edition-chasse.html#e-09-creation"
+              ><img src="png/e-09-creation.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 1 : création d'une chasse (P-11 étape 1)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-09-creation.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-09-edition-chasse.html#e-09-edition"
+              ><img src="png/e-09-edition.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 2 : brouillon, étape 2 ouverte, réponse d'essai acceptée (P-12)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-09-edition.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-09-edition-chasse.html#e-09-erreurs"
+              ><img src="png/e-09-erreurs.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 3 : erreurs de champ (400, P-11 L-01 et L-03), réponse d'essai refusée</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-09-erreurs.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-09-edition-chasse.html#e-09-publication"
+              ><img src="png/e-09-publication.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 4 : confirmation de publication (P-13 étape 1)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-09-publication.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-09-edition-chasse.html#e-09-lecture-seule"
+              ><img src="png/e-09-lecture-seule.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 5 : chasse publiée et déjà commencée, étapes en lecture seule (409, P-12
+                L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-09-lecture-seule.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-10">
+        <h2><a href="e-10-suivi-chasse.html">E-10 Suivi d'une chasse</a></h2>
+        <p>Organisateur. Formats : ordinateur 1280 px. Parcours DOC-03 : P-15.</p>
+        <ul class="vignettes">
+          <li class="vignette vignette--bureau">
+            <a href="e-10-suivi-chasse.html#e-10-suivi"
+              ><img src="png/e-10-suivi.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 1 : suivi avec participants, dont un compte supprimé (P-15, L-02)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-10-suivi.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-10-suivi-chasse.html#e-10-vide"
+              ><img src="png/e-10-vide.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 2 : aucun participant (P-15 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-10-vide.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-10-suivi-chasse.html#e-10-chargement"
+              ><img src="png/e-10-chargement.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 3 : chargement</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-10-chargement.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-10-suivi-chasse.html#e-10-acces-refuse"
+              ><img src="png/e-10-acces-refuse.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 4 : chasse d'un autre organisateur (403, P-15 L-04)</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-10-acces-refuse.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-10-suivi-chasse.html#e-10-reseau"
+              ><img src="png/e-10-reseau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 5 : erreur réseau à l'actualisation</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-10-reseau.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-11">
+        <h2><a href="e-11-profil.html">E-11 Profil</a></h2>
+        <p>
+          Joueur et Organisateur. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 :
+          P-02 (déconnexion), P-16.
+        </p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-11-profil.html#e-11-profil"
+              ><img src="png/e-11-profil.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : profil Joueur</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-11-profil.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-11-profil.html#e-11-pseudo-pris"
+              ><img src="png/e-11-pseudo-pris.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 2 : pseudo déjà utilisé (409)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-11-pseudo-pris.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-11-profil.html#e-11-suppression"
+              ><img src="png/e-11-suppression.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 3 : confirmation de suppression du compte (P-16 étape 1)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-11-suppression.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--mobile">
+            <a href="e-11-profil.html#e-11-mdp-faux"
+              ><img src="png/e-11-mdp-faux.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 4 : mot de passe faux, rien n'est supprimé (401, P-16 L-01)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-11-mdp-faux.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-11-profil.html#e-11-bureau"
+              ><img src="png/e-11-bureau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 5 : profil Organisateur, pseudo enregistré</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-11-bureau.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="index-ecran" id="e-12">
+        <h2><a href="e-12-confidentialite.html">E-12 Confidentialité</a></h2>
+        <p>
+          Tous, sans connexion. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 :
+          P-01, P-16.
+        </p>
+        <ul class="vignettes">
+          <li class="vignette vignette--mobile">
+            <a href="e-12-confidentialite.html#e-12-mobile"
+              ><img src="png/e-12-mobile.png" alt="" loading="lazy" width="180" /><span
+                class="vignette__legende"
+                >État 1 : page complète, visiteur non connecté (EF-008)</span
+              ></a
+            ><span class="vignette__meta"
+              >mobile 360 px, thème clair, <a href="png/e-12-mobile.png">PNG</a></span
+            >
+          </li>
+          <li class="vignette vignette--bureau">
+            <a href="e-12-confidentialite.html#e-12-bureau"
+              ><img src="png/e-12-bureau.png" alt="" loading="lazy" width="384" /><span
+                class="vignette__legende"
+                >État 2 : page complète avec sommaire</span
+              ></a
+            ><span class="vignette__meta"
+              >ordinateur 1280 px, thème clair, <a href="png/e-12-bureau.png">PNG</a></span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

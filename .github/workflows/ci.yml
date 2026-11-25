@@ -38,27 +38,3 @@ jobs:
         run: npm run build
       - name: Page de démonstration absente du build
         run: npm run verify:build
-
-  release:
-    name: Publier la version
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verifications
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: publication-main
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci --prefix .release --ignore-scripts
-      - name: Publier sur GitHub
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FIRST_PRODUCTION: ${{ inputs.first-production }}
-        run: node .release/publish.mjs
