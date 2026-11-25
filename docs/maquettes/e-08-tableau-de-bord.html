@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-08 Tableau de bord Organisateur, maquettes Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <p><a href="index.html">Toutes les maquettes</a></p>
+      <h1>E-08 Tableau de bord Organisateur</h1>
+      <p>Organisateur. Formats : ordinateur 1280 px. Parcours DOC-03 : P-11, P-13, P-14, P-15.</p>
+      <p>
+        Chaque état s'ouvre seul, à la taille exacte de son format, avec son ancre (par exemple
+        <code>e-08-tableau-de-bord.html#e-08-liste</code>).
+      </p>
+      <ul class="planche__etats">
+        <li>
+          <a href="#e-08-liste">État 1 : liste des chasses, après une publication (P-13 étape 4)</a>
+        </li>
+        <li><a href="#e-08-liste-sombre">État 2 : liste des chasses</a></li>
+        <li><a href="#e-08-vide">État 3 : aucune chasse créée</a></li>
+        <li><a href="#e-08-chargement">État 4 : chargement</a></li>
+        <li><a href="#e-08-reseau">État 5 : erreur réseau</a></li>
+        <li><a href="#e-08-cloture">État 6 : confirmation de clôture (P-14 étape 1)</a></li>
+        <li><a href="#e-08-acces-refuse">État 7 : accès refusé à un Joueur (403)</a></li>
+      </ul>
+    </header>
+    <main>
+      <section class="etat" id="e-08-liste" aria-labelledby="e-08-liste-legende">
+        <h2 class="etat__legende" id="e-08-liste-legende">
+          État 1 : liste des chasses, après une publication (P-13 étape 4) (ordinateur 1280 px,
+          thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+            <div class="message message--succes" role="status">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">Chasse publiée.</p>
+                <p>«&nbsp;La ronde des fontaines&nbsp;» apparaît maintenant dans le catalogue.</p>
+              </div>
+            </div>
+            <div class="tableau-conteneur">
+              <table class="tableau">
+                <caption class="visuellement-cache">
+                  Mes chasses
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Chasse</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col" class="nombre">Étapes</th>
+                    <th scope="col">Dernière mise à jour</th>
+                    <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">La ronde des fontaines</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Centre historique, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">5</td>
+                    <td>Publiée le 3 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les secrets de la halle aux grains</a
+                        ><span class="texte-petit texte-secondaire">Halle aux grains, Valmont</span
+                        ><span class="texte-petit meta texte-avertissement"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                            />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" /></svg
+                          >À compléter : description, indice de l'étape 2</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--brouillon"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                          />
+                          <path d="m15 5 4 4" /></svg
+                        >Brouillon</span
+                      >
+                    </td>
+                    <td class="nombre">3</td>
+                    <td>Modifiée le 24 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-09-edition-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" /></svg
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les secrets de la halle aux grains</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les cadrans solaires oubliés</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">6</td>
+                    <td>Publiée le 12 oct. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">Noël au Vieux-Bourg</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--cloturee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                        >Clôturée</span
+                      >
+                    </td>
+                    <td class="nombre">4</td>
+                    <td>Clôturée le 6 janv. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Noël au Vieux-Bourg</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-08-liste-sombre" aria-labelledby="e-08-liste-sombre-legende">
+        <h2 class="etat__legende" id="e-08-liste-sombre-legende">
+          État 2 : liste des chasses (ordinateur 1280 px, thème sombre)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="dark">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-sombre.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+            <div class="tableau-conteneur">
+              <table class="tableau">
+                <caption class="visuellement-cache">
+                  Mes chasses
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Chasse</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col" class="nombre">Étapes</th>
+                    <th scope="col">Dernière mise à jour</th>
+                    <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">La ronde des fontaines</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Centre historique, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">5</td>
+                    <td>Publiée le 3 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les secrets de la halle aux grains</a
+                        ><span class="texte-petit texte-secondaire">Halle aux grains, Valmont</span
+                        ><span class="texte-petit meta texte-avertissement"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                            />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" /></svg
+                          >À compléter : description, indice de l'étape 2</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--brouillon"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                          />
+                          <path d="m15 5 4 4" /></svg
+                        >Brouillon</span
+                      >
+                    </td>
+                    <td class="nombre">3</td>
+                    <td>Modifiée le 24 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-09-edition-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" /></svg
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les secrets de la halle aux grains</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les cadrans solaires oubliés</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">6</td>
+                    <td>Publiée le 12 oct. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">Noël au Vieux-Bourg</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--cloturee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                        >Clôturée</span
+                      >
+                    </td>
+                    <td class="nombre">4</td>
+                    <td>Clôturée le 6 janv. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Noël au Vieux-Bourg</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-08-vide" aria-labelledby="e-08-vide-legende">
+        <h2 class="etat__legende" id="e-08-vide-legende">
+          État 3 : aucune chasse créée (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+            </div>
+            <div class="etat-vide">
+              <span class="etat-vide__icone"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 13v8" />
+                  <path d="M12 3v3" />
+                  <path
+                    d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"
+                  /></svg
+              ></span>
+              <p class="etat-vide__titre">Vous n'avez pas encore créé de chasse</p>
+              <p class="texte-secondaire">
+                Commencez par le titre et le badge à gagner, vous ajouterez les étapes ensuite.
+              </p>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-08-chargement" aria-labelledby="e-08-chargement-legende">
+        <h2 class="etat__legende" id="e-08-chargement-legende">
+          État 4 : chargement (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+            <p class="chargement" role="status">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+              ><span>Chargement de vos chasses…</span>
+            </p>
+            <div class="tableau-conteneur">
+              <table class="tableau">
+                <caption class="visuellement-cache">
+                  Mes chasses
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Chasse</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col" class="nombre">Étapes</th>
+                    <th scope="col">Dernière mise à jour</th>
+                    <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr aria-hidden="true">
+                    <td><span class="squelette squelette--titre"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--court"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--champ"></span></td>
+                  </tr>
+                  <tr aria-hidden="true">
+                    <td><span class="squelette squelette--titre"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--court"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--champ"></span></td>
+                  </tr>
+                  <tr aria-hidden="true">
+                    <td><span class="squelette squelette--titre"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--court"></span></td>
+                    <td><span class="squelette squelette--moyen"></span></td>
+                    <td><span class="squelette squelette--champ"></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-08-reseau" aria-labelledby="e-08-reseau-legende">
+        <h2 class="etat__legende" id="e-08-reseau-legende">
+          État 5 : erreur réseau (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+            <div class="message message--erreur" role="alert">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6" />
+                <path d="m9 9 6 6" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">
+                  Connexion impossible, vérifiez votre réseau ou réessayez dans une minute
+                </p>
+                <div class="groupe-boutons">
+                  <button class="bouton bouton--secondaire" type="button">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                      <path d="M21 3v5h-5" />
+                      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                      <path d="M8 16H3v5" /></svg
+                    ><span>Réessayer</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-08-cloture" aria-labelledby="e-08-cloture-legende">
+        <h2 class="etat__legende" id="e-08-cloture-legende">
+          État 6 : confirmation de clôture (P-14 étape 1) (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="en-tete-page en-tete-page--actions">
+              <div class="pile pile--serree">
+                <h1>Mes chasses</h1>
+                <p class="intro">Créez, publiez et suivez vos chasses.</p>
+              </div>
+              <a class="bouton bouton--principal" href="e-09-edition-chasse.html#e-09-creation"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" /></svg
+                ><span>Créer une chasse</span></a
+              >
+            </div>
+            <div class="tableau-conteneur">
+              <table class="tableau">
+                <caption class="visuellement-cache">
+                  Mes chasses
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Chasse</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col" class="nombre">Étapes</th>
+                    <th scope="col">Dernière mise à jour</th>
+                    <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">La ronde des fontaines</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Centre historique, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">5</td>
+                    <td>Publiée le 3 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              La ronde des fontaines</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les secrets de la halle aux grains</a
+                        ><span class="texte-petit texte-secondaire">Halle aux grains, Valmont</span
+                        ><span class="texte-petit meta texte-avertissement"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                            />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" /></svg
+                          >À compléter : description, indice de l'étape 2</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--brouillon"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                          />
+                          <path d="m15 5 4 4" /></svg
+                        >Brouillon</span
+                      >
+                    </td>
+                    <td class="nombre">3</td>
+                    <td>Modifiée le 24 nov. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-09-edition-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" /></svg
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les secrets de la halle aux grains</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html"
+                          >Les cadrans solaires oubliés</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--publiee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                          <path d="M2 12h20" /></svg
+                        >Publiée</span
+                      >
+                    </td>
+                    <td class="nombre">6</td>
+                    <td>Publiée le 12 oct. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><a class="bouton bouton--discret" href="e-09-edition-chasse.html"
+                          ><span
+                            >Modifier<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          ></a
+                        ><button class="bouton bouton--discret" type="button">
+                          <span
+                            >Clôturer<span class="visuellement-cache">
+                              Les cadrans solaires oubliés</span
+                            ></span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <div class="cellule-chasse">
+                        <a class="lien" href="e-09-edition-chasse.html">Noël au Vieux-Bourg</a
+                        ><span class="texte-petit texte-secondaire"
+                          >Quartier du Vieux-Bourg, Saint-Aurèle</span
+                        >
+                      </div>
+                    </th>
+                    <td>
+                      <span class="pastille pastille--cloturee"
+                        ><svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                        >Clôturée</span
+                      >
+                    </td>
+                    <td class="nombre">4</td>
+                    <td>Clôturée le 6 janv. 2026</td>
+                    <td>
+                      <div class="tableau__actions">
+                        <a
+                          class="bouton bouton--secondaire bouton--compact"
+                          href="e-10-suivi-chasse.html"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <circle cx="9" cy="7" r="4" /></svg
+                          ><span
+                            >Suivi<span class="visuellement-cache">
+                              de Noël au Vieux-Bourg</span
+                            ></span
+                          ></a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+          <div class="voile">
+            <div class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+              <h2 id="modale-titre">Clôturer «&nbsp;Les cadrans solaires oubliés&nbsp;»&nbsp;?</h2>
+              <p>
+                Plus aucun joueur ne pourra rejoindre cette chasse. Les joueurs en cours pourront la
+                terminer.
+              </p>
+              <p class="fort">Cette action est définitive.</p>
+              <div class="groupe-boutons">
+                <button class="bouton bouton--secondaire" type="button"><span>Annuler</span></button
+                ><button class="bouton bouton--danger" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                  ><span>Clôturer la chasse</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="etat" id="e-08-acces-refuse" aria-labelledby="e-08-acces-refuse-legende">
+        <h2 class="etat__legende" id="e-08-acces-refuse-legende">
+          État 7 : accès refusé à un Joueur (403) (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#">Catalogue</a
+              ><a class="entete__lien" href="#">Mon espace</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>camille_rando</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <div class="etat-page">
+              <span class="etat-page__icone etat-page__icone--erreur"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M4.929 4.929 19.07 19.071" /></svg
+              ></span>
+              <h1>Accès refusé</h1>
+              <p class="intro">Vous n'avez pas accès à cette page</p>
+              <p class="texte-secondaire">Cette page est réservée à un autre type de compte.</p>
+              <a class="bouton bouton--principal" href="#"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m12 19-7-7 7-7" />
+                  <path d="M19 12H5" /></svg
+                ><span>Retour au catalogue</span></a
+              >
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
