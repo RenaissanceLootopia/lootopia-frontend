@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-labelledby="title">
+  <title id="title">Lootopia</title>
+  <rect width="16" height="16" rx="3" fill="#F4EEE4"/>
+  <path fill="#AE4328" d="M4 1 H7 V3 H4 Z M4 9 V11 A4 4 0 0 0 8 15 H11 V12 H8 A1 1 0 0 1 7 11 V9 Z"/>
+  <path fill="#0F5866" d="M1 3 H12 L15 6 L12 9 H1 Z"/>
+</svg>

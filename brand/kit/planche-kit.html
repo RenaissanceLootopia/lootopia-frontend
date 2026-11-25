@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Lootopia, kit de marque</title>
+<style>
+@font-face { font-family: Outfit; font-weight: 600; src: url(../../public/fonts/outfit-600.woff2) format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url(../../public/fonts/public-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 600; src: url(../../public/fonts/public-sans-600.woff2) format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 48px 56px; width: 1600px; background: #EDE6DB; font: 400 15px/1.45 "Public Sans"; color: #2A1F1A; }
+h1 { font: 600 40px/1.1 Outfit; margin: 0 0 6px; } h2 { font: 600 22px/1.2 Outfit; margin: 0 0 14px; }
+.sub { color: #5E5049; margin: 0 0 28px; }
+.grid { display: grid; gap: 20px; } .g2 { grid-template-columns: 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: #FBF8F3; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+.tile { border-radius: 12px; padding: 28px; display: flex; align-items: center; justify-content: center; min-height: 150px; }
+.grid > div { min-width: 0; } .tile img { max-width: 100%; height: auto; }
+.lab { font-size: 13px; color: #5E5049; margin-top: 8px; }
+.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.px img { image-rendering: pixelated; }
+figure { margin: 0; text-align: center; font-size: 12px; color: inherit; }
+.sw { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; margin-bottom: 8px; }
+.sw .chip { grid-row: span 3; width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0,0,0,.15); }
+.sw b { font-weight: 600; font-size: 14px; } .sw code { font: 12px monospace; } .sw small { font-size: 12px; color: #5E5049; }
+.pal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 18px; }
+.demo { border-radius: 12px; padding: 24px; }
+.btn { font: 600 16px/1 "Public Sans"; padding: 13px 22px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; }
+.badges { border-radius: 12px; padding: 18px 22px; } .badges .row { margin-top: 10px; gap: 22px; align-items: flex-end; }
+.note { font-size: 13px; color: #5E5049; margin: 10px 0 0; }
+.type p { margin: 0 0 6px; }
+</style></head><body>
+<h1>Lootopia, kit de marque</h1>
+<p class="sub">Piste C, Le Poteau : un t dont la barre est un panneau de randonnée qui pointe vers l’étape suivante. Thème clair et thème sombre, ratios de contraste calculés (WCAG 2) par brand/scripts/contrastes.py.</p>
+
+<div class="card"><h2>Logo horizontal</h2>
+<div class="grid g4">
+ <div><div class="tile" style="background:#F4EEE4"><img src="../logo/lootopia-horizontal-clair.svg" alt="" width="300"></div><div class="lab">Thème clair, fond #F4EEE4</div></div>
+ <div><div class="tile" style="background:#1A1412"><img src="../logo/lootopia-horizontal-sombre.svg" alt="" width="300"></div><div class="lab">Thème sombre, fond #1A1412</div></div>
+ <div><div class="tile" style="background:#FFFFFF"><img src="../logo/lootopia-horizontal-une-couleur.svg" alt="" width="300"></div><div class="lab">Une couleur #2A1F1A (impression, tampon)</div></div>
+ <div><div class="tile" style="background:#0F5866"><img src="../logo/lootopia-horizontal-inverse.svg" alt="" width="300"></div><div class="lab">Inversé blanc (photo, fond foncé)</div></div>
+</div></div>
+
+<div class="grid g2">
+<div class="card"><h2>Symbole et symbole petite taille</h2>
+ <div class="row" style="gap:18px">
+  <div class="tile" style="background:#F4EEE4;min-height:170px;padding:16px"><img src="../logo/lootopia-symbole-clair.svg" alt="" width="112"></div>
+  <div class="tile" style="background:#1A1412;min-height:170px;padding:16px"><img src="../logo/lootopia-symbole-sombre.svg" alt="" width="112"></div>
+  <div class="tile" style="background:#FFFFFF;min-height:170px;padding:16px"><img src="../logo/lootopia-symbole-une-couleur.svg" alt="" width="112"></div>
+  <div class="tile" style="background:#AE4328;min-height:170px;padding:16px"><img src="../logo/lootopia-symbole-inverse.svg" alt="" width="112"></div>
+ </div>
+ <div class="row" style="margin-top:18px;gap:22px;align-items:flex-end">
+  <figure><img src="../logo/lootopia-symbole-clair.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+  <figure><img src="../logo/lootopia-symbole-clair.svg" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+  <figure><img src="../logo/lootopia-symbole-petit-clair.svg" width="24" height="24" alt=""><figcaption>24 px, petit</figcaption></figure>
+  <figure><img src="../logo/lootopia-symbole-petit-clair.svg" width="16" height="16" alt=""><figcaption>16 px, petit</figcaption></figure>
+  <figure><img src="../logo/lootopia-symbole-petit-sombre.svg" width="16" height="16" alt="" style="background:#1A1412"><figcaption>16 px, sombre</figcaption></figure>
+ </div>
+ <p class="note">Symbole principal à partir de 32 px (module de 8 unités : net à 32 px). En dessous de 32 px, le symbole petite taille : panneau deux fois plus haut que le poteau, flèche à 45° de 3 px à 16 px.</p>
+</div>
+<div class="card px"><h2>Favicon, rendu réel agrandi sans lissage</h2>
+ <div class="row" style="gap:22px;align-items:flex-end">
+  <figure><img src="../tests/rendu-phase1-16.png" width="128" height="128" alt=""><figcaption>Phase 1 à 16 px : flèche perdue</figcaption></figure>
+  <figure><img src="../../public/favicon-16.png" width="128" height="128" alt=""><figcaption>favicon-16.png</figcaption></figure>
+  <figure><img src="../../public/favicon-32.png" width="128" height="128" alt=""><figcaption>favicon-32.png</figcaption></figure>
+  <figure><img src="../tests/rendu-favicon-16-onglet-sombre.png" width="128" height="128" alt=""><figcaption>16 px, onglet sombre</figcaption></figure>
+ </div>
+ <div class="row" style="margin-top:16px;gap:22px;align-items:flex-end">
+  <figure><img src="../../public/apple-touch-icon.png" width="90" height="90" alt="" style="border-radius:20px"><figcaption>apple-touch-icon 180</figcaption></figure>
+  <figure><img src="../../public/icon-192.png" width="96" height="96" alt="" style="border-radius:50%"><figcaption>icon-192, masque rond</figcaption></figure>
+  <figure><img src="../../public/icon-512.png" width="96" height="96" alt="" style="border-radius:22px"><figcaption>icon-512</figcaption></figure>
+ </div>
+</div>
+</div>
+
+<div class="grid g2">
+<div class="card"><h2>Palette, thème clair</h2><div class="pal"><div class="sw"><span class="chip" style="background:#F4EEE4"></span><b>Fond</b><code>#F4EEE4</code><small>&nbsp;</small></div><div class="sw"><span class="chip" style="background:#FBF8F3"></span><b>Surface</b><code>#FBF8F3</code><small>&nbsp;</small></div><div class="sw"><span class="chip" style="background:#2A1F1A"></span><b>Texte</b><code>#2A1F1A</code><small>13,89:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#5E5049"></span><b>Texte secondaire</b><code>#5E5049</code><small>6,69:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#AE4328"></span><b>Marque</b><code>#AE4328</code><small>5,00:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#0F5866"></span><b>Panneau, liens, focus</b><code>#0F5866</code><small>6,97:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#8A7A6E"></span><b>Contour de champ</b><code>#8A7A6E</code><small>3,57:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#2F6B34"></span><b>Succès</b><code>#2F6B34</code><small>5,55:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#A51D4A"></span><b>Erreur</b><code>#A51D4A</code><small>6,33:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#805300"></span><b>Avertissement</b><code>#805300</code><small>5,76:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#2F55A4"></span><b>Information</b><code>#2F55A4</code><small>6,15:1 sur le fond</small></div></div></div>
+<div class="card"><h2>Palette, thème sombre</h2><div class="pal"><div class="sw"><span class="chip" style="background:#1A1412"></span><b>Fond</b><code>#1A1412</code><small>&nbsp;</small></div><div class="sw"><span class="chip" style="background:#251D1A"></span><b>Surface</b><code>#251D1A</code><small>&nbsp;</small></div><div class="sw"><span class="chip" style="background:#F3ECE6"></span><b>Texte</b><code>#F3ECE6</code><small>15,57:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#BDAFA5"></span><b>Texte secondaire</b><code>#BDAFA5</code><small>8,53:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#E9845F"></span><b>Marque</b><code>#E9845F</code><small>6,87:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#5FC3D3"></span><b>Panneau, liens, focus</b><code>#5FC3D3</code><small>8,87:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#8E7F75"></span><b>Contour de champ</b><code>#8E7F75</code><small>4,72:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#7DC982"></span><b>Succès</b><code>#7DC982</code><small>9,15:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#F28DA8"></span><b>Erreur</b><code>#F28DA8</code><small>7,93:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#E8B74A"></span><b>Avertissement</b><code>#E8B74A</code><small>9,80:1 sur le fond</small></div><div class="sw"><span class="chip" style="background:#93B2F2"></span><b>Information</b><code>#93B2F2</code><small>8,58:1 sur le fond</small></div></div></div>
+</div>
+
+<div class="grid g2">
+<div class="card" style="padding:0;background:none"><div class="demo" style="background:#F4EEE4;color:#2A1F1A">
+  <img src="../logo/lootopia-horizontal-clair.svg" alt="" height="40">
+  <h3 style="font-family:Outfit;font-weight:600;font-size:30px;margin:18px 0 6px">Trouvez l’indice suivant</h3>
+  <p style="margin:0 0 14px;color:#5E5049">Étape 3 sur 5. Saisissez la réponse inscrite sur la plaque du pont.</p>
+  <div class="row">
+    <span class="btn" style="background:#AE4328;color:#FFFFFF">Valider</span>
+    <span class="btn" style="background:#FBF8F3;color:#AE4328;border:2px solid #AE4328">Indice</span>
+    <span class="btn" style="background:#FBF8F3;color:#AE4328;border:2px solid #AE4328;outline:3px solid #0F5866;outline-offset:2px">Focus clavier</span>
+  </div>
+  <div class="msg" style="background:#E4EEDF;color:#2A1F1A;border-left:4px solid #2F6B34"><b style="color:#2F6B34">✓ Bonne réponse.</b> L’étape 4 est débloquée.</div>
+  <div class="msg" style="background:#F8E3E8;color:#2A1F1A;border-left:4px solid #A51D4A"><b style="color:#A51D4A">✕ Ce n’est pas la bonne réponse.</b> Relisez l’indice.</div>
+  <div class="msg" style="background:#F6E8C8;color:#2A1F1A;border-left:4px solid #805300"><b style="color:#805300">! Encore 2 essais</b>, puis cette étape sera bloquée une minute.</div>
+  <div class="msg" style="background:#E2E9F6;color:#2A1F1A;border-left:4px solid #2F55A4"><b style="color:#2F55A4">i Astuce :</b> relisez l’indice de l’étape avant de répondre.</div>
+</div></div>
+<div class="card" style="padding:0;background:none"><div class="demo" style="background:#1A1412;color:#F3ECE6">
+  <img src="../logo/lootopia-horizontal-sombre.svg" alt="" height="40">
+  <h3 style="font-family:Outfit;font-weight:600;font-size:30px;margin:18px 0 6px">Trouvez l’indice suivant</h3>
+  <p style="margin:0 0 14px;color:#BDAFA5">Étape 3 sur 5. Saisissez la réponse inscrite sur la plaque du pont.</p>
+  <div class="row">
+    <span class="btn" style="background:#E9845F;color:#1A1412">Valider</span>
+    <span class="btn" style="background:#251D1A;color:#E9845F;border:2px solid #E9845F">Indice</span>
+    <span class="btn" style="background:#251D1A;color:#E9845F;border:2px solid #E9845F;outline:3px solid #5FC3D3;outline-offset:2px">Focus clavier</span>
+  </div>
+  <div class="msg" style="background:#1C2A1D;color:#F3ECE6;border-left:4px solid #7DC982"><b style="color:#7DC982">✓ Bonne réponse.</b> L’étape 4 est débloquée.</div>
+  <div class="msg" style="background:#341A22;color:#F3ECE6;border-left:4px solid #F28DA8"><b style="color:#F28DA8">✕ Ce n’est pas la bonne réponse.</b> Relisez l’indice.</div>
+  <div class="msg" style="background:#2F2412;color:#F3ECE6;border-left:4px solid #E8B74A"><b style="color:#E8B74A">! Encore 2 essais</b>, puis cette étape sera bloquée une minute.</div>
+  <div class="msg" style="background:#1A2236;color:#F3ECE6;border-left:4px solid #93B2F2"><b style="color:#93B2F2">i Astuce :</b> relisez l’indice de l’étape avant de répondre.</div>
+</div></div>
+</div>
+
+<div class="grid g2">
+<div class="card"><h2>Badges de récompense</h2>
+ <div class="grid g2"><div class="badges" style="background:#F4EEE4;color:#5E5049"><b style="color:#2A1F1A">Thème clair</b><div class="row"><figure><img src="../badges/badge-obtenu-clair.svg" width="96" height="96" alt=""><figcaption>96 px</figcaption></figure><figure><img src="../badges/badge-obtenu-clair.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure><figure><img src="../badges/badge-obtenu-clair.svg" width="48" height="48" alt=""><figcaption>48 px</figcaption></figure><figure><img src="../badges/badge-a-debloquer-clair.svg" width="96" height="96" alt=""><figcaption>à débloquer</figcaption></figure></div></div><div class="badges" style="background:#1A1412;color:#BDAFA5"><b style="color:#F3ECE6">Thème sombre</b><div class="row"><figure><img src="../badges/badge-obtenu-sombre.svg" width="96" height="96" alt=""><figcaption>96 px</figcaption></figure><figure><img src="../badges/badge-obtenu-sombre.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure><figure><img src="../badges/badge-obtenu-sombre.svg" width="48" height="48" alt=""><figcaption>48 px</figcaption></figure><figure><img src="../badges/badge-a-debloquer-sombre.svg" width="96" height="96" alt=""><figcaption>à débloquer</figcaption></figure></div></div></div>
+ <p class="note">Disque de marque, anneau intérieur, pictogramme au centre, ruban en forme de panneau qui pointe à droite. Le nom du badge s’écrit en texte sous l’image, jamais dans l’image.</p>
+</div>
+<div class="card type"><h2>Typographies (SIL Open Font License 1.1)</h2>
+ <p style="font:600 34px/1.15 Outfit">Outfit 600, titres</p>
+ <p style="font:600 22px/1.3 Outfit;color:#5E5049">Aa Bb Cc Éé Œœ 0123456789 ?!</p>
+ <p style="font:400 17px/1.5 'Public Sans';margin-top:14px">Public Sans 400 : texte courant. Rejoignez la chasse, trouvez le premier indice près de la fontaine et saisissez votre réponse.</p>
+ <p style="font:600 17px/1.5 'Public Sans'">Public Sans 600 : libellés, boutons, texte important.</p>
+</div>
+</div>
+</body></html>

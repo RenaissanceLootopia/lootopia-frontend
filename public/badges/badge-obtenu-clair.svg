@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Badge obtenu, thème clair</title>
+  <circle cx="64" cy="58" r="46" fill="#AE4328"/>
+  <circle cx="64" cy="58" r="38" fill="none" stroke="#FBF8F3" stroke-width="3"/>
+  <path id="pictogramme" d="M47 55 L59 67 L81 45" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="ruban" d="M18 92 H98 L112 106 L98 120 H18 Z" fill="#0F5866" stroke="#F4EEE4" stroke-width="6" paint-order="stroke"/>
+</svg>
