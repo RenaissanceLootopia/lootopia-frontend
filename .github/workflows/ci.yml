@@ -2,9 +2,19 @@ name: ci
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, develop]
   push:
-    branches: [main]
+    branches: [main, develop]
+
+  workflow_dispatch:
+    inputs:
+      first-production:
+        description: Publier la première version de production (1.0.0)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   verifications:

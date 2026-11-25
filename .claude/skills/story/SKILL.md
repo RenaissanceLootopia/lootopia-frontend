@@ -29,8 +29,11 @@ Règles qui valent pour toute la story :
 ## 2. Préparer la branche
 
 1. Vérifie qu'il n'y a pas de modifications en cours non commitées. S'il y en a, demande quoi en faire, ne les écrase pas.
-2. Pars d'un `main` à jour : `git checkout main && git pull`.
-3. Crée la branche `LOOT-xxx-description-courte` (minuscules, mots séparés par des tirets simples, sans accents). Exemple : `LOOT-332-inscription`.
+2. Le dépôt suit git flow : `main` ne reçoit que des livraisons, tout le travail part de `develop`. Pars d'un `develop` à jour : `git checkout develop && git pull`.
+3. Crée la branche selon le type de ticket :
+   - story ou tâche : `feature/LOOT-xxx/description-courte`, par exemple `feature/LOOT-332/inscription` ;
+   - bug : `fix/LOOT-xxx/description-courte`, par exemple `fix/LOOT-340/token-expire`.
+   La description est en minuscules, mots séparés par des tirets simples, sans accents.
 4. Passe le ticket Jira au statut "En cours" (cherche la transition avec getTransitionsForJiraIssue) et assigne-le au développeur s'il ne l'est pas.
 
 ## 3. Coder
@@ -60,7 +63,7 @@ Règles qui valent pour toute la story :
 ## 5. Commiter
 
 - Peu de commits : idéalement un seul par story, deux ou trois au maximum s'il y a des étapes vraiment distinctes (par exemple la migration, puis la fonctionnalité). Pas de commits "fix typo", "wip" : regroupe avant de pousser.
-- Message en français, au présent, qui commence par la clé : `LOOT-332 Inscription d'un utilisateur`. Si besoin, un corps de 2 à 4 lignes qui dit ce qui change et pourquoi.
+- Message en français, au présent, au format `type(portée): description LOOT-xxx`. La portée est facultative. Exemple : `feat(auth): inscrire un utilisateur LOOT-332`. Types autorisés : `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `style`, `build`, `ci`, `chore`. Signale une incompatibilité par `!` après le type ou la portée, ou par un pied de page `BREAKING CHANGE:` après une ligne vide.
 - Le commit est fait avec l'identité git du développeur. Vérifie que `git config user.name` et `git config user.email` sont renseignés, sinon demande-lui de les configurer. N'utilise pas `--author`, et n'ajoute aucune ligne Co-Authored-By.
 - Avant de commiter, vérifie qu'aucun tiret cadratin ou demi-cadratin ne s'est glissé dans les fichiers modifiés : `git diff --cached | grep -n "[—–]"` ne doit rien renvoyer.
 - Vérifie aussi qu'aucun secret ni fichier local (.env, settings.local.json, .idea) n'est dans le commit.
@@ -68,8 +71,8 @@ Règles qui valent pour toute la story :
 ## 6. Ouvrir la pull request
 
 1. Montre au développeur le titre et la description prévus, et attends son accord avant de pousser.
-2. Pousse la branche, puis crée la pull request vers `main` avec `gh pr create`.
-3. Titre : `LOOT-xxx Titre de la story`.
+2. Pousse la branche, puis crée la pull request vers `develop` avec `gh pr create --base develop`. Jamais vers `main` : le passage de `develop` à `main` se fait lors d'une livraison.
+3. Donne au titre le même format que le commit. En cas de squash, conserve le titre et, si nécessaire, le pied de page `BREAKING CHANGE:` dans le message final.
 4. Description courte et factuelle, sur ce modèle :
 
 ```

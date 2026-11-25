@@ -25,9 +25,11 @@ Prototype de chasse au trésor par étapes pour le client Out of Cache (projet f
 
 ## Conventions
 
+- Les messages de commit et les titres de PR suivent Conventional Commits et se terminent par la clé Jira, par exemple `feat(auth): ajouter la connexion LOOT-352`. Marquer une incompatibilité avec `!` dans le titre ou un pied de page `BREAKING CHANGE:`. Les règles de livraison sont décrites dans [ADR-006](https://github.com/RenaissanceLootopia/lootopia-backend/blob/develop/docs/adr/0006-versionnement-semantique.md).
+
 Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/story/SKILL.md`).
 
-- Branche par ticket : `LOOT-xxx-description-courte`. Commit et titre de PR commencent par la clé Jira.
+- Les branches de travail partent de `develop` et suivent le format `feature/LOOT-xxx/description-courte` pour une story ou une tâche, et `fix/LOOT-xxx/description-courte` pour un bug. Les pull requests des tickets visent `develop`. Les livraisons passent par une PR de `develop` vers `main`.
 - Les commits et pull requests sont au nom du développeur, sans aucune mention de Claude (réglé dans `.claude/settings.json`).
 - Jamais de tiret cadratin ni demi-cadratin dans le code, les commits, les PR, Jira ou Confluence.
 - Aucun secret dans le dépôt.
