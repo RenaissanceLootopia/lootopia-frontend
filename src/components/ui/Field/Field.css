@@ -1,0 +1,126 @@
+/* Champs de saisie : libellé, aide, saisie, erreur et compteur (charte §9). */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__label {
+  font-weight: var(--weight-semibold);
+}
+
+.field__requirement {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.field__help {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.field__help--icon {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.field__help--icon svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.field__input {
+  width: 100%;
+  min-height: var(--control-min-height);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.field__input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.field__input--multiline {
+  resize: vertical;
+}
+
+.field__input:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-text-disabled);
+  border-color: var(--color-border-subtle);
+  cursor: not-allowed;
+}
+
+/* Lecture seule : fond désactivé mais texte lisible. */
+.field__input:read-only:not(:disabled) {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-border-subtle);
+}
+
+/* Contour plus épais en erreur : la marge interne compense pour garder la même taille. */
+.field--invalid .field__input {
+  padding: calc(var(--space-3) - 1px);
+  border: var(--border-width-strong) solid var(--color-error);
+}
+
+.field__row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.field__row .field__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.field__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.field__error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.field__counter {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.field__counter--over {
+  color: var(--color-error);
+  font-weight: var(--weight-semibold);
+}

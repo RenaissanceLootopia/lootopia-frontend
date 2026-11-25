@@ -1,0 +1,56 @@
+/* Fenêtre modale sur voile semi-transparent ; aucun texte n'est posé sur le voile. */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: max(var(--space-7), 10vh) var(--space-4) var(--space-4);
+  background: var(--color-overlay);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 34rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-2);
+  animation: modal-in var(--duration-base) var(--easing-standard);
+}
+
+@media (min-width: 48rem) {
+  .modal {
+    padding: var(--space-6);
+  }
+}
+
+.modal:focus-visible {
+  outline: var(--focus-ring);
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

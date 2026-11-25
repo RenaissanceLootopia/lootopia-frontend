@@ -1,0 +1,38 @@
+.app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Réserve la place de la barre d'onglets fixée en bas (onglet de 60 px, ses bordures et la zone
+   de geste), pour ne rien masquer en fin de page. */
+@media (max-width: 47.99rem) {
+  .app--with-tabs {
+    padding-bottom: calc(var(--tab-bar-height) + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Lien d'évitement : invisible jusqu'au focus clavier. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-weight: var(--weight-semibold);
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus {
+  box-shadow: var(--shadow-2);
+  transform: none;
+}

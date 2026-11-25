@@ -262,8 +262,8 @@ Rien sous 14 px. Les tailles sont en `rem` : elles suivent le réglage de taille
 - **Espacements** : base 4 px, échelle `--space-1` (4 px) à `--space-8` (64 px). Marges latérales de 16 px sur mobile, 24 à 64 px au delà.
 - **Rayons** : 4 px (étiquettes, cases), 8 px (boutons, champs, messages, comme le coude intérieur du poteau), 16 px (cartes, fenêtres), plein pour les pastilles.
 - **Ombres** : légères et chaudes en clair (`--shadow-1` au repos, `--shadow-2` au survol et pour les menus). En sombre, les ombres se voient peu : la séparation repose sur `--color-surface` plus clair que le fond et sur `--color-border-subtle`.
-- **Cibles** : 44 px de haut et de large au minimum pour tout élément cliquable (`--control-min-height`), 8 px d'écart entre deux cibles.
-- **Mouvement** : transitions courtes (120 ms et 200 ms) ; à 0 ms quand `prefers-reduced-motion: reduce` est actif. Aucune animation qui clignote ou qui boucle.
+- **Cibles** : 44 px de haut et de large au minimum pour tout élément cliquable (`--control-min-height`), 8 px d'écart entre deux cibles. Seule exception : un lien placé dans une phrase garde la hauteur de la ligne (exemption du critère WCAG 2.5.8).
+- **Mouvement** : transitions courtes (120 ms et 200 ms) ; à 0 ms quand `prefers-reduced-motion: reduce` est actif. Aucune animation qui clignote ou qui boucle, à une exception : l'icône de l'indicateur de chargement tourne tant que le chargement dure, et reste fixe quand l'utilisateur demande moins de mouvement.
 
 ## 7. Iconographie
 
@@ -311,7 +311,7 @@ Exigence ENF-006, dans le thème clair comme dans le thème sombre.
 - Tout se fait au clavier, dans l'ordre de lecture ; lien d'évitement « Aller au contenu » en tête de page.
 - Une information ne passe jamais par la couleur seule (icône et texte, liens soulignés).
 - `prefers-reduced-motion` respecté (durées à 0 ms).
-- Utilisable à 360 px de large sans défilement horizontal, cibles de 44 px, texte à 200 % sans perte.
+- Utilisable à 360 px de large sans défilement horizontal, cibles de 44 px (sauf un lien dans une phrase, exempté par le critère WCAG 2.5.8), texte à 200 % sans perte.
 - Langue de la page `lang="fr"`, titres hiérarchisés sans saut de niveau.
 
 ## 11. Tests réalisés
