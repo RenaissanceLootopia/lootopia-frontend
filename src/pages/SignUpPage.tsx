@@ -55,9 +55,14 @@ function validate(values: FormValues): FieldErrors {
   return next
 }
 
+// Textes de la maquette E-02 (P-01 L-01 et L-02).
+const EMAIL_TAKEN = 'Un compte existe déjà avec cet e-mail'
+const PSEUDO_TAKEN = 'Ce pseudo est déjà utilisé'
+
 /**
- * Lit les erreurs par champ d'une réponse d'API (400 ou 409 avec un tableau errors).
- * Les clés inconnues sont ignorées : l'erreur reste affichée dans le message global.
+ * Lit les erreurs par champ d'une réponse d'API. Un 400 les liste dans errors. Un 409 ne nomme les
+ * champs pris que dans son detail (ADR-003) : on les y cherche, et un detail sans champ reconnu reste
+ * affiché dans le message global.
  */
 function mapApiFieldErrors(error: unknown): FieldErrors {
   const mapped: FieldErrors = {}
@@ -66,6 +71,11 @@ function mapApiFieldErrors(error: unknown): FieldErrors {
     if (key === 'email' || key === 'pseudo' || key === 'password') {
       mapped[key] = fields[key]
     }
+  }
+  if (error instanceof ApiError && error.status === 409) {
+    const detail = error.problem?.detail ?? ''
+    if (/e-mail/i.test(detail)) mapped.email ??= EMAIL_TAKEN
+    if (/pseudo/i.test(detail)) mapped.pseudo ??= PSEUDO_TAKEN
   }
   return mapped
 }
@@ -129,6 +139,9 @@ export function SignUpPage() {
           pseudo: values.pseudo,
           password: values.password,
           role: values.role,
+          // RG-22, RG-27 : l'API refuse un compte sans ces deux accords.
+          acceptTerms: values.terms,
+          ageConfirmed: values.age,
         },
       })
       navigate('/connexion', {

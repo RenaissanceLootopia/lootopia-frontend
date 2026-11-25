@@ -10,6 +10,11 @@ beforeEach(() => {
   fetchMock.mockReset()
 })
 
+/** 409 de l'inscription : l'API nomme le champ pris dans le detail, sans tableau errors. */
+function conflict(detail: string) {
+  return jsonResponse({ type: '/errors/conflict', status: 409, detail }, 409)
+}
+
 async function fillValidForm(role: 'Participer à des chasses' | 'Créer et publier des chasses') {
   await userEvent.type(screen.getByLabelText(/Adresse e-mail/), 'camille@exemple.fr')
   await userEvent.type(screen.getByLabelText(/^Pseudo/), 'camille_rando')
@@ -34,6 +39,8 @@ describe('écran /inscription (LOOT-336)', () => {
       pseudo: 'camille_rando',
       password: 'motdepasse-solide',
       role: 'JOUEUR',
+      acceptTerms: true,
+      ageConfirmed: true,
     })
     expect(router.state.location.pathname).toBe('/connexion')
     expect(await screen.findByText('Compte créé, vous pouvez vous connecter.')).toBeVisible()
@@ -54,48 +61,58 @@ describe('écran /inscription (LOOT-336)', () => {
   })
 
   it("affiche le message d'un e-mail déjà utilisé sous le champ, sans recharger la page", async () => {
-    // RG-22 : l'API refuse un e-mail déjà pris avec un 409 et un tableau errors par champ.
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(
-        {
-          type: '/errors/conflict',
-          status: 409,
-          errors: [{ field: 'email', message: 'Cet e-mail est déjà utilisé' }],
-        },
-        409,
-      ),
-    )
+    fetchMock.mockResolvedValueOnce(conflict('Cet e-mail est déjà utilisé.'))
     renderRoute('/inscription')
 
     await fillValidForm('Participer à des chasses')
     await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
 
     const email = await screen.findByLabelText(/Adresse e-mail/)
-    expect(email).toHaveAccessibleDescription(
-      expect.stringContaining('Cet e-mail est déjà utilisé'),
-    )
-    expect(email).toHaveAttribute('aria-invalid', 'true')
+    expect(email).toHaveAccessibleDescription('Un compte existe déjà avec cet e-mail')
+    expect(email).toBeInvalid()
+    expect(email).toHaveFocus()
+    expect(screen.getByLabelText('Pseudo')).toBeValid()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.queryByText('Compte créé, vous pouvez vous connecter.')).not.toBeInTheDocument()
   })
 
-  it('distingue clairement e-mail et pseudo déjà pris (409 par champ)', async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(
-        {
-          type: '/errors/conflict',
-          status: 409,
-          errors: [{ field: 'pseudo', message: 'Ce pseudo est déjà pris' }],
-        },
-        409,
-      ),
-    )
+  it("distingue un pseudo déjà pris d'un e-mail déjà pris", async () => {
+    fetchMock.mockResolvedValueOnce(conflict('Ce pseudo est déjà utilisé.'))
     renderRoute('/inscription')
 
     await fillValidForm('Participer à des chasses')
     await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
 
-    const pseudo = await screen.findByLabelText(/^Pseudo/)
-    expect(pseudo).toHaveAccessibleDescription(expect.stringContaining('Ce pseudo est déjà pris'))
+    const pseudo = await screen.findByLabelText('Pseudo')
+    expect(pseudo).toHaveAccessibleDescription(
+      expect.stringContaining('Ce pseudo est déjà utilisé'),
+    )
+    expect(pseudo).toHaveFocus()
+    expect(screen.getByLabelText('Adresse e-mail')).toBeValid()
+  })
+
+  it("signale les deux champs quand l'e-mail et le pseudo sont pris", async () => {
+    fetchMock.mockResolvedValueOnce(conflict('Cet e-mail et ce pseudo sont déjà utilisés.'))
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(await screen.findByText('Un compte existe déjà avec cet e-mail')).toBeVisible()
+    expect(screen.getByText('Ce pseudo est déjà utilisé')).toBeVisible()
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveFocus()
+  })
+
+  it('affiche en message global un 409 qui ne nomme aucun champ', async () => {
+    fetchMock.mockResolvedValueOnce(conflict('Ce compte ne peut pas être créé.'))
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ce compte ne peut pas être créé.')
+    expect(screen.getByLabelText('Adresse e-mail')).toBeValid()
+    expect(screen.getByLabelText('Pseudo')).toBeValid()
   })
 
   it('reporte les erreurs par champ renvoyées par un 400', async () => {
@@ -198,16 +215,7 @@ describe('écran /inscription (LOOT-336)', () => {
   })
 
   it("efface l'erreur de l'API quand on corrige le champ, pas en le quittant", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(
-        {
-          type: '/errors/conflict',
-          status: 409,
-          errors: [{ field: 'pseudo', message: 'Ce pseudo est déjà utilisé' }],
-        },
-        409,
-      ),
-    )
+    fetchMock.mockResolvedValueOnce(conflict('Ce pseudo est déjà utilisé.'))
     renderRoute('/inscription')
 
     await fillValidForm('Participer à des chasses')
