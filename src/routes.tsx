@@ -27,13 +27,17 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 // l'API reste seule juge des droits.
 export const routes: RouteObject[] = [
   {
+    element: <Layout bare />,
+    errorElement: <RouteErrorPage />,
+    children: [{ path: 'inscription', element: <SignUpPage /> }],
+  },
+  {
     element: <Layout />,
     errorElement: <RouteErrorPage />,
     HydrateFallback: Loading,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'connexion', element: <LoginPage /> },
-      { path: 'inscription', element: <SignUpPage /> },
       { path: 'confidentialite', element: <PrivacyPage /> },
       ...devRoutes,
       {

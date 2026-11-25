@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { jsonResponse, renderRoute } from '../test/renderRoute'
+import { session } from '../api/session'
+import { fakeAccessToken, jsonResponse, renderRoute } from '../test/renderRoute'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -116,9 +117,35 @@ describe('écran /inscription (LOOT-336)', () => {
     )
   })
 
+  it('garde le bouton désactivé, avec sa raison, tant que les deux cases ne sont pas cochées', async () => {
+    renderRoute('/inscription')
+    const submit = screen.getByRole('button', { name: /Créer mon compte/ })
+    const reason = 'Cochez les deux cases pour créer votre compte.'
+    expect(submit).toBeDisabled()
+    expect(submit).toHaveAccessibleDescription(reason)
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /conditions d'utilisation/ }))
+    expect(submit).toBeDisabled()
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /15 ans ou plus/ }))
+    expect(submit).toBeEnabled()
+    expect(screen.queryByText(reason)).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /conditions d'utilisation/ }))
+    expect(submit).toBeDisabled()
+  })
+
+  it("n'envoie rien avec la touche Entrée tant que les cases ne sont pas cochées", async () => {
+    renderRoute('/inscription')
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), 'camille@exemple.fr{Enter}')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   it("bloque l'envoi tant que la validation locale échoue (RG-02)", async () => {
     renderRoute('/inscription')
 
+    await userEvent.click(screen.getByRole('checkbox', { name: /conditions d'utilisation/ }))
+    await userEvent.click(screen.getByRole('checkbox', { name: /15 ans ou plus/ }))
     await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
 
     expect(fetchMock).not.toHaveBeenCalled()
@@ -126,12 +153,71 @@ describe('écran /inscription (LOOT-336)', () => {
       screen.getByText('Saisissez une adresse e-mail valide, par exemple nom@exemple.fr'),
     ).toBeVisible()
     expect(
-      screen.getByText('Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, _ ou -.'),
+      screen.getByText('3 à 20 caractères : lettres, chiffres, _ ou -, sans espace'),
     ).toBeVisible()
-    expect(screen.getByText('Le mot de passe doit contenir 12 à 64 caractères.')).toBeVisible()
-    expect(screen.getByText('Choisissez votre rôle.')).toBeVisible()
-    expect(screen.getByText("Cochez les conditions d'utilisation pour continuer.")).toBeVisible()
-    expect(screen.getByText('Confirmez avoir 15 ans ou plus pour continuer.')).toBeVisible()
+    expect(screen.getByText('Entre 12 et 64 caractères (0 saisi)')).toBeVisible()
+    expect(screen.getByText('Choisissez votre rôle')).toBeVisible()
+  })
+
+  it('signale un champ invalide en le quittant, puis suit la saisie (RG-01, RG-02)', async () => {
+    renderRoute('/inscription')
+    const pseudo = screen.getByLabelText('Pseudo')
+    const pseudoError = '3 à 20 caractères : lettres, chiffres, _ ou -, sans espace'
+    await userEvent.type(pseudo, 'camille o')
+    expect(screen.queryByText(pseudoError)).not.toBeInTheDocument()
+    await userEvent.tab()
+    expect(await screen.findByText(pseudoError)).toBeVisible()
+    expect(pseudo).toHaveAccessibleDescription(expect.stringContaining(pseudoError))
+    expect(pseudo).toBeInvalid()
+
+    const password = screen.getByLabelText('Mot de passe')
+    await userEvent.type(password, 'motdepasse1')
+    await userEvent.tab()
+    expect(await screen.findByText('Entre 12 et 64 caractères (11 saisis)')).toBeVisible()
+    await userEvent.type(password, '2')
+    expect(screen.queryByText(/caractères \(\d+ saisis?\)/)).not.toBeInTheDocument()
+
+    await userEvent.clear(pseudo)
+    await userEvent.type(pseudo, 'camille_o')
+    expect(screen.queryByText(pseudoError)).not.toBeInTheDocument()
+    expect(pseudo).toBeValid()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('ne signale rien en passant sur un champ resté vide', async () => {
+    renderRoute('/inscription')
+    await userEvent.click(screen.getByLabelText('Adresse e-mail'))
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+    expect(screen.getByLabelText('Adresse e-mail')).not.toHaveAttribute('aria-invalid')
+    expect(screen.getByLabelText('Pseudo')).not.toHaveAttribute('aria-invalid')
+    expect(screen.getByLabelText('Mot de passe')).not.toHaveAttribute('aria-invalid')
+  })
+
+  it("efface l'erreur de l'API quand on corrige le champ, pas en le quittant", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          type: '/errors/conflict',
+          status: 409,
+          errors: [{ field: 'pseudo', message: 'Ce pseudo est déjà utilisé' }],
+        },
+        409,
+      ),
+    )
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+    expect(await screen.findByText('Ce pseudo est déjà utilisé')).toBeVisible()
+
+    expect(screen.getByLabelText('Pseudo')).toHaveFocus()
+    await userEvent.tab()
+    expect(screen.getByText('Ce pseudo est déjà utilisé')).toBeVisible()
+
+    await userEvent.type(screen.getByLabelText('Pseudo'), '2')
+    expect(screen.queryByText('Ce pseudo est déjà utilisé')).not.toBeInTheDocument()
   })
 
   it('désactive le bouton pendant l’envoi pour éviter les doubles inscriptions', async () => {
@@ -153,9 +239,12 @@ describe('écran /inscription (LOOT-336)', () => {
 
   it('chaque champ a un libellé visible relié au champ (ENF-004)', () => {
     renderRoute('/inscription')
-    expect(screen.getByLabelText('Adresse e-mail (obligatoire)')).toHaveAttribute('type', 'email')
-    expect(screen.getByLabelText('Pseudo (obligatoire)')).toBeInTheDocument()
-    expect(screen.getByLabelText('Mot de passe (obligatoire)')).toHaveAttribute('type', 'password')
+    expect(screen.getByText('Tous les champs sont obligatoires.')).toBeVisible()
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveAttribute('type', 'email')
+    expect(screen.getByLabelText('Adresse e-mail')).toBeRequired()
+    expect(screen.getByLabelText('Pseudo')).toBeRequired()
+    expect(screen.getByLabelText('Mot de passe')).toHaveAttribute('type', 'password')
+    expect(screen.getByLabelText('Mot de passe')).toBeRequired()
     const roles = screen.getByRole('group', { name: 'Je souhaite' })
     expect(within(roles).getByRole('radio', { name: /Participer à des chasses/ })).toBeVisible()
     expect(within(roles).getByRole('radio', { name: /Créer et publier des chasses/ })).toBeVisible()
@@ -165,20 +254,37 @@ describe('écran /inscription (LOOT-336)', () => {
     expect(screen.getByRole('checkbox', { name: "J'ai 15 ans ou plus" })).toBeVisible()
   })
 
-  it('indique que 12 caractères sont le minimum pour le mot de passe', () => {
+  it('indique la longueur attendue du mot de passe', () => {
     renderRoute('/inscription')
     expect(screen.getByLabelText(/Mot de passe/)).toHaveAccessibleDescription(
-      expect.stringContaining('12 caractères minimum.'),
+      expect.stringContaining('Entre 12 et 64 caractères.'),
     )
   })
 
   it('porte un lien vers la page Confidentialité depuis le formulaire', () => {
     renderRoute('/inscription')
-    const link = within(screen.getByRole('main')).getByRole('link', { name: 'Confidentialité' })
+    const link = screen.getByRole('link', { name: 'Confidentialité' })
     expect(link).toHaveAttribute('href', '/confidentialite')
   })
 
-  it('replie une erreur réseau sur un message global sans toucher aux champs', async () => {
+  it('propose de se connecter quand on a déjà un compte', () => {
+    renderRoute('/inscription')
+    expect(screen.getByRole('link', { name: 'Se connecter' })).toHaveAttribute('href', '/connexion')
+  })
+
+  it("s'affiche sans en-tête, navigation ni pied de page, même connecté", () => {
+    session.setTokens({
+      accessToken: fakeAccessToken({ sub: 'u1', role: 'JOUEUR' }),
+      refreshToken: 'r1',
+    })
+    renderRoute('/inscription')
+    expect(screen.getByRole('heading', { level: 1, name: 'Créer un compte' })).toBeVisible()
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
+  })
+
+  it('conserve la saisie sauf le mot de passe après une erreur réseau (P-01 L-08)', async () => {
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
     renderRoute('/inscription')
 
@@ -188,7 +294,29 @@ describe('écran /inscription (LOOT-336)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
     )
-    expect(screen.getByLabelText(/Adresse e-mail/)).not.toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Vos informations sont conservées. Saisissez à nouveau votre mot de passe.',
+    )
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveValue('camille@exemple.fr')
+    expect(screen.getByLabelText('Adresse e-mail')).not.toHaveAttribute('aria-invalid')
+    expect(screen.getByLabelText('Pseudo')).toHaveValue('camille_rando')
+    expect(screen.getByRole('radio', { name: /Participer à des chasses/ })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: /15 ans ou plus/ })).toBeChecked()
+    expect(screen.getByLabelText('Mot de passe')).toHaveValue('')
+    expect(screen.getByLabelText('Mot de passe')).not.toHaveAttribute('aria-invalid')
+  })
+
+  it('garde le mot de passe quand le serveur répond par une erreur', async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ type: '/errors/internal', status: 500 }, 500))
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /^Une erreur est survenue, réessayez plus tard$/,
+    )
+    expect(screen.getByLabelText('Mot de passe')).toHaveValue('motdepasse-solide')
   })
 })
 

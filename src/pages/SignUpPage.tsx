@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router'
 import { apiRequest } from '../api/httpClient'
@@ -12,6 +12,7 @@ import {
   PasswordField,
   TextField,
   focusFirstInvalid,
+  useAfterClick,
 } from '../components/ui'
 import './SignUpPage.css'
 
@@ -28,6 +29,11 @@ interface FormValues {
 
 type FieldErrors = Partial<Record<keyof FormValues, string>>
 
+interface GlobalError {
+  title: string
+  text?: string
+}
+
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const PSEUDO_PATTERN = /^[A-Za-z0-9_-]{3,20}$/
 
@@ -38,19 +44,15 @@ function validate(values: FormValues): FieldErrors {
     next.email = 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr'
   }
   if (!PSEUDO_PATTERN.test(values.pseudo)) {
-    next.pseudo = 'Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, _ ou -.'
+    next.pseudo = '3 à 20 caractères : lettres, chiffres, _ ou -, sans espace'
   }
-  if (values.password.length < 12 || values.password.length > 64) {
-    next.password = 'Le mot de passe doit contenir 12 à 64 caractères.'
+  const passwordLength = values.password.length
+  if (passwordLength < 12 || passwordLength > 64) {
+    const typed = passwordLength > 1 ? 'saisis' : 'saisi'
+    next.password = `Entre 12 et 64 caractères (${passwordLength} ${typed})`
   }
   if (!values.role) {
-    next.role = 'Choisissez votre rôle.'
-  }
-  if (!values.terms) {
-    next.terms = "Cochez les conditions d'utilisation pour continuer."
-  }
-  if (!values.age) {
-    next.age = 'Confirmez avoir 15 ans ou plus pour continuer.'
+    next.role = 'Choisissez votre rôle'
   }
   return next
 }
@@ -73,6 +75,8 @@ function mapApiFieldErrors(error: unknown): FieldErrors {
 export function SignUpPage() {
   const navigate = useNavigate()
   const formRef = useRef<HTMLFormElement>(null)
+  const submitReasonId = useId()
+  const afterClick = useAfterClick()
   const [values, setValues] = useState<FormValues>({
     email: '',
     pseudo: '',
@@ -82,16 +86,30 @@ export function SignUpPage() {
     age: false,
   })
   const [errors, setErrors] = useState<FieldErrors>({})
-  const [globalError, setGlobalError] = useState<string | null>(null)
+  const [globalError, setGlobalError] = useState<GlobalError | null>(null)
   const [busy, setBusy] = useState(false)
+  const consentGiven = values.terms && values.age
 
   function update<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((previous) => ({ ...previous, [key]: value }))
+    // Une erreur affichée suit la saisie et disparaît dès que la valeur convient. Celle de l'API
+    // portait sur l'ancienne valeur, elle s'efface aussi.
+    setErrors((previous) =>
+      previous[key] ? { ...previous, [key]: validate({ ...values, [key]: value })[key] } : previous,
+    )
+  }
+
+  // RG-01, RG-02 : contrôle en quittant un champ rempli, sans attendre l'envoi. Un champ resté
+  // vide n'est signalé qu'à l'envoi.
+  function handleBlur(key: 'email' | 'pseudo' | 'password') {
+    if (!values[key]) return
+    const error = validate(values)[key]
+    if (error) afterClick(() => setErrors((previous) => ({ ...previous, [key]: error })))
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy) return
+    if (busy || !consentGiven) return
     const localErrors = validate(values)
     if (Object.keys(localErrors).length > 0) {
       flushSync(() => {
@@ -124,7 +142,9 @@ export function SignUpPage() {
       const hasFieldErrors = Object.keys(fieldErrors).length > 0
       flushSync(() => {
         setErrors(fieldErrors)
-        setGlobalError(hasFieldErrors ? null : getRegisterErrorMessage(error))
+        setGlobalError(hasFieldErrors ? null : getRegisterError(error))
+        // P-01 L-08 : la saisie est conservée après une erreur réseau, sauf le mot de passe.
+        if (isNetworkError(error)) setValues((previous) => ({ ...previous, password: '' }))
         setBusy(false)
       })
       if (hasFieldErrors) focusFirstInvalid(formRef.current)
@@ -133,40 +153,47 @@ export function SignUpPage() {
 
   return (
     <AuthLayout>
-      <div className="stack stack--tight">
-        <h1 className="sign-up__title">Créer un compte</h1>
-        <p className="text-muted">Choisissez votre rôle, inscrivez-vous en moins d'une minute.</p>
+      <div className="sign-up__heading stack stack--tight">
+        <h1>Créer un compte</h1>
+        <p className="text-muted">Tous les champs sont obligatoires.</p>
       </div>
-      {globalError && <Message tone="error" title={globalError} />}
+      {globalError && (
+        <Message tone="error" title={globalError.title}>
+          {globalError.text}
+        </Message>
+      )}
       <form ref={formRef} className="stack stack--loose" noValidate onSubmit={handleSubmit}>
         <TextField
           label="Adresse e-mail"
           name="email"
           type="email"
           autoComplete="email"
-          requirement="required"
+          required
           value={values.email}
           onChange={(event) => update('email', event.target.value)}
+          onBlur={() => handleBlur('email')}
           error={errors.email}
         />
         <TextField
           label="Pseudo"
           name="pseudo"
           autoComplete="username"
-          requirement="required"
-          help="3 à 20 caractères : lettres, chiffres, _ ou -."
+          required
+          help="3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les organisateurs des chasses que vous rejoignez."
           value={values.pseudo}
           onChange={(event) => update('pseudo', event.target.value)}
+          onBlur={() => handleBlur('pseudo')}
           error={errors.pseudo}
         />
         <PasswordField
           label="Mot de passe"
           name="password"
           autoComplete="new-password"
-          requirement="required"
-          help="12 caractères minimum."
+          required
+          help="Entre 12 et 64 caractères."
           value={values.password}
           onChange={(event) => update('password', event.target.value)}
+          onBlur={() => handleBlur('password')}
           error={errors.password}
         />
         <ChoiceCards<Role>
@@ -186,40 +213,65 @@ export function SignUpPage() {
             },
           ]}
         />
-        <Checkbox
-          label="J'accepte les conditions d'utilisation"
-          name="terms"
-          checked={values.terms}
-          onChange={(event) => update('terms', event.target.checked)}
-          error={errors.terms}
-        />
-        <Checkbox
-          label="J'ai 15 ans ou plus"
-          name="age"
-          checked={values.age}
-          onChange={(event) => update('age', event.target.checked)}
-          error={errors.age}
-        />
-        <Button type="submit" fullWidth busy={busy}>
-          Créer mon compte
-        </Button>
+        <div className="stack stack--tight">
+          <Checkbox
+            label="J'accepte les conditions d'utilisation"
+            name="terms"
+            checked={values.terms}
+            onChange={(event) => update('terms', event.target.checked)}
+          />
+          <Checkbox
+            label="J'ai 15 ans ou plus"
+            name="age"
+            checked={values.age}
+            onChange={(event) => update('age', event.target.checked)}
+          />
+        </div>
+        <div className="stack stack--tight">
+          <Button
+            type="submit"
+            fullWidth
+            busy={busy}
+            disabled={!consentGiven}
+            aria-describedby={consentGiven ? undefined : submitReasonId}
+          >
+            Créer mon compte
+          </Button>
+          {!consentGiven && (
+            <p className="text-sm text-muted" id={submitReasonId}>
+              Cochez les deux cases pour créer votre compte.
+            </p>
+          )}
+        </div>
+        <p className="text-sm text-muted">
+          Pour savoir quelles données sont collectées et pourquoi, consultez la page{' '}
+          <Link to="/confidentialite">Confidentialité</Link>.
+        </p>
       </form>
-      <p className="sign-up__links">
-        <Link to="/connexion">J'ai déjà un compte</Link>
-        <Link to="/confidentialite">Confidentialité</Link>
+      <p className="sign-up__switch">
+        Déjà un compte&nbsp;? <Link to="/connexion">Se connecter</Link>
       </p>
     </AuthLayout>
   )
+}
+
+function isNetworkError(error: unknown): boolean {
+  return error instanceof ApiError && error.kind === 'network'
 }
 
 /**
  * Message global d'inscription : un 409 sans tableau errors affiche son detail en français ;
  * les autres cas passent par la traduction commune DOC-02 §8.
  */
-function getRegisterErrorMessage(error: unknown): string {
+function getRegisterError(error: unknown): GlobalError {
   if (error instanceof ApiError && error.status === 409) {
     const detail = error.problem?.detail?.trim()
-    if (detail) return detail
+    if (detail) return { title: detail }
   }
-  return getErrorMessage(error)
+  return {
+    title: getErrorMessage(error),
+    text: isNetworkError(error)
+      ? 'Vos informations sont conservées. Saisissez à nouveau votre mot de passe.'
+      : undefined,
+  }
 }
