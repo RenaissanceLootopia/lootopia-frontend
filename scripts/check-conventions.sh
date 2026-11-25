@@ -16,15 +16,20 @@ check_subject 'Titre de la PR' "${PR_TITLE:?Titre de la PR requis}"
 base=${1:?SHA de la base requis}
 head=${2:?SHA de la tête requis}
 
+# Les commits déjà présents dans la base ne sont jamais revérifiés.
+exclusions=("^$base")
+
 # Lors de l'installation sur main, les commits antérieurs à la convention restent valides.
 if [[ ${BASE_REF:-} == main ]] && ! git cat-file -e "$base:scripts/check-conventions.sh" 2>/dev/null; then
   setup=$(git log --format=%H --diff-filter=A "$base..$head" -- scripts/check-conventions.sh)
   if [[ -n $setup ]]; then
-    base=$(git rev-parse "$setup^")
+    exclusions+=("^$(git rev-parse "$setup^")")
   fi
 fi
 
-commits=$(git rev-list "$base..$head")
+# Les commits de fusion (« Merge pull request #… ») sont écrits par GitHub : seuls les
+# commits des développeurs sont vérifiés.
+commits=$(git rev-list --no-merges "$head" "${exclusions[@]}")
 while IFS= read -r commit; do
   [[ -n $commit ]] || continue
   check_subject "Commit $commit" "$(git show -s --format=%s "$commit")"
