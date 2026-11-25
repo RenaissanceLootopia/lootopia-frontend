@@ -1,0 +1,27 @@
+/* Polices hébergées dans public/fonts/ (licence SIL OFL 1.1, fichiers OFL-*.txt à côté).
+   Aucun CDN : la politique de sécurité prévue (default-src 'self') les bloquerait.
+   Mêmes déclarations que brand/variables-design.css, vérifiées par scripts/design-tokens.test.ts. */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/outfit-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/public-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/public-sans-600.woff2') format('woff2');
+}

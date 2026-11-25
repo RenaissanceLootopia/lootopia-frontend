@@ -1,0 +1,76 @@
+/* Cartes et carte cliquable (charte §9). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-5);
+  }
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card__title {
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-xl);
+  color: var(--color-text);
+}
+
+.card--link {
+  position: relative;
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.card--link:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link:hover {
+  color: inherit;
+}
+
+/* La zone du lien couvre toute la carte ; le focus s'affiche autour de la carte. */
+.card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card--link:has(.card__link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.card__chevron {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-accent);
+}

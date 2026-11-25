@@ -1,8 +1,9 @@
+import { Page, PageHeader } from '../components/ui'
+
 export function LoginPage() {
   return (
-    <section>
-      <h1>Connexion</h1>
-      <p>Le formulaire de connexion arrive bientôt.</p>
-    </section>
+    <Page>
+      <PageHeader title="Connexion" intro="Le formulaire de connexion arrive bientôt." />
+    </Page>
   )
 }
