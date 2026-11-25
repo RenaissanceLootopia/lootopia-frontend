@@ -1,0 +1,154 @@
+/* Lien retour, fil d'Ariane, sommaire et gabarits de page. */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-height: var(--control-min-height);
+}
+
+.back-link svg {
+  flex: none;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.breadcrumb__item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+}
+
+.breadcrumb__item svg {
+  flex: none;
+}
+
+.page-toc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-toc__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  padding: 0 var(--space-3);
+  border-left: 3px solid var(--color-border-subtle);
+}
+
+.page-toc__link[aria-current='true'] {
+  border-left-color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- Gabarits de page ---------- */
+
+.page {
+  --page-gutter: var(--space-4);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--space-5) var(--page-gutter) var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    --page-gutter: var(--space-5);
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+}
+
+.page--centered {
+  justify-content: center;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.page-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .page-header--actions {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .page-header__actions {
+    flex: none;
+  }
+}
+
+.two-columns,
+.doc-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.two-columns__main,
+.two-columns__aside,
+.doc-layout__toc,
+.doc-layout__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.doc-layout__text {
+  max-width: 44rem;
+}
+
+@media (min-width: 64rem) {
+  .two-columns {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--space-6);
+  }
+
+  .doc-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .doc-layout__toc {
+    position: sticky;
+    top: var(--space-5);
+  }
+}

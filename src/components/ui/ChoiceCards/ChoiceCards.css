@@ -1,0 +1,124 @@
+/* Choix en carte : un bouton radio par carte, titre et aide (inventaire, Formulaires). */
+
+.choice-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-cards__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.choice-cards__options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .choice-cards__options--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--control-min-height);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.choice-card:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* Choisi : contour 2 px de marque, la marge interne compense le contour plus épais. */
+.choice-card:has(.choice-card__input:checked) {
+  padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
+  border: var(--border-width-strong) solid var(--color-brand);
+  background: var(--color-brand-subtle);
+}
+
+.choice-card:has(.choice-card__input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.choice-cards--invalid .choice-card:not(:has(:checked)) {
+  border-color: var(--color-error);
+}
+
+.choice-card__radio {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: var(--border-width-strong) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+}
+
+.choice-card__input:checked + .choice-card__radio {
+  border-color: var(--color-brand);
+}
+
+.choice-card__input:checked + .choice-card__radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+}
+
+.choice-card:has(.choice-card__input:disabled) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.choice-card__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.choice-card__title {
+  font-weight: var(--weight-semibold);
+}
+
+.choice-card__help,
+.choice-cards__help {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.choice-cards__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.choice-cards__error svg {
+  flex: none;
+  margin-top: 2px;
+}

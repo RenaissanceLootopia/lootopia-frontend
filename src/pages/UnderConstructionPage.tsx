@@ -1,8 +1,9 @@
+import { Page, PageHeader } from '../components/ui'
+
 export function UnderConstructionPage({ title }: { title: string }) {
   return (
-    <section>
-      <h1>{title}</h1>
-      <p>Cette page est en cours de construction.</p>
-    </section>
+    <Page>
+      <PageHeader title={title} intro="Cette page est en cours de construction." />
+    </Page>
   )
 }

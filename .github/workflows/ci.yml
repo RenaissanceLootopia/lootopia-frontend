@@ -26,3 +26,5 @@ jobs:
         run: npm run test
       - name: Build
         run: npm run build
+      - name: Page de démonstration absente du build
+        run: npm run verify:build

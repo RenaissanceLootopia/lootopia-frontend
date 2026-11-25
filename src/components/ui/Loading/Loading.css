@@ -1,0 +1,66 @@
+/* Indicateur de chargement et squelettes. */
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.loading__icon {
+  flex: none;
+}
+
+/* La rotation n'existe que si le mouvement n'est pas réduit ; sinon l'icône reste fixe. */
+@media (prefers-reduced-motion: no-preference) {
+  .loading__icon {
+    animation: loading-spin 1s linear infinite;
+  }
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.skeleton--title {
+  width: 70%;
+  height: 24px;
+}
+
+.skeleton--medium {
+  width: 60%;
+}
+
+.skeleton--short {
+  width: 40%;
+}
+
+.skeleton--block {
+  height: 120px;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton--field {
+  height: var(--control-min-height);
+  border-radius: var(--radius-md);
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
