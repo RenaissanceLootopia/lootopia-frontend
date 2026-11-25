@@ -1,8 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { session } from '../api/session'
-import { fakeAccessToken, jsonResponse, renderRoute } from '../test/renderRoute'
+import { jsonResponse, renderRoute } from '../test/renderRoute'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -38,6 +37,9 @@ describe('écran /inscription (LOOT-336)', () => {
     })
     expect(router.state.location.pathname).toBe('/connexion')
     expect(await screen.findByText('Compte créé, vous pouvez vous connecter.')).toBeVisible()
+    // P-01 étape 5 : il ne reste que le mot de passe à saisir.
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveValue('camille@exemple.fr')
+    expect(screen.getByLabelText('Mot de passe')).toHaveFocus()
   })
 
   it('envoie le rôle ORGANISATEUR quand on le choisit', async () => {
@@ -272,11 +274,7 @@ describe('écran /inscription (LOOT-336)', () => {
     expect(screen.getByRole('link', { name: 'Se connecter' })).toHaveAttribute('href', '/connexion')
   })
 
-  it("s'affiche sans en-tête, navigation ni pied de page, même connecté", () => {
-    session.setTokens({
-      accessToken: fakeAccessToken({ sub: 'u1', role: 'JOUEUR' }),
-      refreshToken: 'r1',
-    })
+  it("s'affiche sans en-tête, navigation ni pied de page", () => {
     renderRoute('/inscription')
     expect(screen.getByRole('heading', { level: 1, name: 'Créer un compte' })).toBeVisible()
     expect(screen.queryByRole('banner')).not.toBeInTheDocument()

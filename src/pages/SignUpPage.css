@@ -1,7 +1,0 @@
-/* Titre et bascule centrés tant que le formulaire est en colonne (AuthLayout, sous 64 rem). */
-@media (max-width: 63.99rem) {
-  .sign-up__heading,
-  .sign-up__switch {
-    text-align: center;
-  }
-}

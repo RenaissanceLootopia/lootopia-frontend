@@ -2,7 +2,9 @@ import { useId, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router'
 import { apiRequest } from '../api/httpClient'
-import { ApiError, getErrorMessage, getFieldErrors } from '../api/errors'
+import { ApiError, getErrorMessage, getFieldErrors, isNetworkError } from '../api/errors'
+import type { Role } from '../api/session'
+import { INVALID_EMAIL, isValidEmail } from '../auth/email'
 import {
   AuthLayout,
   Button,
@@ -14,9 +16,6 @@ import {
   focusFirstInvalid,
   useAfterClick,
 } from '../components/ui'
-import './SignUpPage.css'
-
-type Role = 'JOUEUR' | 'ORGANISATEUR'
 
 interface FormValues {
   email: string
@@ -34,14 +33,13 @@ interface GlobalError {
   text?: string
 }
 
-const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const PSEUDO_PATTERN = /^[A-Za-z0-9_-]{3,20}$/
 
 // RG-02 : contrôles côté client pour éviter un aller-retour inutile, l'API reste l'arbitre final.
 function validate(values: FormValues): FieldErrors {
   const next: FieldErrors = {}
-  if (!EMAIL_PATTERN.test(values.email)) {
-    next.email = 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr'
+  if (!isValidEmail(values.email)) {
+    next.email = INVALID_EMAIL
   }
   if (!PSEUDO_PATTERN.test(values.pseudo)) {
     next.pseudo = '3 à 20 caractères : lettres, chiffres, _ ou -, sans espace'
@@ -135,7 +133,7 @@ export function SignUpPage() {
       })
       navigate('/connexion', {
         replace: true,
-        state: { flash: 'Compte créé, vous pouvez vous connecter.' },
+        state: { flash: 'Compte créé, vous pouvez vous connecter.', email: values.email },
       })
     } catch (error) {
       const fieldErrors = mapApiFieldErrors(error)
@@ -153,7 +151,7 @@ export function SignUpPage() {
 
   return (
     <AuthLayout>
-      <div className="sign-up__heading stack stack--tight">
+      <div className="auth-layout__heading stack stack--tight">
         <h1>Créer un compte</h1>
         <p className="text-muted">Tous les champs sont obligatoires.</p>
       </div>
@@ -248,15 +246,11 @@ export function SignUpPage() {
           <Link to="/confidentialite">Confidentialité</Link>.
         </p>
       </form>
-      <p className="sign-up__switch">
+      <p className="auth-layout__link">
         Déjà un compte&nbsp;? <Link to="/connexion">Se connecter</Link>
       </p>
     </AuthLayout>
   )
-}
-
-function isNetworkError(error: unknown): boolean {
-  return error instanceof ApiError && error.kind === 'network'
 }
 
 /**

@@ -23,6 +23,14 @@
   margin: 0 auto var(--space-2);
 }
 
+/* Titre et liens du bas centrés tant que le formulaire est en colonne. */
+@media (max-width: 63.99rem) {
+  .auth-layout__heading,
+  .auth-layout__link {
+    text-align: center;
+  }
+}
+
 @media (min-width: 64rem) {
   .auth-layout {
     display: grid;

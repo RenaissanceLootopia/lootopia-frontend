@@ -55,10 +55,12 @@ scripts/          génération des variables CSS, vérification du build, test d
 
 ## Session et erreurs
 
-- `src/api/httpClient.ts` est le seul point d'entrée vers l'API. Il ajoute le jeton d'accès, tente un refresh sur un 401 puis rejoue la requête une fois. Si le refresh échoue, la session est vidée et l'utilisateur revient sur `/connexion`.
-- Le jeton d'accès reste en mémoire, le jeton de rafraîchissement va dans le localStorage (ADR-002 du backend).
+- `src/api/httpClient.ts` est le seul point d'entrée vers l'API. Il ajoute le jeton d'accès, tente un refresh sur un 401 puis rejoue la requête une fois. Si l'API refuse le refresh, la session est vidée et l'utilisateur revient sur `/connexion`. Si elle ne répond pas (réseau, 5xx), la session est gardée.
+- Le jeton d'accès reste en mémoire, le jeton de rafraîchissement va dans le localStorage (ADR-002 du backend). Un seul onglet à la fois échange le jeton : l'API coupe toutes les sessions d'un compte quand un jeton déjà utilisé revient.
+- `AuthProvider` (`src/auth/`) restaure la session au chargement : refresh, puis `GET /api/me`. `useAuth()` donne l'utilisateur, l'état de la session, `login` et `logout`. La déconnexion vide la session locale sans attendre l'API.
 - `getErrorMessage` (`src/api/errors.ts`) traduit les erreurs RFC 9457 en messages en français (DOC-02 §8, ADR-003) ; `ErrorMessage` (`src/components/ErrorMessage/`) les affiche dans un message d'erreur avec un bouton Réessayer facultatif. On n'affiche jamais le détail technique.
-- Les gardes `RequireAuth` et `RequireRole` ne servent qu'à l'affichage : l'API reste seule juge des droits.
+- Les gardes `RequireAuth` (connecté), `RequireRole` (rôle) et `GuestOnly` (`/connexion` et `/inscription`, réservés aux visiteurs) ne servent qu'à l'affichage : l'API reste seule juge des droits.
+- L'accueil de chaque rôle est dans `HOME_PATHS` (`src/components/navigation.ts`).
 
 ## Thème et composants
 

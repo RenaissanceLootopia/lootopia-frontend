@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { jsonResponse } from '../test/renderRoute'
 import { API_URL } from './config'
 import { ApiError } from './errors'
-import { apiRequest, setSessionExpiredHandler } from './httpClient'
+import { apiRequest, refreshSession, setSessionExpiredHandler } from './httpClient'
 import { session } from './session'
 
 const fetchMock = vi.fn<typeof fetch>()
@@ -67,7 +67,59 @@ describe('apiRequest', () => {
     await expect(apiRequest('/me')).rejects.toMatchObject({ status: 401 })
     expect(session.getAccessToken()).toBeNull()
     expect(session.getRefreshToken()).toBeNull()
+    expect(session.isExpired()).toBe(true)
     expect(onExpired).toHaveBeenCalledOnce()
+  })
+
+  it.each([
+    ['une panne du serveur', () => Promise.resolve(jsonResponse({ status: 503 }, 503))],
+    ['une coupure réseau', () => Promise.reject(new TypeError('Failed to fetch'))],
+  ])('garde la session quand le refresh échoue sur %s', async (_, refreshAnswer) => {
+    const onExpired = vi.fn()
+    setSessionExpiredHandler(onExpired)
+    session.setTokens({ accessToken: 'acces-1', refreshToken: 'refresh-1' })
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ type: '/errors/unauthenticated' }, 401))
+      .mockImplementationOnce(refreshAnswer)
+
+    await expect(apiRequest('/me')).rejects.toBeInstanceOf(ApiError)
+    expect(session.getRefreshToken()).toBe('refresh-1')
+    expect(onExpired).not.toHaveBeenCalled()
+  })
+
+  it("ne rouvre pas une session fermée pendant l'appel de refresh (EF-004)", async () => {
+    session.setTokens({ accessToken: 'acces-1', refreshToken: 'refresh-1' })
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ type: '/errors/unauthenticated' }, 401))
+      .mockImplementationOnce(() => {
+        session.clear()
+        return Promise.resolve(jsonResponse({ accessToken: 'acces-2', refreshToken: 'refresh-2' }))
+      })
+
+    await expect(apiRequest('/me')).rejects.toMatchObject({ status: 401 })
+    expect(session.getAccessToken()).toBeNull()
+    expect(session.getRefreshToken()).toBeNull()
+    expect(session.isExpired()).toBe(false)
+  })
+
+  it('attend le verrou des autres onglets puis échange le jeton le plus récent (RG-24)', async () => {
+    const request = vi.fn((_name: string, task: () => Promise<boolean>) => {
+      // Un autre onglet tenait le verrou et vient d'échanger refresh-1.
+      localStorage.setItem('lootopia.refreshToken', 'refresh-2')
+      return task()
+    })
+    vi.stubGlobal('navigator', { locks: { request } })
+    session.setTokens({ accessToken: 'acces-1', refreshToken: 'refresh-1' })
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({ accessToken: 'acces-3', refreshToken: 'refresh-3' }),
+    )
+
+    await expect(refreshSession()).resolves.toBe(true)
+    expect(request).toHaveBeenCalledOnce()
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      refreshToken: 'refresh-2',
+    })
+    expect(session.getRefreshToken()).toBe('refresh-3')
   })
 
   it("transforme l'absence de réponse en erreur réseau", async () => {

@@ -1,13 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiRequest } from './api/httpClient'
 import { createQueryClient } from './api/queryClient'
-import { session } from './api/session'
 import { ErrorMessage } from './components/ErrorMessage/ErrorMessage'
-import { fakeAccessToken, jsonResponse, renderRoute } from './test/renderRoute'
+import { renderRoute, signIn } from './test/renderRoute'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -15,10 +13,6 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock)
   fetchMock.mockReset()
 })
-
-function signIn(role: 'JOUEUR' | 'ORGANISATEUR') {
-  session.setTokens({ accessToken: fakeAccessToken({ sub: 'u1', role }), refreshToken: 'r1' })
-}
 
 describe('routes', () => {
   it("affiche l'accueil avec un lien d'évitement vers le contenu", () => {
@@ -43,38 +37,26 @@ describe('routes', () => {
 
   it('refuse une page Organisateur à un Joueur', () => {
     signIn('JOUEUR')
+    renderRoute('/organisateur/chasses')
+    expect(screen.getByText("Vous n'avez pas accès à cette page")).toBeVisible()
+  })
+
+  it('refuse à un Joueur toutes les adresses sous /organisateur', () => {
+    signIn('JOUEUR')
     renderRoute('/organisateur')
     expect(screen.getByText("Vous n'avez pas accès à cette page")).toBeVisible()
   })
 
   it('ouvre la page Organisateur à un Organisateur', () => {
     signIn('ORGANISATEUR')
-    renderRoute('/organisateur')
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Tableau de bord Organisateur' }),
-    ).toBeVisible()
+    renderRoute('/organisateur/chasses')
+    expect(screen.getByRole('heading', { level: 1, name: 'Mes chasses' })).toBeVisible()
   })
 
-  it('restaure la session au rechargement grâce au jeton de rafraîchissement', async () => {
-    localStorage.setItem('lootopia.refreshToken', 'r1')
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse({
-        accessToken: fakeAccessToken({ sub: 'u1', role: 'JOUEUR' }),
-        refreshToken: 'r2',
-      }),
-    )
-    renderRoute('/mon-espace')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Mon espace' })).toBeVisible()
-  })
-
-  it('déconnecte même quand l’API ne répond pas', async () => {
-    signIn('JOUEUR')
-    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
-    const router = renderRoute('/mon-espace')
-
-    await userEvent.click(screen.getByRole('button', { name: 'Se déconnecter' }))
-    expect(router.state.location.pathname).toBe('/connexion')
-    expect(session.getRefreshToken()).toBeNull()
+  it('mène de /organisateur à la liste des chasses', () => {
+    signIn('ORGANISATEUR')
+    const router = renderRoute('/organisateur')
+    expect(router.state.location.pathname).toBe('/organisateur/chasses')
   })
 })
 
