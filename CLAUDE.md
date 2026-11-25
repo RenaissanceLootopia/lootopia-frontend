@@ -27,7 +27,7 @@ Prototype de chasse au trésor par étapes pour le client Out of Cache (projet f
 
 Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/story/SKILL.md`).
 
-- Branche par ticket : `LOOT-xxx-description-courte`. Commit et titre de PR commencent par la clé Jira.
+- Git flow : les branches partent de `develop` et s'appellent `feature/LOOT-xxx/description-courte` (story, tâche) ou `fix/LOOT-xxx/description-courte` (bug). Les pull requests visent `develop` ; `main` ne reçoit que des livraisons. Commit et titre de PR commencent par la clé Jira.
 - Les commits et pull requests sont au nom du développeur, sans aucune mention de Claude (réglé dans `.claude/settings.json`).
 - Jamais de tiret cadratin ni demi-cadratin dans le code, les commits, les PR, Jira ou Confluence.
 - Aucun secret dans le dépôt.
