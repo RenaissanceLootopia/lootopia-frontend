@@ -32,6 +32,7 @@ export {
   type TextFieldProps,
 } from './Field/Field'
 export { focusFirstInvalid } from './Field/focusFirstInvalid'
+export { useAfterClick } from './Field/useAfterClick'
 export {
   Loading,
   Skeleton,
