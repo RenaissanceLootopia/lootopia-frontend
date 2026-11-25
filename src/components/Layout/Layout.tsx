@@ -7,12 +7,12 @@ import { SiteFooter, SiteHeader, TabBar } from '../ui'
 import './Layout.css'
 
 export interface LayoutProps {
-  /** Sans en-tête, pied de page ni barre d'onglets (maquettes : E-02 occupe toute la page). */
+  /** Sans en-tête, pied de page ni barre d'onglets (E-01 et E-02 occupent toute la page). */
   bare?: boolean
 }
 
 export function Layout({ bare = false }: LayoutProps) {
-  const { user, logout } = useAuth()
+  const { status, user, logout } = useAuth()
   const navigate = useNavigate()
   const navItems = user && !bare ? NAV_ITEMS[user.role] : []
 
@@ -20,8 +20,8 @@ export function Layout({ bare = false }: LayoutProps) {
     setSessionExpiredHandler(() => navigate('/connexion', { replace: true }))
   }, [navigate])
 
-  async function handleLogout() {
-    await logout()
+  function handleLogout() {
+    void logout()
     navigate('/connexion')
   }
 
@@ -32,7 +32,12 @@ export function Layout({ bare = false }: LayoutProps) {
           <a className="skip-link" href="#contenu">
             Aller au contenu
           </a>
-          <SiteHeader navItems={navItems} signedIn={!!user} onLogout={handleLogout} />
+          <SiteHeader
+            navItems={navItems}
+            signedIn={!!user}
+            sessionPending={status === 'loading'}
+            onLogout={handleLogout}
+          />
         </>
       )}
       <main id="contenu" className="app__main" tabIndex={-1}>

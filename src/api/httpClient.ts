@@ -55,18 +55,38 @@ async function parse<T>(response: Response): Promise<T> {
 let refreshInFlight: Promise<boolean> | null = null
 
 /**
+ * Les onglets partagent le jeton de rafraîchissement, un seul à la fois peut l'échanger. Sans verrou,
+ * deux onglets rouverts ensemble présenteraient le même jeton et l'API couperait toutes les sessions
+ * du compte (RG-24).
+ */
+async function withRefreshLock(task: () => Promise<boolean>): Promise<boolean> {
+  // Absent hors HTTPS et localhost.
+  const locks = navigator.locks as LockManager | undefined
+  return locks ? await locks.request('lootopia.refresh', task) : await task()
+}
+
+/**
  * Échange le jeton de rafraîchissement contre une nouvelle paire de jetons (rotation, ADR-002).
  * Les appels simultanés partagent le même refresh, sinon le second présenterait un jeton déjà révoqué.
+ * Renvoie false si la session est perdue. Une panne de l'API ou du réseau lève une erreur et garde
+ * le jeton, qui reste valable.
  */
 export function refreshSession(): Promise<boolean> {
-  refreshInFlight ??= (async () => {
+  refreshInFlight ??= withRefreshLock(async () => {
     const refreshToken = session.getRefreshToken()
     if (!refreshToken) return false
     const response = await send('/auth/refresh', { method: 'POST', body: { refreshToken } }, null)
-    if (!response.ok) return false
-    session.setTokens(await parse<AuthTokens>(response))
+    const refused = response.status === 400 || response.status === 401
+    const tokens = refused ? null : await parse<AuthTokens>(response)
+    // Déconnexion pendant l'appel : la réponse ne doit pas rouvrir la session.
+    if (session.getRefreshToken() !== refreshToken) return false
+    if (!tokens) {
+      session.expire()
+      return false
+    }
+    session.setTokens(tokens)
     return true
-  })().finally(() => {
+  }).finally(() => {
     refreshInFlight = null
   })
   return refreshInFlight
@@ -83,7 +103,6 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     return parse<T>(await send(path, options, session.getAccessToken()))
   }
 
-  session.clear()
   onSessionExpired()
   return parse<T>(response)
 }

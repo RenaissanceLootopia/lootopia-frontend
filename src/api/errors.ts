@@ -23,6 +23,10 @@ export class ApiError extends Error {
   }
 }
 
+export function isNetworkError(error: unknown): boolean {
+  return error instanceof ApiError && error.kind === 'network'
+}
+
 export const MESSAGES = {
   network: 'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
   validation: 'Certains champs ne sont pas valides, corrigez-les puis réessayez.',
@@ -32,6 +36,7 @@ export const MESSAGES = {
   notFound: "Cette chasse n'existe pas ou n'est plus disponible",
   conflict: "L'action n'a pas pu aboutir, rechargez la page puis réessayez.",
   tooManyAttempts: 'Trop de tentatives, réessayez plus tard.',
+  loginLocked: 'Trop de tentatives, réessayez dans quelques minutes',
   internal: 'Une erreur est survenue, réessayez plus tard',
 } as const
 
@@ -51,7 +56,10 @@ function formatDelay(seconds: number): string {
 }
 
 interface ErrorMessageOptions {
-  /** Sur l'écran de connexion, un 401 veut dire identifiants faux et non session expirée. */
+  /**
+   * Sur l'écran de connexion, un 401 veut dire identifiants faux et non session expirée, et un 429
+   * un blocage de quelques minutes (RG-23).
+   */
   context?: 'login'
 }
 
@@ -77,9 +85,10 @@ export function getErrorMessage(error: unknown, options: ErrorMessageOptions = {
       return error.problem?.detail?.trim() || MESSAGES.conflict
     case '/errors/too-many-attempts': {
       const seconds = error.problem?.retryAfterSeconds
-      return seconds && seconds > 0
-        ? `Trop de tentatives, réessayez dans ${formatDelay(seconds)}.`
-        : MESSAGES.tooManyAttempts
+      if (seconds && seconds > 0) {
+        return `Trop de tentatives, réessayez dans ${formatDelay(seconds)}.`
+      }
+      return options.context === 'login' ? MESSAGES.loginLocked : MESSAGES.tooManyAttempts
     }
     default:
       return MESSAGES.internal

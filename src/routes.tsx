@@ -1,4 +1,5 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, type RouteObject } from 'react-router'
+import { GuestOnly } from './auth/GuestOnly'
 import { RequireAuth } from './auth/RequireAuth'
 import { RequireRole } from './auth/RequireRole'
 import { Layout } from './components/Layout/Layout'
@@ -29,7 +30,15 @@ export const routes: RouteObject[] = [
   {
     element: <Layout bare />,
     errorElement: <RouteErrorPage />,
-    children: [{ path: 'inscription', element: <SignUpPage /> }],
+    children: [
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: 'connexion', element: <LoginPage /> },
+          { path: 'inscription', element: <SignUpPage /> },
+        ],
+      },
+    ],
   },
   {
     element: <Layout />,
@@ -37,7 +46,6 @@ export const routes: RouteObject[] = [
     HydrateFallback: Loading,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'connexion', element: <LoginPage /> },
       { path: 'confidentialite', element: <PrivacyPage /> },
       ...devRoutes,
       {
@@ -55,12 +63,11 @@ export const routes: RouteObject[] = [
             ],
           },
           {
+            path: 'organisateur',
             element: <RequireRole role="ORGANISATEUR" />,
             children: [
-              {
-                path: 'organisateur',
-                element: <UnderConstructionPage title="Tableau de bord Organisateur" />,
-              },
+              { index: true, element: <Navigate to="chasses" replace /> },
+              { path: 'chasses', element: <UnderConstructionPage title="Mes chasses" /> },
             ],
           },
         ],

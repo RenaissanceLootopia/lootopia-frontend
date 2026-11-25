@@ -5,15 +5,21 @@ import User from 'lucide-react/icons/user'
 import type { Role } from '../api/session'
 import type { NavItem } from './ui'
 
+/** Accueil de chaque rôle après la connexion (EF-002). */
+export const HOME_PATHS: Record<Role, string> = {
+  JOUEUR: '/catalogue',
+  ORGANISATEUR: '/organisateur/chasses',
+}
+
 /** Navigation principale par rôle (maquettes, inventaire « En-tête du site »). */
 export const NAV_ITEMS: Record<Role, NavItem[]> = {
   JOUEUR: [
-    { to: '/catalogue', label: 'Catalogue', icon: LayoutGrid },
+    { to: HOME_PATHS.JOUEUR, label: 'Catalogue', icon: LayoutGrid },
     { to: '/mon-espace', label: 'Mon espace', icon: Award },
     { to: '/profil', label: 'Profil', icon: User },
   ],
   ORGANISATEUR: [
-    { to: '/organisateur', label: 'Mes chasses', icon: ListChecks },
+    { to: HOME_PATHS.ORGANISATEUR, label: 'Mes chasses', icon: ListChecks },
     { to: '/profil', label: 'Profil', icon: User },
   ],
 }
