@@ -1,0 +1,9 @@
+.sign-up__title {
+  margin: 0;
+}
+
+.sign-up__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}

@@ -1,0 +1,217 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { jsonResponse, renderRoute } from '../test/renderRoute'
+
+const fetchMock = vi.fn<typeof fetch>()
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', fetchMock)
+  fetchMock.mockReset()
+})
+
+async function fillValidForm(role: 'Participer à des chasses' | 'Créer et publier des chasses') {
+  await userEvent.type(screen.getByLabelText(/Adresse e-mail/), 'camille@exemple.fr')
+  await userEvent.type(screen.getByLabelText(/^Pseudo/), 'camille_rando')
+  await userEvent.type(screen.getByLabelText(/Mot de passe/), 'motdepasse-solide')
+  await userEvent.click(screen.getByRole('radio', { name: new RegExp(role) }))
+  await userEvent.click(screen.getByRole('checkbox', { name: /conditions d'utilisation/ }))
+  await userEvent.click(screen.getByRole('checkbox', { name: /15 ans ou plus/ }))
+}
+
+describe('écran /inscription (LOOT-336)', () => {
+  it('crée un compte Joueur et redirige vers /connexion avec un message de succès', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 201 }))
+    const router = renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(fetchMock).toHaveBeenCalledOnce()
+    const [, init] = fetchMock.mock.calls[0]
+    expect(JSON.parse(String(init?.body))).toEqual({
+      email: 'camille@exemple.fr',
+      pseudo: 'camille_rando',
+      password: 'motdepasse-solide',
+      role: 'JOUEUR',
+    })
+    expect(router.state.location.pathname).toBe('/connexion')
+    expect(await screen.findByText('Compte créé, vous pouvez vous connecter.')).toBeVisible()
+  })
+
+  it('envoie le rôle ORGANISATEUR quand on le choisit', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 201 }))
+    renderRoute('/inscription')
+
+    await fillValidForm('Créer et publier des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    const [, init] = fetchMock.mock.calls[0]
+    expect(JSON.parse(String(init?.body)).role).toBe('ORGANISATEUR')
+  })
+
+  it("affiche le message d'un e-mail déjà utilisé sous le champ, sans recharger la page", async () => {
+    // RG-22 : l'API refuse un e-mail déjà pris avec un 409 et un tableau errors par champ.
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          type: '/errors/conflict',
+          status: 409,
+          errors: [{ field: 'email', message: 'Cet e-mail est déjà utilisé' }],
+        },
+        409,
+      ),
+    )
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    const email = await screen.findByLabelText(/Adresse e-mail/)
+    expect(email).toHaveAccessibleDescription(
+      expect.stringContaining('Cet e-mail est déjà utilisé'),
+    )
+    expect(email).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.queryByText('Compte créé, vous pouvez vous connecter.')).not.toBeInTheDocument()
+  })
+
+  it('distingue clairement e-mail et pseudo déjà pris (409 par champ)', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          type: '/errors/conflict',
+          status: 409,
+          errors: [{ field: 'pseudo', message: 'Ce pseudo est déjà pris' }],
+        },
+        409,
+      ),
+    )
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    const pseudo = await screen.findByLabelText(/^Pseudo/)
+    expect(pseudo).toHaveAccessibleDescription(expect.stringContaining('Ce pseudo est déjà pris'))
+  })
+
+  it('reporte les erreurs par champ renvoyées par un 400', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          type: '/errors/validation',
+          status: 400,
+          errors: [{ field: 'password', message: 'Trop court' }],
+        },
+        400,
+      ),
+    )
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(await screen.findByLabelText(/Mot de passe/)).toHaveAccessibleDescription(
+      expect.stringContaining('Trop court'),
+    )
+  })
+
+  it("bloque l'envoi tant que la validation locale échoue (RG-02)", async () => {
+    renderRoute('/inscription')
+
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(
+      screen.getByText('Saisissez une adresse e-mail valide, par exemple nom@exemple.fr'),
+    ).toBeVisible()
+    expect(
+      screen.getByText('Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, _ ou -.'),
+    ).toBeVisible()
+    expect(screen.getByText('Le mot de passe doit contenir 12 à 64 caractères.')).toBeVisible()
+    expect(screen.getByText('Choisissez votre rôle.')).toBeVisible()
+    expect(screen.getByText("Cochez les conditions d'utilisation pour continuer.")).toBeVisible()
+    expect(screen.getByText('Confirmez avoir 15 ans ou plus pour continuer.')).toBeVisible()
+  })
+
+  it('désactive le bouton pendant l’envoi pour éviter les doubles inscriptions', async () => {
+    let resolveFetch: (value: Response) => void = () => {}
+    fetchMock.mockImplementationOnce(
+      () => new Promise<Response>((resolve) => (resolveFetch = resolve)),
+    )
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    const submit = screen.getByRole('button', { name: /Créer mon compte/ })
+    await userEvent.click(submit)
+
+    expect(submit).toBeDisabled()
+    expect(submit).toHaveAttribute('aria-busy', 'true')
+
+    resolveFetch(new Response(null, { status: 201 }))
+  })
+
+  it('chaque champ a un libellé visible relié au champ (ENF-004)', () => {
+    renderRoute('/inscription')
+    expect(screen.getByLabelText('Adresse e-mail (obligatoire)')).toHaveAttribute('type', 'email')
+    expect(screen.getByLabelText('Pseudo (obligatoire)')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mot de passe (obligatoire)')).toHaveAttribute('type', 'password')
+    const roles = screen.getByRole('group', { name: 'Je souhaite' })
+    expect(within(roles).getByRole('radio', { name: /Participer à des chasses/ })).toBeVisible()
+    expect(within(roles).getByRole('radio', { name: /Créer et publier des chasses/ })).toBeVisible()
+    expect(
+      screen.getByRole('checkbox', { name: "J'accepte les conditions d'utilisation" }),
+    ).toBeVisible()
+    expect(screen.getByRole('checkbox', { name: "J'ai 15 ans ou plus" })).toBeVisible()
+  })
+
+  it('indique que 12 caractères sont le minimum pour le mot de passe', () => {
+    renderRoute('/inscription')
+    expect(screen.getByLabelText(/Mot de passe/)).toHaveAccessibleDescription(
+      expect.stringContaining('12 caractères minimum.'),
+    )
+  })
+
+  it('porte un lien vers la page Confidentialité depuis le formulaire', () => {
+    renderRoute('/inscription')
+    const link = within(screen.getByRole('main')).getByRole('link', { name: 'Confidentialité' })
+    expect(link).toHaveAttribute('href', '/confidentialite')
+  })
+
+  it('replie une erreur réseau sur un message global sans toucher aux champs', async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    renderRoute('/inscription')
+
+    await fillValidForm('Participer à des chasses')
+    await userEvent.click(screen.getByRole('button', { name: /Créer mon compte/ }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
+    )
+    expect(screen.getByLabelText(/Adresse e-mail/)).not.toHaveAttribute('aria-invalid', 'true')
+  })
+})
+
+describe('page /confidentialite (EF-008, LOOT-336)', () => {
+  it("s'ouvre sans être connecté depuis une URL directe", () => {
+    renderRoute('/confidentialite')
+    expect(screen.getByRole('heading', { level: 1, name: 'Confidentialité' })).toBeVisible()
+    // ENF-012 : contact du responsable et procédure de suppression par e-mail.
+    const contactLinks = screen.getAllByRole('link', { name: /confidentialite@lootopia.example/ })
+    expect(contactLinks.length).toBeGreaterThan(0)
+    for (const link of contactLinks) {
+      expect(link).toHaveAttribute('href', 'mailto:confidentialite@lootopia.example')
+    }
+    expect(screen.getByRole('heading', { level: 2, name: 'Supprimer mon compte' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: 'Durées de conservation' })).toBeVisible()
+    expect(screen.getByText('6 mois')).toBeVisible()
+  })
+
+  it('se rejoint depuis le lien du pied de page', async () => {
+    const router = renderRoute('/')
+    await userEvent.click(
+      within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Confidentialité' }),
+    )
+    expect(router.state.location.pathname).toBe('/confidentialite')
+  })
+})

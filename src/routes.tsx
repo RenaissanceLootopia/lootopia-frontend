@@ -6,7 +6,9 @@ import { Loading } from './components/ui'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { RouteErrorPage } from './pages/RouteErrorPage'
+import { SignUpPage } from './pages/SignUpPage'
 import { UnderConstructionPage } from './pages/UnderConstructionPage'
 
 // Page de démonstration du thème, en développement seulement. La condition porte directement sur
@@ -31,8 +33,8 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'connexion', element: <LoginPage /> },
-      { path: 'inscription', element: <UnderConstructionPage title="Créer un compte" /> },
-      { path: 'confidentialite', element: <UnderConstructionPage title="Confidentialité" /> },
+      { path: 'inscription', element: <SignUpPage /> },
+      { path: 'confidentialite', element: <PrivacyPage /> },
       ...devRoutes,
       {
         element: <RequireAuth />,
