@@ -1,0 +1,3609 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-09 Création et édition d'une chasse, maquettes Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <p><a href="index.html">Toutes les maquettes</a></p>
+      <h1>E-09 Création et édition d'une chasse</h1>
+      <p>Organisateur. Formats : ordinateur 1280 px. Parcours DOC-03 : P-11, P-12, P-13, P-14.</p>
+      <p>
+        Chaque état s'ouvre seul, à la taille exacte de son format, avec son ancre (par exemple
+        <code>e-09-edition-chasse.html#e-09-creation</code>).
+      </p>
+      <ul class="planche__etats">
+        <li><a href="#e-09-creation">État 1 : création d'une chasse (P-11 étape 1)</a></li>
+        <li>
+          <a href="#e-09-edition"
+            >État 2 : brouillon, étape 2 ouverte, réponse d'essai acceptée (P-12)</a
+          >
+        </li>
+        <li>
+          <a href="#e-09-erreurs"
+            >État 3 : erreurs de champ (400, P-11 L-01 et L-03), réponse d'essai refusée</a
+          >
+        </li>
+        <li><a href="#e-09-publication">État 4 : confirmation de publication (P-13 étape 1)</a></li>
+        <li>
+          <a href="#e-09-lecture-seule"
+            >État 5 : chasse publiée et déjà commencée, étapes en lecture seule (409, P-12 L-01)</a
+          >
+        </li>
+      </ul>
+    </header>
+    <main>
+      <section class="etat" id="e-09-creation" aria-labelledby="e-09-creation-legende">
+        <h2 class="etat__legende" id="e-09-creation-legende">
+          État 1 : création d'une chasse (P-11 étape 1) (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <nav aria-label="Fil d'Ariane">
+              <ol class="fil">
+                <li><a class="lien" href="e-08-tableau-de-bord.html">Mes chasses</a></li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m9 18 6-6-6-6" /></svg
+                  ><span aria-current="page">Nouvelle chasse</span>
+                </li>
+              </ol>
+            </nav>
+            <div class="en-tete-page">
+              <h1>Créer une chasse</h1>
+              <p class="intro">
+                La chasse est enregistrée en brouillon. Vous ajouterez les étapes juste après, puis
+                vous pourrez la publier.
+              </p>
+            </div>
+            <div class="deux-colonnes">
+              <section class="panneau" aria-labelledby="infos-titre">
+                <h2 id="infos-titre">Informations</h2>
+                <form class="grille-champs" novalidate>
+                  <div class="champ--large">
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-titre"
+                        >Titre <span class="champ__obligatoire">(obligatoire)</span></label
+                      ><input class="champ__saisie" id="ch-titre" type="text" value="" required />
+                      <div class="champ__pied"><span class="champ__compteur">0 / 100</span></div>
+                    </div>
+                  </div>
+                  <div class="champ--large">
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-desc">Description</label>
+                      <p class="champ__aide" id="ch-desc-aide">Nécessaire pour publier.</p>
+                      <textarea
+                        class="champ__saisie"
+                        id="ch-desc"
+                        rows="4"
+                        aria-describedby="ch-desc-aide"
+                      ></textarea>
+                      <div class="champ__pied"><span class="champ__compteur">0 / 2000</span></div>
+                    </div>
+                  </div>
+                  <div class="champ">
+                    <label class="champ__libelle" for="ch-lieu"
+                      >Lieu <span class="champ__obligatoire">(facultatif)</span></label
+                    ><input class="champ__saisie" id="ch-lieu" type="text" value="" />
+                    <div class="champ__pied"><span class="champ__compteur">0 / 100</span></div>
+                  </div>
+                  <div class="champ">
+                    <label class="champ__libelle" for="ch-badge"
+                      >Libellé du badge <span class="champ__obligatoire">(obligatoire)</span></label
+                    >
+                    <p class="champ__aide" id="ch-badge-aide">
+                      Ne pourra plus être modifié après la publication.
+                    </p>
+                    <input
+                      class="champ__saisie"
+                      id="ch-badge"
+                      type="text"
+                      value=""
+                      aria-describedby="ch-badge-aide"
+                      required
+                    />
+                    <div class="champ__pied"><span class="champ__compteur">0 / 60</span></div>
+                  </div>
+                  <div class="champ--large groupe-boutons">
+                    <button class="bouton bouton--principal" type="submit">
+                      <svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                        />
+                        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                        <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                      ><span>Créer le brouillon</span></button
+                    ><a class="bouton bouton--discret" href="e-08-tableau-de-bord.html"
+                      ><span>Annuler</span></a
+                    >
+                  </div>
+                </form>
+              </section>
+              <aside class="panneau" aria-labelledby="aide-titre">
+                <h2 id="aide-titre">Avant de publier</h2>
+                <ul class="liste-controle">
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 16v-4" />
+                        <path d="M12 8h.01" /></svg></span
+                    ><span>Un titre et une description</span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 16v-4" />
+                        <path d="M12 8h.01" /></svg></span
+                    ><span>Au moins 2 étapes complètes, 20 au plus</span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 16v-4" />
+                        <path d="M12 8h.01" /></svg></span
+                    ><span>La dernière étape est l'objectif final</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-09-edition" aria-labelledby="e-09-edition-legende">
+        <h2 class="etat__legende" id="e-09-edition-legende">
+          État 2 : brouillon, étape 2 ouverte, réponse d'essai acceptée (P-12) (ordinateur 1280 px,
+          thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <nav aria-label="Fil d'Ariane">
+              <ol class="fil">
+                <li><a class="lien" href="e-08-tableau-de-bord.html">Mes chasses</a></li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m9 18 6-6-6-6" /></svg
+                  ><span aria-current="page">Les secrets de la halle aux grains</span>
+                </li>
+              </ol>
+            </nav>
+            <div class="en-tete-page">
+              <h1>Les secrets de la halle aux grains</h1>
+              <p class="rangee">
+                <span class="pastille pastille--brouillon"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" /></svg
+                  >Brouillon</span
+                ><span class="texte-secondaire texte-petit"
+                  >Enregistrée le 24 nov. 2026 à 10 h 12</span
+                >
+              </p>
+            </div>
+            <div class="deux-colonnes">
+              <div class="pile pile--large">
+                <section class="panneau" aria-labelledby="infos-titre">
+                  <h2 id="infos-titre">Informations</h2>
+                  <form class="grille-champs" novalidate>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-titre"
+                          >Titre <span class="champ__obligatoire">(obligatoire)</span></label
+                        ><input
+                          class="champ__saisie"
+                          id="ch-titre"
+                          type="text"
+                          value="Les secrets de la halle aux grains"
+                          required
+                        />
+                        <div class="champ__pied"><span class="champ__compteur">34 / 100</span></div>
+                      </div>
+                    </div>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-desc">Description</label>
+                        <p class="champ__aide" id="ch-desc-aide">Nécessaire pour publier.</p>
+                        <textarea
+                          class="champ__saisie"
+                          id="ch-desc"
+                          rows="4"
+                          aria-describedby="ch-desc-aide"
+                        ></textarea>
+                        <div class="champ__pied"><span class="champ__compteur">0 / 2000</span></div>
+                      </div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-lieu"
+                        >Lieu <span class="champ__obligatoire">(facultatif)</span></label
+                      ><input
+                        class="champ__saisie"
+                        id="ch-lieu"
+                        type="text"
+                        value="Halle aux grains, Valmont"
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">25 / 100</span></div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-badge"
+                        >Libellé du badge
+                        <span class="champ__obligatoire">(obligatoire)</span></label
+                      >
+                      <p class="champ__aide" id="ch-badge-aide">
+                        Ne pourra plus être modifié après la publication.
+                      </p>
+                      <input
+                        class="champ__saisie"
+                        id="ch-badge"
+                        type="text"
+                        value="Mesureur de grain"
+                        aria-describedby="ch-badge-aide"
+                        required
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">17 / 60</span></div>
+                    </div>
+                    <div class="champ--large groupe-boutons">
+                      <button class="bouton bouton--secondaire" type="submit">
+                        <svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                          />
+                          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                          <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                        ><span>Enregistrer les informations</span>
+                      </button>
+                    </div>
+                  </form>
+                </section>
+                <section class="panneau" aria-labelledby="etapes-titre">
+                  <div class="section__titre">
+                    <h2 id="etapes-titre">Étapes</h2>
+                    <span class="texte-secondaire texte-petit">3 sur 20 au maximum</span>
+                  </div>
+                  <p class="champ__aide">
+                    Utilisez les boutons Monter et Descendre pour changer l'ordre. La dernière étape
+                    est l'objectif final.
+                  </p>
+                  <ol class="liste-etapes">
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">1</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 1 : </span>Le portail nord
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 1"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="ligne-etape ligne-etape--ouverte">
+                      <span class="ligne-etape__numero" aria-hidden="true">2</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 2 : </span>L'horloge de la halle
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <line x1="4" x2="20" y1="9" y2="9" />
+                              <line x1="4" x2="20" y1="15" y2="15" />
+                              <line x1="10" x2="8" y1="3" y2="21" />
+                              <line x1="16" x2="14" y1="3" y2="21" /></svg
+                            >Code de lieu</span
+                          >
+                        </p>
+                        <span class="champ__erreur"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m15 9-6 6" />
+                            <path d="m9 9 6 6" /></svg
+                          ><span>Indice manquant</span></span
+                        >
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                      <form class="formulaire-etape" novalidate aria-label="Modifier l&#39;étape 2">
+                        <div class="grille-champs">
+                          <div class="champ--large">
+                            <div class="champ">
+                              <label class="champ__libelle" for="et-titre"
+                                >Titre de l'étape
+                                <span class="champ__obligatoire">(obligatoire)</span></label
+                              ><input
+                                class="champ__saisie"
+                                id="et-titre"
+                                type="text"
+                                value="L'horloge de la halle"
+                                required
+                              />
+                              <div class="champ__pied">
+                                <span class="champ__compteur">21 / 100</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="champ--large">
+                            <div class="champ">
+                              <label class="champ__libelle" for="et-indice"
+                                >Indice <span class="champ__obligatoire">(obligatoire)</span></label
+                              ><textarea
+                                class="champ__saisie"
+                                id="et-indice"
+                                rows="3"
+                                required
+                              ></textarea>
+                              <div class="champ__pied">
+                                <span class="champ__compteur">0 / 500</span>
+                              </div>
+                            </div>
+                          </div>
+                          <fieldset class="choix choix--deux champ--large">
+                            <legend>Type d'étape</legend>
+                            <label class="choix-carte" for="et-enigme"
+                              ><input
+                                class="visuellement-cache"
+                                type="radio"
+                                name="type"
+                                id="et-enigme"
+                              /><span class="radio" aria-hidden="true"></span
+                              ><span
+                                ><span class="choix-carte__titre">Énigme</span
+                                ><span class="choix-carte__aide"
+                                  >La réponse se déduit de l'indice</span
+                                ></span
+                              ></label
+                            ><label class="choix-carte choix-carte--choisi" for="et-code"
+                              ><input
+                                class="visuellement-cache"
+                                type="radio"
+                                name="type"
+                                id="et-code"
+                                checked
+                              /><span class="radio" aria-hidden="true"></span
+                              ><span
+                                ><span class="choix-carte__titre">Code de lieu</span
+                                ><span class="choix-carte__aide"
+                                  >La réponse est un code affiché sur place</span
+                                ></span
+                              ></label
+                            >
+                          </fieldset>
+                          <div class="champ">
+                            <label class="champ__libelle" for="et-reponse"
+                              >Réponse attendue
+                              <span class="champ__obligatoire">(obligatoire)</span></label
+                            >
+                            <p class="champ__aide" id="et-reponse-aide">
+                              Les majuscules, les accents et les espaces au début et à la fin ne
+                              comptent pas.
+                            </p>
+                            <input
+                              class="champ__saisie"
+                              id="et-reponse"
+                              type="text"
+                              value="HALLE-1854"
+                              aria-describedby="et-reponse-aide"
+                              required
+                            />
+                            <div class="champ__pied">
+                              <span class="champ__compteur">10 / 100</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="test-reponse">
+                          <div class="champ">
+                            <label class="champ__libelle" for="et-test">Tester une réponse</label>
+                            <p class="champ__aide" id="et-test-aide">
+                              Rien n'est enregistré : vous voyez seulement si un joueur serait
+                              accepté.
+                            </p>
+                            <input
+                              class="champ__saisie"
+                              id="et-test"
+                              type="text"
+                              value="halle-1854"
+                              aria-describedby="et-test-aide"
+                            />
+                          </div>
+                          <div class="groupe-boutons">
+                            <button class="bouton bouton--secondaire" type="button">
+                              <svg
+                                class="icone"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <path d="M13 5h8" />
+                                <path d="M13 12h8" />
+                                <path d="M13 19h8" />
+                                <path d="m3 17 2 2 4-4" />
+                                <path d="m3 7 2 2 4-4" /></svg
+                              ><span>Tester</span>
+                            </button>
+                          </div>
+                          <p class="retour-reponse retour-reponse--juste" role="status">
+                            <svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m9 12 2 2 4-4" /></svg
+                            ><span
+                              >Réponse acceptée : elle correspond à la réponse attendue, sans tenir
+                              compte des majuscules, des accents ni des espaces.</span
+                            >
+                          </p>
+                        </div>
+                        <div class="groupe-boutons">
+                          <button class="bouton bouton--secondaire" type="submit">
+                            <svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                              />
+                              <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                              <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                            ><span>Enregistrer l&#39;étape</span></button
+                          ><button class="bouton bouton--discret" type="button">
+                            <span>Annuler</span>
+                          </button>
+                        </div>
+                      </form>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">3</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 3 : </span>Le grenier à blé
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                          <span class="etiquette etiquette--objectif"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Objectif final</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 3"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                  </ol>
+                  <button class="bouton bouton--secondaire" type="button">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" /></svg
+                    ><span>Ajouter une étape</span>
+                  </button>
+                </section>
+              </div>
+              <aside class="panneau panneau--collant" aria-labelledby="pub-titre">
+                <h2 id="pub-titre">Publication</h2>
+                <p>Pour publier, la chasse doit avoir :</p>
+                <ul class="liste-controle">
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>un titre<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__manque"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" /></svg></span
+                    ><span>une description<span class="visuellement-cache"> : manquant</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>au moins 2 étapes<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__manque"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" /></svg></span
+                    ><span
+                      >un indice à l'étape 2<span class="visuellement-cache">
+                        : manquant</span
+                      ></span
+                    >
+                  </li>
+                </ul>
+                <button
+                  class="bouton bouton--principal bouton--pleine-largeur"
+                  type="button"
+                  disabled
+                  aria-describedby="pub-aide"
+                >
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" /></svg
+                  ><span>Publier</span>
+                </button>
+                <p class="champ__aide" id="pub-aide">
+                  Complétez les 2 points manquants pour publier.
+                </p>
+                <p class="texte-petit texte-secondaire">
+                  Après publication, le badge ne sera plus modifiable.
+                </p>
+              </aside>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-09-erreurs" aria-labelledby="e-09-erreurs-legende">
+        <h2 class="etat__legende" id="e-09-erreurs-legende">
+          État 3 : erreurs de champ (400, P-11 L-01 et L-03), réponse d'essai refusée (ordinateur
+          1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <nav aria-label="Fil d'Ariane">
+              <ol class="fil">
+                <li><a class="lien" href="e-08-tableau-de-bord.html">Mes chasses</a></li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m9 18 6-6-6-6" /></svg
+                  ><span aria-current="page">Les secrets de la halle aux grains</span>
+                </li>
+              </ol>
+            </nav>
+            <div class="en-tete-page">
+              <h1>Les secrets de la halle aux grains</h1>
+              <p class="rangee">
+                <span class="pastille pastille--brouillon"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" /></svg
+                  >Brouillon</span
+                ><span class="texte-secondaire texte-petit"
+                  >Enregistrée le 24 nov. 2026 à 10 h 12</span
+                >
+              </p>
+            </div>
+            <div class="message message--erreur" role="alert">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6" />
+                <path d="m9 9 6 6" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">
+                  Certains champs ne sont pas valides, corrigez-les puis réessayez.
+                </p>
+              </div>
+            </div>
+            <div class="deux-colonnes">
+              <div class="pile pile--large">
+                <section class="panneau" aria-labelledby="infos-titre">
+                  <h2 id="infos-titre">Informations</h2>
+                  <form class="grille-champs" novalidate>
+                    <div class="champ--large">
+                      <div class="champ champ--erreur">
+                        <label class="champ__libelle" for="ch-titre"
+                          >Titre <span class="champ__obligatoire">(obligatoire)</span></label
+                        ><input
+                          class="champ__saisie"
+                          id="ch-titre"
+                          type="text"
+                          value=""
+                          aria-describedby="ch-titre-erreur"
+                          aria-invalid="true"
+                          required
+                        />
+                        <div class="champ__pied">
+                          <p class="champ__erreur" id="ch-titre-erreur">
+                            <svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m15 9-6 6" />
+                              <path d="m9 9 6 6" /></svg
+                            ><span>Saisissez un titre</span>
+                          </p>
+                          <span class="champ__compteur">0 / 100</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-desc">Description</label>
+                        <p class="champ__aide" id="ch-desc-aide">Nécessaire pour publier.</p>
+                        <textarea
+                          class="champ__saisie"
+                          id="ch-desc"
+                          rows="4"
+                          aria-describedby="ch-desc-aide"
+                        ></textarea>
+                        <div class="champ__pied"><span class="champ__compteur">0 / 2000</span></div>
+                      </div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-lieu"
+                        >Lieu <span class="champ__obligatoire">(facultatif)</span></label
+                      ><input
+                        class="champ__saisie"
+                        id="ch-lieu"
+                        type="text"
+                        value="Halle aux grains, Valmont"
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">25 / 100</span></div>
+                    </div>
+                    <div class="champ champ--erreur">
+                      <label class="champ__libelle" for="ch-badge"
+                        >Libellé du badge
+                        <span class="champ__obligatoire">(obligatoire)</span></label
+                      >
+                      <p class="champ__aide" id="ch-badge-aide">
+                        Ne pourra plus être modifié après la publication.
+                      </p>
+                      <input
+                        class="champ__saisie"
+                        id="ch-badge"
+                        type="text"
+                        value=""
+                        aria-describedby="ch-badge-aide ch-badge-erreur"
+                        aria-invalid="true"
+                        required
+                      />
+                      <div class="champ__pied">
+                        <p class="champ__erreur" id="ch-badge-erreur">
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m15 9-6 6" />
+                            <path d="m9 9 6 6" /></svg
+                          ><span>Saisissez le libellé du badge</span>
+                        </p>
+                        <span class="champ__compteur">0 / 60</span>
+                      </div>
+                    </div>
+                    <div class="champ--large groupe-boutons">
+                      <button class="bouton bouton--secondaire" type="submit">
+                        <svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                          />
+                          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                          <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                        ><span>Enregistrer les informations</span>
+                      </button>
+                    </div>
+                  </form>
+                </section>
+                <section class="panneau" aria-labelledby="etapes-titre">
+                  <div class="section__titre">
+                    <h2 id="etapes-titre">Étapes</h2>
+                    <span class="texte-secondaire texte-petit">3 sur 20 au maximum</span>
+                  </div>
+                  <p class="champ__aide">
+                    Utilisez les boutons Monter et Descendre pour changer l'ordre. La dernière étape
+                    est l'objectif final.
+                  </p>
+                  <ol class="liste-etapes">
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">1</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 1 : </span>Le portail nord
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 1"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="ligne-etape ligne-etape--ouverte">
+                      <span class="ligne-etape__numero" aria-hidden="true">2</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 2 : </span>L'horloge de la halle
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <line x1="4" x2="20" y1="9" y2="9" />
+                              <line x1="4" x2="20" y1="15" y2="15" />
+                              <line x1="10" x2="8" y1="3" y2="21" />
+                              <line x1="16" x2="14" y1="3" y2="21" /></svg
+                            >Code de lieu</span
+                          >
+                        </p>
+                        <span class="champ__erreur"
+                          ><svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m15 9-6 6" />
+                            <path d="m9 9 6 6" /></svg
+                          ><span>Indice trop long</span></span
+                        >
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                      <form class="formulaire-etape" novalidate aria-label="Modifier l&#39;étape 2">
+                        <div class="grille-champs">
+                          <div class="champ--large">
+                            <div class="champ">
+                              <label class="champ__libelle" for="et-titre"
+                                >Titre de l'étape
+                                <span class="champ__obligatoire">(obligatoire)</span></label
+                              ><input
+                                class="champ__saisie"
+                                id="et-titre"
+                                type="text"
+                                value="L'horloge de la halle"
+                                required
+                              />
+                              <div class="champ__pied">
+                                <span class="champ__compteur">21 / 100</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="champ--large">
+                            <div class="champ champ--erreur">
+                              <label class="champ__libelle" for="et-indice"
+                                >Indice <span class="champ__obligatoire">(obligatoire)</span></label
+                              ><textarea
+                                class="champ__saisie"
+                                id="et-indice"
+                                rows="3"
+                                aria-describedby="et-indice-erreur"
+                                aria-invalid="true"
+                                required
+                              >
+Levez les yeux vers l'horloge qui domine l'entrée principale de la halle. Elle a été installée en 1854, l'année où la halle a été agrandie pour accueillir le marché aux bestiaux. Son cadran blanc porte des chiffres romains, et ses aiguilles ont été refaites après l'orage de 1921. Juste en dessous, une petite plaque de fonte rappelle le nom de l'horloger. Le code à saisir est peint sous le cadran, en lettres blanches sur fond noir. Si le soleil vous gêne, placez-vous sous les arcades, face au puits, pour le lire sans plisser les yeux.</textarea>
+                              <div class="champ__pied">
+                                <p class="champ__erreur" id="et-indice-erreur">
+                                  <svg
+                                    class="icone"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m15 9-6 6" />
+                                    <path d="m9 9 6 6" /></svg
+                                  ><span>500 caractères au maximum</span>
+                                </p>
+                                <span class="champ__compteur">539 / 500</span>
+                              </div>
+                            </div>
+                          </div>
+                          <fieldset class="choix choix--deux champ--large">
+                            <legend>Type d'étape</legend>
+                            <label class="choix-carte" for="et-enigme"
+                              ><input
+                                class="visuellement-cache"
+                                type="radio"
+                                name="type"
+                                id="et-enigme"
+                              /><span class="radio" aria-hidden="true"></span
+                              ><span
+                                ><span class="choix-carte__titre">Énigme</span
+                                ><span class="choix-carte__aide"
+                                  >La réponse se déduit de l'indice</span
+                                ></span
+                              ></label
+                            ><label class="choix-carte choix-carte--choisi" for="et-code"
+                              ><input
+                                class="visuellement-cache"
+                                type="radio"
+                                name="type"
+                                id="et-code"
+                                checked
+                              /><span class="radio" aria-hidden="true"></span
+                              ><span
+                                ><span class="choix-carte__titre">Code de lieu</span
+                                ><span class="choix-carte__aide"
+                                  >La réponse est un code affiché sur place</span
+                                ></span
+                              ></label
+                            >
+                          </fieldset>
+                          <div class="champ">
+                            <label class="champ__libelle" for="et-reponse"
+                              >Réponse attendue
+                              <span class="champ__obligatoire">(obligatoire)</span></label
+                            >
+                            <p class="champ__aide" id="et-reponse-aide">
+                              Les majuscules, les accents et les espaces au début et à la fin ne
+                              comptent pas.
+                            </p>
+                            <input
+                              class="champ__saisie"
+                              id="et-reponse"
+                              type="text"
+                              value="HALLE-1854"
+                              aria-describedby="et-reponse-aide"
+                              required
+                            />
+                            <div class="champ__pied">
+                              <span class="champ__compteur">10 / 100</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="test-reponse">
+                          <div class="champ">
+                            <label class="champ__libelle" for="et-test">Tester une réponse</label>
+                            <p class="champ__aide" id="et-test-aide">
+                              Rien n'est enregistré : vous voyez seulement si un joueur serait
+                              accepté.
+                            </p>
+                            <input
+                              class="champ__saisie"
+                              id="et-test"
+                              type="text"
+                              value="halle 1855"
+                              aria-describedby="et-test-aide"
+                            />
+                          </div>
+                          <div class="groupe-boutons">
+                            <button class="bouton bouton--secondaire" type="button">
+                              <svg
+                                class="icone"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <path d="M13 5h8" />
+                                <path d="M13 12h8" />
+                                <path d="M13 19h8" />
+                                <path d="m3 17 2 2 4-4" />
+                                <path d="m3 7 2 2 4-4" /></svg
+                              ><span>Tester</span>
+                            </button>
+                          </div>
+                          <p class="retour-reponse retour-reponse--fausse" role="status">
+                            <svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m15 9-6 6" />
+                              <path d="m9 9 6 6" /></svg
+                            ><span
+                              >Réponse refusée : elle ne correspond pas à la réponse attendue.</span
+                            >
+                          </p>
+                        </div>
+                        <div class="groupe-boutons">
+                          <button class="bouton bouton--secondaire" type="submit">
+                            <svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                              />
+                              <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                              <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                            ><span>Enregistrer l&#39;étape</span></button
+                          ><button class="bouton bouton--discret" type="button">
+                            <span>Annuler</span>
+                          </button>
+                        </div>
+                      </form>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">3</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 3 : </span>Le grenier à blé
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                          <span class="etiquette etiquette--objectif"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Objectif final</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 3"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                  </ol>
+                  <button class="bouton bouton--secondaire" type="button">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" /></svg
+                    ><span>Ajouter une étape</span>
+                  </button>
+                </section>
+              </div>
+              <aside class="panneau panneau--collant" aria-labelledby="pub-titre">
+                <h2 id="pub-titre">Publication</h2>
+                <p>Pour publier, la chasse doit avoir :</p>
+                <ul class="liste-controle">
+                  <li>
+                    <span class="liste-controle__manque"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" /></svg></span
+                    ><span>un titre<span class="visuellement-cache"> : manquant</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__manque"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" /></svg></span
+                    ><span>une description<span class="visuellement-cache"> : manquant</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>au moins 2 étapes<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__manque"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" /></svg></span
+                    ><span
+                      >un indice valide à l'étape 2<span class="visuellement-cache">
+                        : manquant</span
+                      ></span
+                    >
+                  </li>
+                </ul>
+                <button
+                  class="bouton bouton--principal bouton--pleine-largeur"
+                  type="button"
+                  disabled
+                  aria-describedby="pub-aide"
+                >
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" /></svg
+                  ><span>Publier</span>
+                </button>
+                <p class="champ__aide" id="pub-aide">
+                  Complétez les 3 points manquants pour publier.
+                </p>
+                <p class="texte-petit texte-secondaire">
+                  Après publication, le badge ne sera plus modifiable.
+                </p>
+              </aside>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+      <section class="etat" id="e-09-publication" aria-labelledby="e-09-publication-legende">
+        <h2 class="etat__legende" id="e-09-publication-legende">
+          État 4 : confirmation de publication (P-13 étape 1) (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <nav aria-label="Fil d'Ariane">
+              <ol class="fil">
+                <li><a class="lien" href="e-08-tableau-de-bord.html">Mes chasses</a></li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m9 18 6-6-6-6" /></svg
+                  ><span aria-current="page">Les secrets de la halle aux grains</span>
+                </li>
+              </ol>
+            </nav>
+            <div class="en-tete-page">
+              <h1>Les secrets de la halle aux grains</h1>
+              <p class="rangee">
+                <span class="pastille pastille--brouillon"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" /></svg
+                  >Brouillon</span
+                ><span class="texte-secondaire texte-petit"
+                  >Enregistrée le 24 nov. 2026 à 10 h 12</span
+                >
+              </p>
+            </div>
+            <div class="deux-colonnes">
+              <div class="pile pile--large">
+                <section class="panneau" aria-labelledby="infos-titre">
+                  <h2 id="infos-titre">Informations</h2>
+                  <form class="grille-champs" novalidate>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-titre"
+                          >Titre <span class="champ__obligatoire">(obligatoire)</span></label
+                        ><input
+                          class="champ__saisie"
+                          id="ch-titre"
+                          type="text"
+                          value="Les secrets de la halle aux grains"
+                          required
+                        />
+                        <div class="champ__pied"><span class="champ__compteur">34 / 100</span></div>
+                      </div>
+                    </div>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-desc">Description</label>
+                        <p class="champ__aide" id="ch-desc-aide">Nécessaire pour publier.</p>
+                        <textarea
+                          class="champ__saisie"
+                          id="ch-desc"
+                          rows="4"
+                          aria-describedby="ch-desc-aide"
+                        >
+La halle aux grains de Valmont a vu passer trois siècles de marchés. Cherchez les mesures gravées, les marques des charpentiers et l'horloge qui rythmait les ventes.</textarea>
+                        <div class="champ__pied">
+                          <span class="champ__compteur">165 / 2000</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-lieu"
+                        >Lieu <span class="champ__obligatoire">(facultatif)</span></label
+                      ><input
+                        class="champ__saisie"
+                        id="ch-lieu"
+                        type="text"
+                        value="Halle aux grains, Valmont"
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">25 / 100</span></div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-badge"
+                        >Libellé du badge
+                        <span class="champ__obligatoire">(obligatoire)</span></label
+                      >
+                      <p class="champ__aide" id="ch-badge-aide">
+                        Ne pourra plus être modifié après la publication.
+                      </p>
+                      <input
+                        class="champ__saisie"
+                        id="ch-badge"
+                        type="text"
+                        value="Mesureur de grain"
+                        aria-describedby="ch-badge-aide"
+                        required
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">17 / 60</span></div>
+                    </div>
+                    <div class="champ--large groupe-boutons">
+                      <button class="bouton bouton--secondaire" type="submit">
+                        <svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                          />
+                          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                          <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                        ><span>Enregistrer les informations</span>
+                      </button>
+                    </div>
+                  </form>
+                </section>
+                <section class="panneau" aria-labelledby="etapes-titre">
+                  <div class="section__titre">
+                    <h2 id="etapes-titre">Étapes</h2>
+                    <span class="texte-secondaire texte-petit">3 sur 20 au maximum</span>
+                  </div>
+                  <p class="champ__aide">
+                    Utilisez les boutons Monter et Descendre pour changer l'ordre. La dernière étape
+                    est l'objectif final.
+                  </p>
+                  <ol class="liste-etapes">
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">1</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 1 : </span>Le portail nord
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 1"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 1"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">2</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 2 : </span>L'horloge de la halle
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <line x1="4" x2="20" y1="9" y2="9" />
+                              <line x1="4" x2="20" y1="15" y2="15" />
+                              <line x1="10" x2="8" y1="3" y2="21" />
+                              <line x1="16" x2="14" y1="3" y2="21" /></svg
+                            >Code de lieu</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 2"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">3</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 3 : </span>Le grenier à blé
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                          <span class="etiquette etiquette--objectif"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Objectif final</span
+                          >
+                        </p>
+                      </div>
+                      <div class="ligne-etape__actions">
+                        <button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Monter l'étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Descendre l'étape 3"
+                          disabled
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Modifier l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg></button
+                        ><button
+                          class="bouton bouton--icone"
+                          type="button"
+                          aria-label="Supprimer l&#39;étape 3"
+                        >
+                          <svg
+                            class="icone"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                  </ol>
+                  <button class="bouton bouton--secondaire" type="button">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" /></svg
+                    ><span>Ajouter une étape</span>
+                  </button>
+                </section>
+              </div>
+              <aside class="panneau panneau--collant" aria-labelledby="pub-titre">
+                <h2 id="pub-titre">Publication</h2>
+                <p>Pour publier, la chasse doit avoir :</p>
+                <ul class="liste-controle">
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>un titre<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>une description<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span>au moins 2 étapes<span class="visuellement-cache"> : fait</span></span>
+                  </li>
+                  <li>
+                    <span class="liste-controle__ok"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m9 12 2 2 4-4" /></svg></span
+                    ><span
+                      >toutes les étapes complètes<span class="visuellement-cache">
+                        : fait</span
+                      ></span
+                    >
+                  </li>
+                </ul>
+                <button class="bouton bouton--principal bouton--pleine-largeur" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" /></svg
+                  ><span>Publier</span>
+                </button>
+                <p class="champ__aide">Tout est prêt pour la publication.</p>
+                <p class="texte-petit texte-secondaire">
+                  Après publication, le badge ne sera plus modifiable.
+                </p>
+              </aside>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+          <div class="voile">
+            <div class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+              <h2 id="modale-titre">
+                Publier «&nbsp;Les secrets de la halle aux grains&nbsp;»&nbsp;?
+              </h2>
+              <p>
+                Après publication, le badge ne sera plus modifiable, et les étapes ne le seront plus
+                dès qu'un joueur aura commencé.
+              </p>
+              <p>La chasse apparaîtra dans le catalogue des joueurs.</p>
+              <div class="groupe-boutons">
+                <button class="bouton bouton--secondaire" type="button"><span>Annuler</span></button
+                ><button class="bouton bouton--principal" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" /></svg
+                  ><span>Publier la chasse</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="etat" id="e-09-lecture-seule" aria-labelledby="e-09-lecture-seule-legende">
+        <h2 class="etat__legende" id="e-09-lecture-seule-legende">
+          État 5 : chasse publiée et déjà commencée, étapes en lecture seule (409, P-12 L-01)
+          (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <header class="entete">
+            <a href="#" aria-label="Lootopia, accueil"
+              ><img
+                class="entete__logo"
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="160"
+                height="44"
+            /></a>
+            <nav class="entete__nav" aria-label="Navigation principale">
+              <a class="entete__lien" href="#" aria-current="page">Mes chasses</a
+              ><a class="entete__lien" href="#">Profil</a>
+            </nav>
+            <div class="entete__compte">
+              <span class="entete__pseudo"
+                ><svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" /></svg
+                ><span>ot-saint-aurele</span></span
+              ><button class="bouton bouton--secondaire bouton--compact" type="button">
+                <svg
+                  class="icone"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                ><span>Se déconnecter</span>
+              </button>
+            </div>
+          </header>
+          <main class="page">
+            <nav aria-label="Fil d'Ariane">
+              <ol class="fil">
+                <li><a class="lien" href="e-08-tableau-de-bord.html">Mes chasses</a></li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m9 18 6-6-6-6" /></svg
+                  ><span aria-current="page">La ronde des fontaines</span>
+                </li>
+              </ol>
+            </nav>
+            <div class="en-tete-page">
+              <h1>La ronde des fontaines</h1>
+              <p class="rangee">
+                <span class="pastille pastille--publiee"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" /></svg
+                  >Publiée</span
+                ><span class="texte-secondaire texte-petit">Publiée le 3 nov. 2026</span>
+              </p>
+            </div>
+            <div class="message message--avertissement" role="status">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">
+                  Les étapes ne sont plus modifiables : un joueur a déjà commencé
+                </p>
+                <p>Vous pouvez encore modifier le titre, la description et le lieu.</p>
+              </div>
+            </div>
+            <div class="deux-colonnes">
+              <div class="pile pile--large">
+                <section class="panneau" aria-labelledby="infos-titre">
+                  <h2 id="infos-titre">Informations</h2>
+                  <form class="grille-champs" novalidate>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-titre"
+                          >Titre <span class="champ__obligatoire">(obligatoire)</span></label
+                        ><input
+                          class="champ__saisie"
+                          id="ch-titre"
+                          type="text"
+                          value="La ronde des fontaines"
+                          required
+                        />
+                        <div class="champ__pied"><span class="champ__compteur">22 / 100</span></div>
+                      </div>
+                    </div>
+                    <div class="champ--large">
+                      <div class="champ">
+                        <label class="champ__libelle" for="ch-desc">Description</label>
+                        <p class="champ__aide" id="ch-desc-aide">Nécessaire pour publier.</p>
+                        <textarea
+                          class="champ__saisie"
+                          id="ch-desc"
+                          rows="4"
+                          aria-describedby="ch-desc-aide"
+                        >
+Saint-Aurèle compte onze fontaines, et chacune a son histoire. Suivez l'eau de la place du Marché jusqu'au lavoir du quai Saint-Jean.</textarea>
+                        <div class="champ__pied">
+                          <span class="champ__compteur">133 / 2000</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-lieu"
+                        >Lieu <span class="champ__obligatoire">(facultatif)</span></label
+                      ><input
+                        class="champ__saisie"
+                        id="ch-lieu"
+                        type="text"
+                        value="Centre historique, Saint-Aurèle"
+                      />
+                      <div class="champ__pied"><span class="champ__compteur">31 / 100</span></div>
+                    </div>
+                    <div class="champ">
+                      <label class="champ__libelle" for="ch-badge">Libellé du badge</label>
+                      <p class="champ__aide" id="ch-badge-aide">
+                        <svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Le badge ne peut plus être modifié après la publication.
+                      </p>
+                      <input
+                        class="champ__saisie"
+                        id="ch-badge"
+                        type="text"
+                        value="Gardien des fontaines"
+                        aria-describedby="ch-badge-aide"
+                        readonly
+                      />
+                    </div>
+                    <div class="champ--large groupe-boutons">
+                      <button class="bouton bouton--secondaire" type="submit">
+                        <svg
+                          class="icone"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                          />
+                          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                          <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg
+                        ><span>Enregistrer les informations</span>
+                      </button>
+                    </div>
+                  </form>
+                </section>
+                <section class="panneau" aria-labelledby="etapes-titre">
+                  <div class="section__titre">
+                    <h2 id="etapes-titre">Étapes</h2>
+                    <span class="texte-secondaire texte-petit">5 sur 20 au maximum</span>
+                  </div>
+                  <p class="champ__aide">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    Lecture seule. La dernière étape est l'objectif final.
+                  </p>
+                  <ol class="liste-etapes">
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">1</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 1 : </span>La source du Griffon
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">2</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 2 : </span>La fontaine de la
+                          Liberté
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">3</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 3 : </span>La fontaine aux trois
+                          dauphins
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                        </p>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">4</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 4 : </span>Le lavoir couvert
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <line x1="4" x2="20" y1="9" y2="9" />
+                              <line x1="4" x2="20" y1="15" y2="15" />
+                              <line x1="10" x2="8" y1="3" y2="21" />
+                              <line x1="16" x2="14" y1="3" y2="21" /></svg
+                            >Code de lieu</span
+                          >
+                        </p>
+                      </div>
+                    </li>
+                    <li class="ligne-etape">
+                      <span class="ligne-etape__numero" aria-hidden="true">5</span>
+                      <div class="ligne-etape__infos">
+                        <p class="ligne-etape__titre">
+                          <span class="visuellement-cache">Étape 5 : </span>Le bassin du quai
+                          Saint-Jean
+                        </p>
+                        <p class="rangee">
+                          <span class="etiquette"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                              /></svg
+                            >Énigme</span
+                          >
+                          <span class="etiquette etiquette--objectif"
+                            ><svg
+                              class="icone"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Objectif final</span
+                          >
+                        </p>
+                      </div>
+                    </li>
+                  </ol>
+                </section>
+              </div>
+              <aside class="panneau panneau--collant" aria-labelledby="pub-titre">
+                <h2 id="pub-titre">Publication</h2>
+                <p class="rangee">
+                  <span class="pastille pastille--publiee"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                      <path d="M2 12h20" /></svg
+                    >Publiée</span
+                  ><span class="texte-petit texte-secondaire">le 3 nov. 2026</span>
+                </p>
+                <p>12 joueurs ont rejoint cette chasse.</p>
+                <a
+                  class="bouton bouton--secondaire bouton--pleine-largeur"
+                  href="e-10-suivi-chasse.html"
+                  ><svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <circle cx="9" cy="7" r="4" /></svg
+                  ><span>Voir le suivi</span></a
+                ><button class="bouton bouton--secondaire bouton--pleine-largeur" type="button">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                  ><span>Clôturer la chasse</span>
+                </button>
+                <p class="texte-petit texte-secondaire">
+                  Une chasse clôturée quitte le catalogue. Les joueurs en cours peuvent la terminer.
+                </p>
+              </aside>
+            </div>
+          </main>
+          <footer class="pied">
+            <span>Lootopia, chasses au trésor par étapes</span
+            ><a class="lien" href="e-12-confidentialite.html">Confidentialité</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

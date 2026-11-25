@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-02 Inscription, maquettes Lootopia</title>
+    <link rel="stylesheet" href="maquettes.css" />
+  </head>
+  <body class="planche">
+    <header class="planche__entete">
+      <p><a href="index.html">Toutes les maquettes</a></p>
+      <h1>E-02 Inscription</h1>
+      <p>Visiteur. Formats : mobile 360 px et ordinateur 1280 px. Parcours DOC-03 : P-01.</p>
+      <p>
+        Chaque état s'ouvre seul, à la taille exacte de son format, avec son ancre (par exemple
+        <code>e-02-inscription.html#e-02-repos</code>).
+      </p>
+      <ul class="planche__etats">
+        <li>
+          <a href="#e-02-repos"
+            >État 1 : formulaire vide, bouton inactif tant que les cases ne sont pas cochées</a
+          >
+        </li>
+        <li>
+          <a href="#e-02-erreur-champ"
+            >État 2 : erreurs de champ au fil de la saisie (RG-01, RG-02)</a
+          >
+        </li>
+        <li><a href="#e-02-email-pris">État 3 : e-mail déjà utilisé (409, P-01 L-01)</a></li>
+        <li><a href="#e-02-envoi">État 4 : envoi en cours, bouton désactivé (P-01 L-07)</a></li>
+        <li>
+          <a href="#e-02-reseau"
+            >État 5 : erreur réseau, saisie conservée sauf le mot de passe (P-01 L-08)</a
+          >
+        </li>
+        <li><a href="#e-02-bureau">État 6 : formulaire prêt à l'envoi, rôle Organisateur</a></li>
+        <li>
+          <a href="#e-02-bureau-pseudo-pris">État 7 : pseudo déjà utilisé (409, P-01 L-02)</a>
+        </li>
+      </ul>
+    </header>
+    <main>
+      <section class="etat" id="e-02-repos" aria-labelledby="e-02-repos-legende">
+        <h2 class="etat__legende" id="e-02-repos-legende">
+          État 1 : formulaire vide, bouton inactif tant que les cases ne sont pas cochées (mobile
+          360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <main class="auth">
+            <img
+              class="auth__logo"
+              src="../../public/marque/lootopia-horizontal-clair.svg"
+              alt="Lootopia"
+              width="160"
+              height="44"
+            />
+            <div class="pile pile--serree auth__titre">
+              <h1>Créer un compte</h1>
+              <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ">
+                <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                ><input
+                  class="champ__saisie"
+                  id="i-email"
+                  type="email"
+                  value=""
+                  autocomplete="email"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                <p class="champ__aide" id="i-pseudo-aide">
+                  3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                  organisateurs des chasses que vous rejoignez.
+                </p>
+                <input
+                  class="champ__saisie"
+                  id="i-pseudo"
+                  type="text"
+                  value=""
+                  aria-describedby="i-pseudo-aide"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="i-mdp"
+                    type="password"
+                    value=""
+                    aria-describedby="i-mdp-aide"
+                    autocomplete="new-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <fieldset class="choix">
+                <legend>Je souhaite</legend>
+                <label class="choix-carte" for="i-role-joueur"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-joueur"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Participer à des chasses</span
+                    ><span class="choix-carte__aide">Rôle Joueur</span></span
+                  ></label
+                ><label class="choix-carte" for="i-role-orga"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-orga"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Créer et publier des chasses</span
+                    ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                  ></label
+                >
+                <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+              </fieldset>
+              <div class="pile pile--serree">
+                <label class="case" for="i-cgu"
+                  ><input class="visuellement-cache" type="checkbox" id="i-cgu" /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                  ></span
+                  ><span>J'accepte les conditions d'utilisation</span></label
+                ><label class="case" for="i-age"
+                  ><input class="visuellement-cache" type="checkbox" id="i-age" /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                  ></span
+                  ><span>J'ai 15 ans ou plus</span></label
+                >
+              </div>
+              <div class="pile pile--serree">
+                <button
+                  class="bouton bouton--principal bouton--pleine-largeur"
+                  type="submit"
+                  disabled
+                  aria-describedby="i-raison"
+                >
+                  <span>Créer mon compte</span>
+                </button>
+                <p class="champ__aide" id="i-raison">
+                  Cochez les deux cases pour créer votre compte.
+                </p>
+              </div>
+              <p class="texte-petit texte-secondaire">
+                Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+              </p>
+            </form>
+            <p class="auth__bascule">
+              Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+            </p>
+          </main>
+        </div>
+      </section>
+      <section class="etat" id="e-02-erreur-champ" aria-labelledby="e-02-erreur-champ-legende">
+        <h2 class="etat__legende" id="e-02-erreur-champ-legende">
+          État 2 : erreurs de champ au fil de la saisie (RG-01, RG-02) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <main class="auth">
+            <img
+              class="auth__logo"
+              src="../../public/marque/lootopia-horizontal-clair.svg"
+              alt="Lootopia"
+              width="160"
+              height="44"
+            />
+            <div class="pile pile--serree auth__titre">
+              <h1>Créer un compte</h1>
+              <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ">
+                <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                ><input
+                  class="champ__saisie"
+                  id="i-email"
+                  type="email"
+                  value="camille@exemple.fr"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="champ champ--erreur">
+                <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                <p class="champ__aide" id="i-pseudo-aide">
+                  3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                  organisateurs des chasses que vous rejoignez.
+                </p>
+                <input
+                  class="champ__saisie"
+                  id="i-pseudo"
+                  type="text"
+                  value="camille o"
+                  aria-describedby="i-pseudo-aide i-pseudo-erreur"
+                  aria-invalid="true"
+                  autocomplete="username"
+                />
+                <p class="champ__erreur" id="i-pseudo-erreur">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" /></svg
+                  ><span>3 à 20 caractères : lettres, chiffres, _ ou -, sans espace</span>
+                </p>
+              </div>
+              <div class="champ champ--erreur">
+                <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="i-mdp"
+                    type="password"
+                    value="•••••••••••"
+                    aria-describedby="i-mdp-aide i-mdp-erreur"
+                    aria-invalid="true"
+                    autocomplete="new-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="champ__erreur" id="i-mdp-erreur">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" /></svg
+                  ><span>Entre 12 et 64 caractères (11 saisis)</span>
+                </p>
+              </div>
+              <fieldset class="choix">
+                <legend>Je souhaite</legend>
+                <label class="choix-carte choix-carte--choisi" for="i-role-joueur"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-joueur"
+                    checked
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Participer à des chasses</span
+                    ><span class="choix-carte__aide">Rôle Joueur</span></span
+                  ></label
+                ><label class="choix-carte" for="i-role-orga"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-orga"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Créer et publier des chasses</span
+                    ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                  ></label
+                >
+                <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+              </fieldset>
+              <div class="pile pile--serree">
+                <label class="case" for="i-cgu"
+                  ><input class="visuellement-cache" type="checkbox" id="i-cgu" /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                  ></span
+                  ><span>J'accepte les conditions d'utilisation</span></label
+                ><label class="case" for="i-age"
+                  ><input class="visuellement-cache" type="checkbox" id="i-age" /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                  ></span
+                  ><span>J'ai 15 ans ou plus</span></label
+                >
+              </div>
+              <div class="pile pile--serree">
+                <button
+                  class="bouton bouton--principal bouton--pleine-largeur"
+                  type="submit"
+                  disabled
+                  aria-describedby="i-raison"
+                >
+                  <span>Créer mon compte</span>
+                </button>
+                <p class="champ__aide" id="i-raison">
+                  Cochez les deux cases pour créer votre compte.
+                </p>
+              </div>
+              <p class="texte-petit texte-secondaire">
+                Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+              </p>
+            </form>
+            <p class="auth__bascule">
+              Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+            </p>
+          </main>
+        </div>
+      </section>
+      <section class="etat" id="e-02-email-pris" aria-labelledby="e-02-email-pris-legende">
+        <h2 class="etat__legende" id="e-02-email-pris-legende">
+          État 3 : e-mail déjà utilisé (409, P-01 L-01) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <main class="auth">
+            <img
+              class="auth__logo"
+              src="../../public/marque/lootopia-horizontal-clair.svg"
+              alt="Lootopia"
+              width="160"
+              height="44"
+            />
+            <div class="pile pile--serree auth__titre">
+              <h1>Créer un compte</h1>
+              <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ champ--erreur">
+                <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                ><input
+                  class="champ__saisie"
+                  id="i-email"
+                  type="email"
+                  value="camille@exemple.fr"
+                  aria-describedby="i-email-erreur"
+                  aria-invalid="true"
+                  autocomplete="email"
+                />
+                <p class="champ__erreur" id="i-email-erreur">
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" /></svg
+                  ><span>Un compte existe déjà avec cet e-mail</span>
+                </p>
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                <p class="champ__aide" id="i-pseudo-aide">
+                  3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                  organisateurs des chasses que vous rejoignez.
+                </p>
+                <input
+                  class="champ__saisie"
+                  id="i-pseudo"
+                  type="text"
+                  value="camille_rando"
+                  aria-describedby="i-pseudo-aide"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="i-mdp"
+                    type="password"
+                    value="••••••••••••••"
+                    aria-describedby="i-mdp-aide"
+                    autocomplete="new-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <fieldset class="choix">
+                <legend>Je souhaite</legend>
+                <label class="choix-carte choix-carte--choisi" for="i-role-joueur"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-joueur"
+                    checked
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Participer à des chasses</span
+                    ><span class="choix-carte__aide">Rôle Joueur</span></span
+                  ></label
+                ><label class="choix-carte" for="i-role-orga"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-orga"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Créer et publier des chasses</span
+                    ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                  ></label
+                >
+                <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+              </fieldset>
+              <div class="pile pile--serree">
+                <label class="case case--cochee" for="i-cgu"
+                  ><input class="visuellement-cache" type="checkbox" id="i-cgu" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'accepte les conditions d'utilisation</span></label
+                ><label class="case case--cochee" for="i-age"
+                  ><input class="visuellement-cache" type="checkbox" id="i-age" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'ai 15 ans ou plus</span></label
+                >
+              </div>
+              <div class="pile pile--serree">
+                <button class="bouton bouton--principal bouton--pleine-largeur" type="submit">
+                  <span>Créer mon compte</span>
+                </button>
+              </div>
+              <p class="texte-petit texte-secondaire">
+                Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+              </p>
+            </form>
+            <p class="auth__bascule">
+              Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+            </p>
+          </main>
+        </div>
+      </section>
+      <section class="etat" id="e-02-envoi" aria-labelledby="e-02-envoi-legende">
+        <h2 class="etat__legende" id="e-02-envoi-legende">
+          État 4 : envoi en cours, bouton désactivé (P-01 L-07) (mobile 360 px, thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <main class="auth">
+            <img
+              class="auth__logo"
+              src="../../public/marque/lootopia-horizontal-clair.svg"
+              alt="Lootopia"
+              width="160"
+              height="44"
+            />
+            <div class="pile pile--serree auth__titre">
+              <h1>Créer un compte</h1>
+              <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ">
+                <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                ><input
+                  class="champ__saisie"
+                  id="i-email"
+                  type="email"
+                  value="camille@exemple.fr"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                <p class="champ__aide" id="i-pseudo-aide">
+                  3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                  organisateurs des chasses que vous rejoignez.
+                </p>
+                <input
+                  class="champ__saisie"
+                  id="i-pseudo"
+                  type="text"
+                  value="camille_rando"
+                  aria-describedby="i-pseudo-aide"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="i-mdp"
+                    type="password"
+                    value="••••••••••••••"
+                    aria-describedby="i-mdp-aide"
+                    autocomplete="new-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <fieldset class="choix">
+                <legend>Je souhaite</legend>
+                <label class="choix-carte choix-carte--choisi" for="i-role-joueur"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-joueur"
+                    checked
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Participer à des chasses</span
+                    ><span class="choix-carte__aide">Rôle Joueur</span></span
+                  ></label
+                ><label class="choix-carte" for="i-role-orga"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-orga"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Créer et publier des chasses</span
+                    ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                  ></label
+                >
+                <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+              </fieldset>
+              <div class="pile pile--serree">
+                <label class="case case--cochee" for="i-cgu"
+                  ><input class="visuellement-cache" type="checkbox" id="i-cgu" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'accepte les conditions d'utilisation</span></label
+                ><label class="case case--cochee" for="i-age"
+                  ><input class="visuellement-cache" type="checkbox" id="i-age" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'ai 15 ans ou plus</span></label
+                >
+              </div>
+              <div class="pile pile--serree">
+                <button
+                  class="bouton bouton--principal bouton--pleine-largeur"
+                  type="submit"
+                  disabled
+                  aria-busy="true"
+                >
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+                  ><span>Envoi…</span>
+                </button>
+              </div>
+              <p class="texte-petit texte-secondaire">
+                Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+              </p>
+            </form>
+            <p class="auth__bascule">
+              Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+            </p>
+          </main>
+        </div>
+      </section>
+      <section class="etat" id="e-02-reseau" aria-labelledby="e-02-reseau-legende">
+        <h2 class="etat__legende" id="e-02-reseau-legende">
+          État 5 : erreur réseau, saisie conservée sauf le mot de passe (P-01 L-08) (mobile 360 px,
+          thème clair)
+        </h2>
+        <div class="ecran ecran--mobile" data-theme="light">
+          <main class="auth">
+            <img
+              class="auth__logo"
+              src="../../public/marque/lootopia-horizontal-clair.svg"
+              alt="Lootopia"
+              width="160"
+              height="44"
+            />
+            <div class="pile pile--serree auth__titre">
+              <h1>Créer un compte</h1>
+              <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+            </div>
+            <div class="message message--erreur" role="alert">
+              <svg
+                class="icone"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6" />
+                <path d="m9 9 6 6" />
+              </svg>
+              <div class="message__corps">
+                <p class="message__titre">
+                  Connexion impossible, vérifiez votre réseau ou réessayez dans une minute
+                </p>
+                <p>Vos informations sont conservées. Saisissez à nouveau votre mot de passe.</p>
+              </div>
+            </div>
+            <form class="formulaire" novalidate>
+              <div class="champ">
+                <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                ><input
+                  class="champ__saisie"
+                  id="i-email"
+                  type="email"
+                  value="camille@exemple.fr"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                <p class="champ__aide" id="i-pseudo-aide">
+                  3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                  organisateurs des chasses que vous rejoignez.
+                </p>
+                <input
+                  class="champ__saisie"
+                  id="i-pseudo"
+                  type="text"
+                  value="camille_rando"
+                  aria-describedby="i-pseudo-aide"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="champ">
+                <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                <div class="champ__ligne">
+                  <input
+                    class="champ__saisie"
+                    id="i-mdp"
+                    type="password"
+                    value=""
+                    aria-describedby="i-mdp-aide"
+                    autocomplete="new-password"
+                  /><button
+                    class="bouton bouton--icone"
+                    type="button"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <fieldset class="choix">
+                <legend>Je souhaite</legend>
+                <label class="choix-carte choix-carte--choisi" for="i-role-joueur"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-joueur"
+                    checked
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Participer à des chasses</span
+                    ><span class="choix-carte__aide">Rôle Joueur</span></span
+                  ></label
+                ><label class="choix-carte" for="i-role-orga"
+                  ><input
+                    class="visuellement-cache"
+                    type="radio"
+                    name="role"
+                    id="i-role-orga"
+                  /><span class="radio" aria-hidden="true"></span
+                  ><span
+                    ><span class="choix-carte__titre">Créer et publier des chasses</span
+                    ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                  ></label
+                >
+                <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+              </fieldset>
+              <div class="pile pile--serree">
+                <label class="case case--cochee" for="i-cgu"
+                  ><input class="visuellement-cache" type="checkbox" id="i-cgu" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'accepte les conditions d'utilisation</span></label
+                ><label class="case case--cochee" for="i-age"
+                  ><input class="visuellement-cache" type="checkbox" id="i-age" checked /><span
+                    class="case__boite"
+                    aria-hidden="true"
+                    ><svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg></span
+                  ><span>J'ai 15 ans ou plus</span></label
+                >
+              </div>
+              <div class="pile pile--serree">
+                <button class="bouton bouton--principal bouton--pleine-largeur" type="submit">
+                  <span>Créer mon compte</span>
+                </button>
+              </div>
+              <p class="texte-petit texte-secondaire">
+                Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+              </p>
+            </form>
+            <p class="auth__bascule">
+              Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+            </p>
+          </main>
+        </div>
+      </section>
+      <section class="etat" id="e-02-bureau" aria-labelledby="e-02-bureau-legende">
+        <h2 class="etat__legende" id="e-02-bureau-legende">
+          État 6 : formulaire prêt à l'envoi, rôle Organisateur (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <div class="auth-bureau">
+            <div class="auth-bureau__marque">
+              <img
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="220"
+                height="60"
+              />
+              <p class="auth-bureau__accroche">Explorez votre ville, une étape après l'autre.</p>
+              <ul class="points-marque">
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 13v8" />
+                    <path d="M12 3v3" />
+                    <path
+                      d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"
+                    /></svg
+                  ><span>Un indice par étape, une réponse à trouver sur place</span>
+                </li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="6" cy="19" r="3" />
+                    <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                    <circle cx="18" cy="5" r="3" /></svg
+                  ><span>Votre progression vous suit sur tous vos appareils</span>
+                </li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                    />
+                    <circle cx="12" cy="8" r="6" /></svg
+                  ><span>Un badge à gagner à la fin de chaque chasse</span>
+                </li>
+              </ul>
+            </div>
+            <main class="auth-bureau__formulaire">
+              <div class="pile pile--serree">
+                <h1>Créer un compte</h1>
+                <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+              </div>
+              <form class="formulaire" novalidate>
+                <div class="champ">
+                  <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                  ><input
+                    class="champ__saisie"
+                    id="i-email"
+                    type="email"
+                    value="contact@saint-aurele.example"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="champ">
+                  <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                  <p class="champ__aide" id="i-pseudo-aide">
+                    3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                    organisateurs des chasses que vous rejoignez.
+                  </p>
+                  <input
+                    class="champ__saisie"
+                    id="i-pseudo"
+                    type="text"
+                    value="ot-saint-aurele"
+                    aria-describedby="i-pseudo-aide"
+                    autocomplete="username"
+                  />
+                </div>
+                <div class="champ">
+                  <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                  <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                  <div class="champ__ligne">
+                    <input
+                      class="champ__saisie"
+                      id="i-mdp"
+                      type="password"
+                      value="••••••••••••••"
+                      aria-describedby="i-mdp-aide"
+                      autocomplete="new-password"
+                    /><button
+                      class="bouton bouton--icone"
+                      type="button"
+                      aria-label="Afficher le mot de passe"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <fieldset class="choix">
+                  <legend>Je souhaite</legend>
+                  <label class="choix-carte" for="i-role-joueur"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="role"
+                      id="i-role-joueur"
+                    /><span class="radio" aria-hidden="true"></span
+                    ><span
+                      ><span class="choix-carte__titre">Participer à des chasses</span
+                      ><span class="choix-carte__aide">Rôle Joueur</span></span
+                    ></label
+                  ><label class="choix-carte choix-carte--choisi" for="i-role-orga"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="role"
+                      id="i-role-orga"
+                      checked
+                    /><span class="radio" aria-hidden="true"></span
+                    ><span
+                      ><span class="choix-carte__titre">Créer et publier des chasses</span
+                      ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                    ></label
+                  >
+                  <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+                </fieldset>
+                <div class="pile pile--serree">
+                  <label class="case case--cochee" for="i-cgu"
+                    ><input class="visuellement-cache" type="checkbox" id="i-cgu" checked /><span
+                      class="case__boite"
+                      aria-hidden="true"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M20 6 9 17l-5-5" /></svg></span
+                    ><span>J'accepte les conditions d'utilisation</span></label
+                  ><label class="case case--cochee" for="i-age"
+                    ><input class="visuellement-cache" type="checkbox" id="i-age" checked /><span
+                      class="case__boite"
+                      aria-hidden="true"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M20 6 9 17l-5-5" /></svg></span
+                    ><span>J'ai 15 ans ou plus</span></label
+                  >
+                </div>
+                <div class="pile pile--serree">
+                  <button class="bouton bouton--principal bouton--pleine-largeur" type="submit">
+                    <span>Créer mon compte</span>
+                  </button>
+                </div>
+                <p class="texte-petit texte-secondaire">
+                  Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                  <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+                </p>
+              </form>
+              <p>
+                Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+              </p>
+            </main>
+          </div>
+        </div>
+      </section>
+      <section
+        class="etat"
+        id="e-02-bureau-pseudo-pris"
+        aria-labelledby="e-02-bureau-pseudo-pris-legende"
+      >
+        <h2 class="etat__legende" id="e-02-bureau-pseudo-pris-legende">
+          État 7 : pseudo déjà utilisé (409, P-01 L-02) (ordinateur 1280 px, thème clair)
+        </h2>
+        <div class="ecran ecran--bureau" data-theme="light">
+          <div class="auth-bureau">
+            <div class="auth-bureau__marque">
+              <img
+                src="../../public/marque/lootopia-horizontal-clair.svg"
+                alt="Lootopia"
+                width="220"
+                height="60"
+              />
+              <p class="auth-bureau__accroche">Explorez votre ville, une étape après l'autre.</p>
+              <ul class="points-marque">
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 13v8" />
+                    <path d="M12 3v3" />
+                    <path
+                      d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"
+                    /></svg
+                  ><span>Un indice par étape, une réponse à trouver sur place</span>
+                </li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="6" cy="19" r="3" />
+                    <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                    <circle cx="18" cy="5" r="3" /></svg
+                  ><span>Votre progression vous suit sur tous vos appareils</span>
+                </li>
+                <li>
+                  <svg
+                    class="icone"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                    />
+                    <circle cx="12" cy="8" r="6" /></svg
+                  ><span>Un badge à gagner à la fin de chaque chasse</span>
+                </li>
+              </ul>
+            </div>
+            <main class="auth-bureau__formulaire">
+              <div class="pile pile--serree">
+                <h1>Créer un compte</h1>
+                <p class="texte-secondaire">Tous les champs sont obligatoires.</p>
+              </div>
+              <form class="formulaire" novalidate>
+                <div class="champ">
+                  <label class="champ__libelle" for="i-email">Adresse e-mail</label
+                  ><input
+                    class="champ__saisie"
+                    id="i-email"
+                    type="email"
+                    value="contact@saint-aurele.example"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="champ champ--erreur">
+                  <label class="champ__libelle" for="i-pseudo">Pseudo</label>
+                  <p class="champ__aide" id="i-pseudo-aide">
+                    3 à 20 caractères : lettres, chiffres, _ ou -. Il est visible par les
+                    organisateurs des chasses que vous rejoignez.
+                  </p>
+                  <input
+                    class="champ__saisie"
+                    id="i-pseudo"
+                    type="text"
+                    value="OT-Saint-Aurele"
+                    aria-describedby="i-pseudo-aide i-pseudo-erreur"
+                    aria-invalid="true"
+                    autocomplete="username"
+                  />
+                  <p class="champ__erreur" id="i-pseudo-erreur">
+                    <svg
+                      class="icone"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m15 9-6 6" />
+                      <path d="m9 9 6 6" /></svg
+                    ><span>Ce pseudo est déjà utilisé</span>
+                  </p>
+                </div>
+                <div class="champ">
+                  <label class="champ__libelle" for="i-mdp">Mot de passe</label>
+                  <p class="champ__aide" id="i-mdp-aide">Entre 12 et 64 caractères.</p>
+                  <div class="champ__ligne">
+                    <input
+                      class="champ__saisie"
+                      id="i-mdp"
+                      type="password"
+                      value=""
+                      aria-describedby="i-mdp-aide"
+                      autocomplete="new-password"
+                    /><button
+                      class="bouton bouton--icone"
+                      type="button"
+                      aria-label="Afficher le mot de passe"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <fieldset class="choix">
+                  <legend>Je souhaite</legend>
+                  <label class="choix-carte" for="i-role-joueur"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="role"
+                      id="i-role-joueur"
+                    /><span class="radio" aria-hidden="true"></span
+                    ><span
+                      ><span class="choix-carte__titre">Participer à des chasses</span
+                      ><span class="choix-carte__aide">Rôle Joueur</span></span
+                    ></label
+                  ><label class="choix-carte choix-carte--choisi" for="i-role-orga"
+                    ><input
+                      class="visuellement-cache"
+                      type="radio"
+                      name="role"
+                      id="i-role-orga"
+                      checked
+                    /><span class="radio" aria-hidden="true"></span
+                    ><span
+                      ><span class="choix-carte__titre">Créer et publier des chasses</span
+                      ><span class="choix-carte__aide">Rôle Organisateur</span></span
+                    ></label
+                  >
+                  <p class="champ__aide">Le rôle ne pourra plus être modifié ensuite.</p>
+                </fieldset>
+                <div class="pile pile--serree">
+                  <label class="case case--cochee" for="i-cgu"
+                    ><input class="visuellement-cache" type="checkbox" id="i-cgu" checked /><span
+                      class="case__boite"
+                      aria-hidden="true"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M20 6 9 17l-5-5" /></svg></span
+                    ><span>J'accepte les conditions d'utilisation</span></label
+                  ><label class="case case--cochee" for="i-age"
+                    ><input class="visuellement-cache" type="checkbox" id="i-age" checked /><span
+                      class="case__boite"
+                      aria-hidden="true"
+                      ><svg
+                        class="icone"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M20 6 9 17l-5-5" /></svg></span
+                    ><span>J'ai 15 ans ou plus</span></label
+                  >
+                </div>
+                <div class="pile pile--serree">
+                  <button class="bouton bouton--principal bouton--pleine-largeur" type="submit">
+                    <span>Créer mon compte</span>
+                  </button>
+                </div>
+                <p class="texte-petit texte-secondaire">
+                  Pour savoir quelles données sont collectées et pourquoi, consultez la page
+                  <a class="lien" href="e-12-confidentialite.html">Confidentialité</a>.
+                </p>
+              </form>
+              <p>
+                Déjà un compte&nbsp;? <a class="lien" href="e-01-connexion.html">Se connecter</a>
+              </p>
+            </main>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
