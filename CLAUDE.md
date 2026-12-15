@@ -2,17 +2,23 @@
 
 Prototype de chasse au trésor par étapes pour le client Out of Cache (projet fil rouge M2, équipe de 4). Un Organisateur crée et publie une chasse, un Joueur la rejoint, valide les étapes une à une et gagne un badge. Le site web sert aux deux rôles et doit être responsive (360 px) et accessible.
 
+## Avant toute tâche
+
+Lire la page Confluence « État de l'application » (espace LOOT, page 2359298). Elle décrit ce qui fonctionne réellement sur `develop` dans les deux dépôts (écrans livrés, routes de l'API disponibles, composants existants), ce qui n'existe pas encore et les pièges connus. Ce fichier ne donne que les repères stables ; l'état du projet vit dans Confluence et le travail en cours dans Jira.
+
 ## Dépôts
 
 - lootopia-frontend (ce dépôt) : React + TypeScript (Vite), React Router, TanStack Query. GitHub : RenaissanceLootopia/lootopia-frontend.
-- lootopia-backend : Spring Boot 4, Java 21, PostgreSQL. Son CLAUDE.md contient le contexte complet du projet et la liste des tickets.
+- lootopia-backend : Spring Boot 4, Java 21, PostgreSQL. Son CLAUDE.md contient le contexte complet du projet, les epics et l'historique des sprints.
 - Une application mobile Expo pour le Joueur viendra plus tard.
 
 ## Où trouver quoi
 
 - Cahier des charges : `02-cahier-des-charges.md` dans lootopia-backend, en local seulement (ignoré par git). Source de vérité pour les EF-xxx, RG-xx, ENF-xxx et CR-xx.
 - Décisions d'architecture : `docs/adr/` dans lootopia-backend (bientôt dans Confluence). À lire en priorité : ADR-002 (jetons), ADR-003 (format des erreurs), ADR-004 (stack frontend).
-- Backlog : Jira, projet LOOT sur jasonngueguim.atlassian.net. Les stories front ont le label `frontend` et un titre qui commence par [Front].
+- Backlog : Jira, projet LOOT sur jasonngueguim.atlassian.net (tableau 2). Les stories front ont le label `frontend` (et `design` pour le travail de design) et un titre qui commence par [Front]. Sprint en cours : « LOOT Sprint 3 » (16/12 au 29/12/2026, label `sprint-3`, LOOT-355 à LOOT-367). Les tickets LOOT-338 à LOOT-350 ont été supprimés : ne pas les chercher.
+- Documentation d'équipe : Confluence, espace LOOT. Pages de référence : « État de l'application » (2359298), « Routes de l'API » (2424834) pour le contrat des routes à appeler, « Modèle de données » (2424853), « Conventions » (589825), et une page par sprint, par exemple « Sprint 3 : création et publication de chasse » (2424872).
+- Maquettes : `docs/maquettes` (README avec la liste des 71 états, les messages et l'inventaire des composants). Charte : `docs/charte-graphique.md` et `brand/`.
 
 ## Règles propres au front
 
@@ -33,3 +39,5 @@ Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/s
 - Les commits et pull requests sont au nom du développeur, sans aucune mention de Claude (réglé dans `.claude/settings.json`).
 - Jamais de tiret cadratin ni demi-cadratin dans le code, les commits, les PR, Jira ou Confluence.
 - Aucun secret dans le dépôt.
+- Pour créer une story, utiliser `/jira-story`.
+- Une story qui ajoute un écran, une route front ou un composant partagé met à jour la page Confluence « État de l'application ». Ne décrire dans Confluence que ce qui est fusionné sur `develop`.
