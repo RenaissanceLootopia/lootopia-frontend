@@ -1,34 +1,13 @@
 import { apiRequest } from './httpClient'
-
-export type OrganizerHuntStatus = 'BROUILLON' | 'PUBLIEE' | 'CLOTUREE'
+import type { Schema } from './schema'
 
 /** Ce qui manque encore pour publier une chasse ; position désigne une étape. */
-export interface MissingItem {
-  /** Codes connus de l'API ; toute autre valeur reste acceptée. */
-  code:
-    | 'DESCRIPTION_MISSING'
-    | 'NOT_ENOUGH_STEPS'
-    | 'STEP_HINT_MISSING'
-    | 'STEP_TYPE_MISSING'
-    | 'STEP_ANSWER_MISSING'
-    | (string & {})
-  message: string
-  position?: number
-}
+export type MissingItem = Schema<'MissingItem'>
 
 /** Résumé d'une chasse dans GET /api/organizer/hunts (dates ISO 8601 en UTC). */
-export interface OrganizerHuntSummary {
-  id: string
-  title: string
-  location: string | null
-  status: OrganizerHuntStatus
-  stepCount: number
-  updatedAt: string
-  publishedAt: string | null
-  closedAt: string | null
-  /** Vide quand la chasse est publiable, toujours vide une fois publiée ou clôturée. */
-  missing: MissingItem[]
-}
+export type OrganizerHuntSummary = Schema<'OrganizerHuntSummary'>
+
+export type OrganizerHuntStatus = OrganizerHuntSummary['status']
 
 export const organizerHuntsQueryKey = ['organizer', 'hunts'] as const
 

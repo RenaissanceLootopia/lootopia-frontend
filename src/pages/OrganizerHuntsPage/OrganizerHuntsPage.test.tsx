@@ -1,7 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { OrganizerHuntSummary } from '../../api/organizerHunts'
 import { jsonResponse, renderRoute, signIn } from '../../test/renderRoute'
 
 const fetchMock = vi.fn<typeof fetch>()
@@ -13,8 +12,10 @@ beforeEach(() => {
 
 const NETWORK_MESSAGE = 'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute'
 
-// Forme de GET /api/organizer/hunts (LOOT-357), triée par updatedAt décroissant.
-const HUNTS: OrganizerHuntSummary[] = [
+// Réponse brute de GET /api/organizer/hunts (LOOT-357), triée par updatedAt décroissant.
+// Pas typée Schema<'OrganizerHuntSummary'> : le contrat ne déclare pas encore les champs
+// nullables (location, publishedAt, closedAt, position), que l'API renvoie pourtant à null ou omet.
+const HUNTS = [
   {
     id: '6f1c2a9e-0b7d-4c1e-9a52-1d3e5f7a9b01',
     title: 'Les secrets de la halle aux grains',
