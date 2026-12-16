@@ -37,6 +37,19 @@ jobs:
         run: npm run typecheck
       - name: Tests
         run: npm run test
+      # Matrice des exigences (EF, RG, ENF) citées dans les tests, dans le résumé du job et en artefact (LOOT-372).
+      - name: Matrice de traçabilité
+        if: ${{ !cancelled() }}
+        run: |
+          node --test scripts/traceability.check.mjs
+          node scripts/traceability.mjs scan --repo frontend --out "$RUNNER_TEMP/tracabilite" src scripts
+      - name: Publier la matrice de traçabilité
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracabilite
+          path: ${{ runner.temp }}/tracabilite
+          if-no-files-found: error
       - name: Build
         run: npm run build
       - name: Page de démonstration absente du build
