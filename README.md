@@ -71,7 +71,7 @@ scripts/          génération des variables CSS, vérification du build, test d
 
 Les types des requêtes et des réponses viennent du contrat OpenAPI publié par le backend (ADR-010 du backend), pas d'une saisie à la main. Si l'API renomme ou retire un champ, `npm run typecheck` échoue au lieu de l'écran en recette.
 
-- `openapi/openapi.json` est une copie committée du contrat : les deux dépôts sont privés, la CI du front ne peut pas aller le chercher.
+- `openapi/openapi.json` est une copie committée du contrat : le build et la CI ne dépendent pas du backend, et le diff de la PR montre ce qui change dans l'API.
 - `src/api/schema.gen.ts` est généré depuis cette copie par openapi-typescript. Ne pas le modifier à la main : la CI le régénère et échoue s'il diffère (`npm run api:check`).
 - Dans le code, on écrit `Schema<'LoginResponse'>` (`src/api/schema.ts`). Aucun type qui recopie un schéma du contrat.
 - springdoc ne marque pas les champs de réponse comme obligatoires alors que l'API les renvoie toujours : la génération les traite comme obligatoires (`--properties-required-by-default`). Les schémas qui ont une liste `required`, comme `ProblemDetail` et les requêtes, la gardent.
@@ -81,18 +81,28 @@ Les types des requêtes et des réponses viennent du contrat OpenAPI publié par
 Quand une story utilise une route nouvelle ou modifiée du backend, ou quand la CI « Ruptures de contrat » du backend signale un changement :
 
 ```sh
-npm run api:sync                          # pendant un sprint : dernière CI réussie de develop du backend
+npm run api:sync                          # pendant un sprint : contrat de develop du backend
 npm run api:sync -- --release v1.2.0      # à une livraison : contrat joint à la release du backend
 npm run api:sync -- --url http://localhost:8080/api/docs/openapi.json   # backend lancé en local
 ```
 
-Les deux premières formes passent par la CLI `gh`, connectée à un compte qui lit le dépôt backend. La troisième sert quand la route n'est pas encore fusionnée côté backend ; repasser ensuite par `npm run api:sync` une fois la PR backend fusionnée. Lancer ensuite `npm run typecheck`, corriger ce qui casse, et committer `openapi/openapi.json` et `src/api/schema.gen.ts` avec la story.
+Les deux premières formes lisent une release publique du backend, sans compte GitHub ni CLI `gh` (ADR-011 du backend) : la pré-release `contrat-develop`, que la CI du backend remet à jour à chaque push sur `develop`, ou la release de la version donnée. La troisième sert quand la route n'est pas encore fusionnée côté backend ; repasser ensuite par `npm run api:sync` une fois la PR backend fusionnée. Lancer ensuite `npm run typecheck`, corriger ce qui casse, et committer `openapi/openapi.json` et `src/api/schema.gen.ts` avec la story.
 
 ## Matrice de traçabilité
 
 Chaque test qui vérifie une exigence du cahier des charges la cite dans le titre de son `it` ou de son `describe`, par exemple `it('bloque après 5 échecs (RG-23)', ...)`. Format attendu : `EF-001`, `RG-01`, `ENF-001` (trois chiffres pour EF et ENF, deux pour RG). Un commentaire placé juste avant un `it` compte aussi pour lui.
 
 `npm run tracabilite` affiche la matrice exigence, fichier, test. En CI, l'étape « Matrice de traçabilité » la met dans le résumé du job et dans l'artefact `tracabilite` (Markdown et JSON), et signale par une annotation chaque identifiant mal formé (`RG5`, `RG-5`, `EF-01`) sans faire échouer la CI. Le script `scripts/traceability.mjs` est le même dans les deux dépôts : une modification se fait dans les deux. La page Confluence « Traçabilité des exigences », qui regroupe les deux dépôts, se régénère depuis le backend (section « Matrice de traçabilité » de son README).
+
+## Règles de fusion
+
+Le dépôt est public et ses branches `main` et `develop` sont protégées par des rulesets GitHub (ADR-011 du backend) : fusion uniquement par pull request, contrôles « verifications » et « Validation des commits et du titre » obligatoires et verts, ni force push ni suppression. Sur `main`, seule la clé de déploiement du dépôt peut pousser directement, pour le commit et le tag de version (secret `RELEASE_DEPLOY_KEY`, à utiliser dans le checkout du job de publication). N'ajoutez pas d'autre clé de déploiement. Après une livraison, `main` revient dans `develop` par une pull request, fusionnée par un commit de fusion.
+
+Les rulesets sont décrits dans `.github/rulesets/`. Après une modification (job obligatoire renommé ou ajouté, par exemple), un administrateur de l'organisation les applique avec le script du backend, depuis la racine de ce dépôt :
+
+```sh
+bash ../lootopia-backend/scripts/apply-rulesets.sh RenaissanceLootopia/lootopia-frontend .github/rulesets
+```
 
 ## Thème et composants
 

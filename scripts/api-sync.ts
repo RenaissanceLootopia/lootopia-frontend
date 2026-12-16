@@ -1,86 +1,37 @@
 // Met à jour la copie du contrat OpenAPI du backend (openapi/openapi.json), puis régénère les types.
 // Usage :
-//   npm run api:sync                       dernière CI réussie de develop (par défaut, pendant un sprint)
+//   npm run api:sync                       contrat de develop (par défaut, pendant un sprint)
 //   npm run api:sync -- --release v1.2.0   contrat joint à une release (au moment d'une livraison)
 //   npm run api:sync -- --url http://localhost:8080/api/docs/openapi.json   backend lancé en local
-// Les deux premières sources passent par la CLI gh : les dépôts sont privés.
+// Les deux premières sources sont des releases publiques du backend, lisibles sans compte GitHub
+// (ADR-011 du backend) : contrat-develop est une pré-release que la CI du backend tient à jour.
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const BACKEND_REPO = 'RenaissanceLootopia/lootopia-backend'
+const BACKEND_RELEASES = 'https://github.com/RenaissanceLootopia/lootopia-backend/releases/download'
+const DEVELOP_TAG = 'contrat-develop'
 const CONTRACT = fileURLToPath(new URL('../openapi/openapi.json', import.meta.url))
 
-function gh(args: string[]): string {
-  return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim()
-}
-
-function downloadToTemp(download: (directory: string) => void): string {
-  const directory = mkdtempSync(join(tmpdir(), 'lootopia-openapi-'))
-  try {
-    download(directory)
-    return readFileSync(join(directory, 'openapi.json'), 'utf8')
-  } finally {
-    rmSync(directory, { recursive: true, force: true })
-  }
-}
-
-function fromLatestDevelopRun(): string {
-  const [runId, sha] = gh([
-    'run',
-    'list',
-    '--repo',
-    BACKEND_REPO,
-    '--workflow',
-    'ci.yml',
-    '--branch',
-    'develop',
-    '--status',
-    'success',
-    '--limit',
-    '1',
-    '--json',
-    'databaseId,headSha',
-    '--jq',
-    '.[0] | "\\(.databaseId) \\(.headSha)"',
-  ]).split(' ')
-  if (!runId) throw new Error('Aucune exécution réussie de la CI backend sur develop.')
-  console.log(`Contrat de develop, commit ${sha.slice(0, 7)} (exécution ${runId}).`)
-  return downloadToTemp((directory) =>
-    gh(['run', 'download', runId, '--repo', BACKEND_REPO, '--name', 'openapi', '--dir', directory]),
-  )
-}
-
-function fromRelease(tag: string): string {
-  console.log(`Contrat de la release ${tag}.`)
-  return downloadToTemp((directory) =>
-    gh([
-      'release',
-      'download',
-      tag,
-      '--repo',
-      BACKEND_REPO,
-      '--pattern',
-      'openapi.json',
-      '--dir',
-      directory,
-    ]),
-  )
-}
-
-async function fromUrl(url: string): Promise<string> {
-  console.log(`Contrat lu sur ${url}.`)
+async function download(url: string): Promise<string> {
   const response = await fetch(url)
   if (!response.ok) throw new Error(`${url} a répondu ${response.status}.`)
   return response.text()
 }
 
 async function readContract([option, value]: string[]): Promise<string> {
-  if (option === undefined) return fromLatestDevelopRun()
-  if (option === '--release' && value) return fromRelease(value)
-  if (option === '--url' && value) return fromUrl(value)
+  if (option === undefined) {
+    console.log('Contrat de develop (pré-release contrat-develop du backend).')
+    return download(`${BACKEND_RELEASES}/${DEVELOP_TAG}/openapi.json`)
+  }
+  if (option === '--release' && value) {
+    console.log(`Contrat de la release ${value}.`)
+    return download(`${BACKEND_RELEASES}/${encodeURIComponent(value)}/openapi.json`)
+  }
+  if (option === '--url' && value) {
+    console.log(`Contrat lu sur ${value}.`)
+    return download(value)
+  }
   throw new Error('Usage : npm run api:sync [-- --release <tag> | --url <adresse>]')
 }
 
