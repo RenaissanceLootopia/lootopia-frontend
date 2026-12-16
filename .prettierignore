@@ -4,3 +4,7 @@ package-lock.json
 NOTE.MD
 .claude
 brand/kit
+openapi/openapi.json
+src/api/schema.gen.ts
+# Écrit par la publication des versions, dont le format diffère de Prettier.
+CHANGELOG.md

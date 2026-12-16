@@ -1,7 +1,7 @@
 import ArrowLeft from 'lucide-react/icons/arrow-left'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
-import { MESSAGES } from '../api/errors'
-import { ButtonLink, Page, StatusPage } from '../components/ui'
+import { MESSAGES } from '../../api/errors'
+import { ButtonLink, Page, StatusPage } from '../../components/ui'
 
 /** Affichée quand un écran plante, pour ne jamais laisser une page blanche. */
 export function RouteErrorPage() {

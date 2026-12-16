@@ -17,6 +17,8 @@ export interface SiteHeaderProps {
   navItems: NavItem[]
   /** Connecté : bouton de déconnexion ; sinon liens de connexion et d'inscription. */
   signedIn: boolean
+  /** Session en cours de restauration : ni déconnexion ni connexion tant qu'on ne sait pas. */
+  sessionPending?: boolean
   onLogout?: () => void
   /** Nom du repère de navigation, distinct quand plusieurs en-têtes sont affichés (démonstration). */
   navLabel?: string
@@ -29,6 +31,7 @@ export interface SiteHeaderProps {
 export function SiteHeader({
   navItems,
   signedIn,
+  sessionPending = false,
   onLogout,
   navLabel = 'Navigation principale',
 }: SiteHeaderProps) {
@@ -47,7 +50,7 @@ export function SiteHeader({
         </nav>
       )}
       <div className="site-header__session">
-        {signedIn ? (
+        {sessionPending ? null : signedIn ? (
           <Button
             variant="secondary"
             compact

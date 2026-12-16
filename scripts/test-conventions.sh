@@ -53,6 +53,15 @@ BASE_REF=main check_pr "chore: installer les conventions LOOT-352"
 commit "Ancien format ajouté après l'installation"
 BASE_REF=main must_reject "chore: installer les conventions LOOT-352" "Commit $(git rev-parse HEAD) invalide"
 
+# Une fusion en squash ajoute « (#n) » au titre du commit, mais pas à celui de la PR.
+commit "feat(auth): connecter un utilisateur LOOT-334 (#15)"
+base=$(git rev-parse HEAD~1)
+check_pr "feat(auth): connecter un utilisateur LOOT-334"
+must_reject "feat(auth): connecter un utilisateur LOOT-334 (#15)" "Titre de la PR invalide"
+commit "feat: sans clé Jira (#16)"
+must_reject "feat: sans clé Jira LOOT-334" "Commit $(git rev-parse HEAD) invalide"
+base=$(git rev-parse HEAD)
+
 # Les commits de fusion écrits par GitHub ne sont pas vérifiés.
 git switch -q -c branche-fusion
 commit "fix: corriger la fusion LOOT-355"

@@ -1,19 +1,17 @@
-export type Role = 'JOUEUR' | 'ORGANISATEUR'
+import type { Schema } from './schema'
 
-export interface SessionUser {
-  id: string
-  role: Role
-}
-
-export interface AuthTokens {
-  accessToken: string
-  refreshToken: string
-}
+/** Compte connecté, tel que l'API le renvoie à la connexion. */
+export type SessionUser = Schema<'LoggedUser'>
+export type Role = SessionUser['role']
+export type AuthTokens = Pick<Schema<'LoginResponse'>, 'accessToken' | 'refreshToken'>
 
 const REFRESH_TOKEN_KEY = 'lootopia.refreshToken'
 
 // ADR-002 : jeton d'accès en mémoire seulement, jeton de rafraîchissement dans le localStorage.
 let accessToken: string | null = null
+let user: SessionUser | null = null
+// RG-24 : l'API a refusé de prolonger la session, l'écran de connexion l'explique.
+let expired = false
 const listeners = new Set<() => void>()
 
 function notify() {
@@ -37,42 +35,37 @@ function writeStorage(value: string | null) {
   }
 }
 
+function close(becauseExpired: boolean) {
+  accessToken = null
+  user = null
+  expired = becauseExpired
+  writeStorage(null)
+  notify()
+}
+
 export const session = {
   getAccessToken: () => accessToken,
   getRefreshToken: readStorage,
+  getUser: () => user,
+  isExpired: () => expired,
   setTokens(tokens: AuthTokens) {
     accessToken = tokens.accessToken
+    expired = false
     writeStorage(tokens.refreshToken)
     notify()
   },
-  clear() {
-    accessToken = null
-    writeStorage(null)
+  setUser(account: SessionUser) {
+    // La session a pu être fermée pendant la lecture du compte.
+    if (!accessToken) return
+    user = account
     notify()
   },
+  clear: () => close(false),
+  expire: () => close(true),
   subscribe(listener: () => void) {
     listeners.add(listener)
     return () => {
       listeners.delete(listener)
     }
   },
-}
-
-/**
- * Lit l'identifiant et le rôle dans le jeton d'accès, pour l'affichage seulement.
- * La signature n'est pas vérifiée ici : l'API reste seule juge des droits.
- */
-export function decodeAccessToken(token: string | null): SessionUser | null {
-  if (!token) return null
-  try {
-    const payload = token.split('.')[1]
-    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'))
-    const claims: unknown = JSON.parse(json)
-    if (typeof claims !== 'object' || claims === null) return null
-    const { sub, role } = claims as { sub?: unknown; role?: unknown }
-    if (typeof sub !== 'string' || (role !== 'JOUEUR' && role !== 'ORGANISATEUR')) return null
-    return { id: sub, role }
-  } catch {
-    return null
-  }
 }

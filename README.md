@@ -25,40 +25,84 @@ Le site s'ouvre sur `http://localhost:5173`. Il appelle directement l'API sur `h
 
 ## Commandes
 
-| Commande               | Effet                                                             |
-| ---------------------- | ----------------------------------------------------------------- |
-| `npm run dev`          | Serveur de développement                                          |
-| `npm run lint`         | Analyse du code (ESLint)                                          |
-| `npm run format`       | Met en forme le code (Prettier)                                   |
-| `npm run format:check` | Vérifie la mise en forme sans rien modifier                       |
-| `npm run typecheck`    | Vérification des types                                            |
-| `npm run test`         | Tests (Vitest et Testing Library)                                 |
-| `npm run build`        | Build de production dans `dist/`                                  |
-| `npm run verify:build` | Vérifie que la page `/demo` est absente de `dist/`                |
-| `npm run tokens`       | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`     |
-| `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit |
+| Commande               | Effet                                                              |
+| ---------------------- | ------------------------------------------------------------------ |
+| `npm run dev`          | Serveur de développement                                           |
+| `npm run lint`         | Analyse du code (ESLint)                                           |
+| `npm run format`       | Met en forme le code (Prettier)                                    |
+| `npm run format:check` | Vérifie la mise en forme sans rien modifier                        |
+| `npm run typecheck`    | Vérification des types                                             |
+| `npm run test`         | Tests (Vitest et Testing Library)                                  |
+| `npm run build`        | Build de production dans `dist/`                                   |
+| `npm run verify:build` | Vérifie que la page `/demo` est absente de `dist/`                 |
+| `npm run tokens`       | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`      |
+| `npm run api:sync`     | Met à jour la copie du contrat de l'API et régénère ses types      |
+| `npm run api:generate` | Régénère les types depuis la copie du contrat, sans la télécharger |
+| `npm run api:check`    | Vérifie que les types générés correspondent à la copie du contrat  |
+| `npm run tracabilite`  | Affiche la matrice des exigences citées dans les tests             |
+| `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit  |
 
 ## Organisation
 
 ```
 src/
-├── api/          client HTTP unique, session, traduction des erreurs, TanStack Query
+├── api/          client HTTP unique, session, traduction des erreurs, TanStack Query, types générés du contrat
 ├── auth/         contexte de session et gardes de route (connecté, rôle)
 ├── components/   un dossier par composant : Layout/, ErrorMessage/, composants de base (ui/<Nom>/) ; navigation.ts (liens par rôle)
-├── pages/        un fichier ou dossier par écran (E-01 à E-12), démonstration (demo/)
+├── pages/        un dossier par écran (`Nom/Nom.tsx`, `.css`, `.test.tsx`) (E-01 à E-12), démonstration (DemoPage/)
 ├── styles/       styles globaux, polices et variables de design générées
 ├── theme/        variables de design (TypeScript), choix du thème clair ou sombre
 ├── test/         configuration et utilitaires de test
 └── routes.tsx    déclaration des routes
-scripts/          génération des variables CSS, vérification du build, test de synchronisation
+openapi/          copie du contrat OpenAPI du backend
+scripts/          génération des variables CSS, vérification du build, test de synchronisation, mise à jour du contrat, matrice de traçabilité
 ```
 
 ## Session et erreurs
 
-- `src/api/httpClient.ts` est le seul point d'entrée vers l'API. Il ajoute le jeton d'accès, tente un refresh sur un 401 puis rejoue la requête une fois. Si le refresh échoue, la session est vidée et l'utilisateur revient sur `/connexion`.
-- Le jeton d'accès reste en mémoire, le jeton de rafraîchissement va dans le localStorage (ADR-002 du backend).
+- `src/api/httpClient.ts` est le seul point d'entrée vers l'API. Il ajoute le jeton d'accès, tente un refresh sur un 401 puis rejoue la requête une fois. Si l'API refuse le refresh, la session est vidée et l'utilisateur revient sur `/connexion`. Si elle ne répond pas (réseau, 5xx), la session est gardée.
+- Le jeton d'accès reste en mémoire, le jeton de rafraîchissement va dans le localStorage (ADR-002 du backend). Un seul onglet à la fois échange le jeton : l'API coupe toutes les sessions d'un compte quand un jeton déjà utilisé revient.
+- `AuthProvider` (`src/auth/`) restaure la session au chargement : refresh, puis `GET /api/me`. `useAuth()` donne l'utilisateur, l'état de la session, `login` et `logout`. La déconnexion vide la session locale sans attendre l'API.
 - `getErrorMessage` (`src/api/errors.ts`) traduit les erreurs RFC 9457 en messages en français (DOC-02 §8, ADR-003) ; `ErrorMessage` (`src/components/ErrorMessage/`) les affiche dans un message d'erreur avec un bouton Réessayer facultatif. On n'affiche jamais le détail technique.
-- Les gardes `RequireAuth` et `RequireRole` ne servent qu'à l'affichage : l'API reste seule juge des droits.
+- Les gardes `RequireAuth` (connecté), `RequireRole` (rôle) et `GuestOnly` (`/connexion` et `/inscription`, réservés aux visiteurs) ne servent qu'à l'affichage : l'API reste seule juge des droits.
+- L'accueil de chaque rôle est dans `HOME_PATHS` (`src/components/navigation.ts`).
+
+## Types de l'API
+
+Les types des requêtes et des réponses viennent du contrat OpenAPI publié par le backend (ADR-010 du backend), pas d'une saisie à la main. Si l'API renomme ou retire un champ, `npm run typecheck` échoue au lieu de l'écran en recette.
+
+- `openapi/openapi.json` est une copie committée du contrat : le build et la CI ne dépendent pas du backend, et le diff de la PR montre ce qui change dans l'API.
+- `src/api/schema.gen.ts` est généré depuis cette copie par openapi-typescript. Ne pas le modifier à la main : la CI le régénère et échoue s'il diffère (`npm run api:check`).
+- Dans le code, on écrit `Schema<'LoginResponse'>` (`src/api/schema.ts`). Aucun type qui recopie un schéma du contrat.
+- springdoc ne marque pas les champs de réponse comme obligatoires alors que l'API les renvoie toujours : la génération les traite comme obligatoires (`--properties-required-by-default`). Les schémas qui ont une liste `required`, comme `ProblemDetail` et les requêtes, la gardent.
+
+### Mettre à jour le contrat
+
+Quand une story utilise une route nouvelle ou modifiée du backend, ou quand la CI « Ruptures de contrat » du backend signale un changement :
+
+```sh
+npm run api:sync                          # pendant un sprint : contrat de develop du backend
+npm run api:sync -- --release v1.2.0      # à une livraison : contrat joint à la release du backend
+npm run api:sync -- --url http://localhost:8080/api/docs/openapi.json   # backend lancé en local
+```
+
+Les deux premières formes lisent une release publique du backend, sans compte GitHub ni CLI `gh` (ADR-011 du backend) : la pré-release `contrat-develop`, que la CI du backend remet à jour à chaque push sur `develop`, ou la release de la version donnée. La troisième sert quand la route n'est pas encore fusionnée côté backend ; repasser ensuite par `npm run api:sync` une fois la PR backend fusionnée. Lancer ensuite `npm run typecheck`, corriger ce qui casse, et committer `openapi/openapi.json` et `src/api/schema.gen.ts` avec la story.
+
+## Matrice de traçabilité
+
+Chaque test qui vérifie une exigence du cahier des charges la cite dans le titre de son `it` ou de son `describe`, par exemple `it('bloque après 5 échecs (RG-23)', ...)`. Format attendu : `EF-001`, `RG-01`, `ENF-001` (trois chiffres pour EF et ENF, deux pour RG). Un commentaire placé juste avant un `it` compte aussi pour lui.
+
+`npm run tracabilite` affiche la matrice exigence, fichier, test. En CI, l'étape « Matrice de traçabilité » la met dans le résumé du job et dans l'artefact `tracabilite` (Markdown et JSON), et signale par une annotation chaque identifiant mal formé (`RG5`, `RG-5`, `EF-01`) sans faire échouer la CI. Le script `scripts/traceability.mjs` est le même dans les deux dépôts : une modification se fait dans les deux. La page Confluence « Traçabilité des exigences », qui regroupe les deux dépôts, se régénère depuis le backend (section « Matrice de traçabilité » de son README).
+
+## Règles de fusion
+
+Le dépôt est public et ses branches `main` et `develop` sont protégées par des rulesets GitHub (ADR-011 du backend) : fusion uniquement par pull request, contrôles « verifications » et « Validation des commits et du titre » obligatoires et verts, ni force push ni suppression. Sur `main`, seule la clé de déploiement du dépôt peut pousser directement, pour le commit et le tag de version (secret `RELEASE_DEPLOY_KEY`, à utiliser dans le checkout du job de publication). N'ajoutez pas d'autre clé de déploiement. Après une livraison, `main` revient dans `develop` par une pull request, fusionnée par un commit de fusion.
+
+Les rulesets sont décrits dans `.github/rulesets/`. Après une modification (job obligatoire renommé ou ajouté, par exemple), un administrateur de l'organisation les applique avec le script du backend, depuis la racine de ce dépôt :
+
+```sh
+bash ../lootopia-backend/scripts/apply-rulesets.sh RenaissanceLootopia/lootopia-frontend .github/rulesets
+```
 
 ## Thème et composants
 

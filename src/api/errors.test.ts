@@ -36,6 +36,14 @@ describe('getErrorMessage (DOC-02 §8)', () => {
     expect(getErrorMessage(error)).toBe('Trop de tentatives, réessayez dans 1 minute.')
   })
 
+  it('sans délai connu, annonce quelques minutes à la connexion (RG-23)', () => {
+    const error = http(429, { type: '/errors/too-many-attempts' })
+    expect(getErrorMessage(error, { context: 'login' })).toBe(
+      'Trop de tentatives, réessayez dans quelques minutes',
+    )
+    expect(getErrorMessage(error)).toBe(MESSAGES.tooManyAttempts)
+  })
+
   it('se rabat sur le code HTTP quand le type manque', () => {
     expect(getErrorMessage(new ApiError('http', 403))).toBe(MESSAGES.forbidden)
   })

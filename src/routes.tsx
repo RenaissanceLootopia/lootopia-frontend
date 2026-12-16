@@ -1,13 +1,17 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, type RouteObject } from 'react-router'
+import { GuestOnly } from './auth/GuestOnly'
 import { RequireAuth } from './auth/RequireAuth'
 import { RequireRole } from './auth/RequireRole'
 import { Layout } from './components/Layout/Layout'
 import { Loading } from './components/ui'
-import { HomePage } from './pages/HomePage'
-import { LoginPage } from './pages/LoginPage'
-import { NotFoundPage } from './pages/NotFoundPage'
-import { RouteErrorPage } from './pages/RouteErrorPage'
-import { UnderConstructionPage } from './pages/UnderConstructionPage'
+import { HomePage } from './pages/HomePage/HomePage'
+import { LoginPage } from './pages/LoginPage/LoginPage'
+import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage'
+import { OrganizerHuntsPage } from './pages/OrganizerHuntsPage/OrganizerHuntsPage'
+import { PrivacyPage } from './pages/PrivacyPage/PrivacyPage'
+import { RouteErrorPage } from './pages/RouteErrorPage/RouteErrorPage'
+import { SignUpPage } from './pages/SignUpPage/SignUpPage'
+import { UnderConstructionPage } from './pages/UnderConstructionPage/UnderConstructionPage'
 
 // Page de démonstration du thème, en développement seulement. La condition porte directement sur
 // import.meta.env.DEV pour que le build de production retire l'import et le fichier
@@ -16,7 +20,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
   ? [
       {
         path: 'demo',
-        lazy: async () => ({ Component: (await import('./pages/demo/DemoPage')).DemoPage }),
+        lazy: async () => ({ Component: (await import('./pages/DemoPage/DemoPage')).DemoPage }),
       },
     ]
   : []
@@ -25,14 +29,25 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 // l'API reste seule juge des droits.
 export const routes: RouteObject[] = [
   {
+    element: <Layout bare />,
+    errorElement: <RouteErrorPage />,
+    children: [
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: 'connexion', element: <LoginPage /> },
+          { path: 'inscription', element: <SignUpPage /> },
+        ],
+      },
+    ],
+  },
+  {
     element: <Layout />,
     errorElement: <RouteErrorPage />,
     HydrateFallback: Loading,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'connexion', element: <LoginPage /> },
-      { path: 'inscription', element: <UnderConstructionPage title="Créer un compte" /> },
-      { path: 'confidentialite', element: <UnderConstructionPage title="Confidentialité" /> },
+      { path: 'confidentialite', element: <PrivacyPage /> },
       ...devRoutes,
       {
         element: <RequireAuth />,
@@ -49,12 +64,11 @@ export const routes: RouteObject[] = [
             ],
           },
           {
+            path: 'organisateur',
             element: <RequireRole role="ORGANISATEUR" />,
             children: [
-              {
-                path: 'organisateur',
-                element: <UnderConstructionPage title="Tableau de bord Organisateur" />,
-              },
+              { index: true, element: <Navigate to="chasses" replace /> },
+              { path: 'chasses', element: <OrganizerHuntsPage /> },
             ],
           },
         ],
