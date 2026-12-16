@@ -4,3 +4,5 @@ package-lock.json
 NOTE.MD
 .claude
 brand/kit
+openapi/openapi.json
+src/api/schema.gen.ts

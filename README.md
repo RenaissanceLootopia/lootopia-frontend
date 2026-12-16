@@ -25,24 +25,27 @@ Le site s'ouvre sur `http://localhost:5173`. Il appelle directement l'API sur `h
 
 ## Commandes
 
-| Commande               | Effet                                                             |
-| ---------------------- | ----------------------------------------------------------------- |
-| `npm run dev`          | Serveur de développement                                          |
-| `npm run lint`         | Analyse du code (ESLint)                                          |
-| `npm run format`       | Met en forme le code (Prettier)                                   |
-| `npm run format:check` | Vérifie la mise en forme sans rien modifier                       |
-| `npm run typecheck`    | Vérification des types                                            |
-| `npm run test`         | Tests (Vitest et Testing Library)                                 |
-| `npm run build`        | Build de production dans `dist/`                                  |
-| `npm run verify:build` | Vérifie que la page `/demo` est absente de `dist/`                |
-| `npm run tokens`       | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`     |
-| `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit |
+| Commande               | Effet                                                              |
+| ---------------------- | ------------------------------------------------------------------ |
+| `npm run dev`          | Serveur de développement                                           |
+| `npm run lint`         | Analyse du code (ESLint)                                           |
+| `npm run format`       | Met en forme le code (Prettier)                                    |
+| `npm run format:check` | Vérifie la mise en forme sans rien modifier                        |
+| `npm run typecheck`    | Vérification des types                                             |
+| `npm run test`         | Tests (Vitest et Testing Library)                                  |
+| `npm run build`        | Build de production dans `dist/`                                   |
+| `npm run verify:build` | Vérifie que la page `/demo` est absente de `dist/`                 |
+| `npm run tokens`       | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`      |
+| `npm run api:sync`     | Met à jour la copie du contrat de l'API et régénère ses types      |
+| `npm run api:generate` | Régénère les types depuis la copie du contrat, sans la télécharger |
+| `npm run api:check`    | Vérifie que les types générés correspondent à la copie du contrat  |
+| `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit  |
 
 ## Organisation
 
 ```
 src/
-├── api/          client HTTP unique, session, traduction des erreurs, TanStack Query
+├── api/          client HTTP unique, session, traduction des erreurs, TanStack Query, types générés du contrat
 ├── auth/         contexte de session et gardes de route (connecté, rôle)
 ├── components/   un dossier par composant : Layout/, ErrorMessage/, composants de base (ui/<Nom>/) ; navigation.ts (liens par rôle)
 ├── pages/        un fichier ou dossier par écran (E-01 à E-12), démonstration (demo/)
@@ -50,7 +53,8 @@ src/
 ├── theme/        variables de design (TypeScript), choix du thème clair ou sombre
 ├── test/         configuration et utilitaires de test
 └── routes.tsx    déclaration des routes
-scripts/          génération des variables CSS, vérification du build, test de synchronisation
+openapi/          copie du contrat OpenAPI du backend
+scripts/          génération des variables CSS, vérification du build, test de synchronisation, mise à jour du contrat
 ```
 
 ## Session et erreurs
@@ -61,6 +65,27 @@ scripts/          génération des variables CSS, vérification du build, test d
 - `getErrorMessage` (`src/api/errors.ts`) traduit les erreurs RFC 9457 en messages en français (DOC-02 §8, ADR-003) ; `ErrorMessage` (`src/components/ErrorMessage/`) les affiche dans un message d'erreur avec un bouton Réessayer facultatif. On n'affiche jamais le détail technique.
 - Les gardes `RequireAuth` (connecté), `RequireRole` (rôle) et `GuestOnly` (`/connexion` et `/inscription`, réservés aux visiteurs) ne servent qu'à l'affichage : l'API reste seule juge des droits.
 - L'accueil de chaque rôle est dans `HOME_PATHS` (`src/components/navigation.ts`).
+
+## Types de l'API
+
+Les types des requêtes et des réponses viennent du contrat OpenAPI publié par le backend (ADR-010 du backend), pas d'une saisie à la main. Si l'API renomme ou retire un champ, `npm run typecheck` échoue au lieu de l'écran en recette.
+
+- `openapi/openapi.json` est une copie committée du contrat : les deux dépôts sont privés, la CI du front ne peut pas aller le chercher.
+- `src/api/schema.gen.ts` est généré depuis cette copie par openapi-typescript. Ne pas le modifier à la main : la CI le régénère et échoue s'il diffère (`npm run api:check`).
+- Dans le code, on écrit `Schema<'LoginResponse'>` (`src/api/schema.ts`). Aucun type qui recopie un schéma du contrat.
+- springdoc ne marque pas les champs de réponse comme obligatoires alors que l'API les renvoie toujours : la génération les traite comme obligatoires (`--properties-required-by-default`). Les schémas qui ont une liste `required`, comme `ProblemDetail` et les requêtes, la gardent.
+
+### Mettre à jour le contrat
+
+Quand une story utilise une route nouvelle ou modifiée du backend, ou quand la CI « Ruptures de contrat » du backend signale un changement :
+
+```sh
+npm run api:sync                          # pendant un sprint : dernière CI réussie de develop du backend
+npm run api:sync -- --release v1.2.0      # à une livraison : contrat joint à la release du backend
+npm run api:sync -- --url http://localhost:8080/api/docs/openapi.json   # backend lancé en local
+```
+
+Les deux premières formes passent par la CLI `gh`, connectée à un compte qui lit le dépôt backend. La troisième sert quand la route n'est pas encore fusionnée côté backend ; repasser ensuite par `npm run api:sync` une fois la PR backend fusionnée. Lancer ensuite `npm run typecheck`, corriger ce qui casse, et committer `openapi/openapi.json` et `src/api/schema.gen.ts` avec la story.
 
 ## Thème et composants
 

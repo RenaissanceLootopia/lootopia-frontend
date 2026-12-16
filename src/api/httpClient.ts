@@ -1,6 +1,7 @@
 import { API_URL } from './config'
 import { ApiError, type ProblemDetail } from './errors'
-import { session, type AuthTokens } from './session'
+import type { Schema } from './schema'
+import { session } from './session'
 
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
@@ -75,9 +76,10 @@ export function refreshSession(): Promise<boolean> {
   refreshInFlight ??= withRefreshLock(async () => {
     const refreshToken = session.getRefreshToken()
     if (!refreshToken) return false
-    const response = await send('/auth/refresh', { method: 'POST', body: { refreshToken } }, null)
+    const body: Schema<'RefreshRequest'> = { refreshToken }
+    const response = await send('/auth/refresh', { method: 'POST', body }, null)
     const refused = response.status === 400 || response.status === 401
-    const tokens = refused ? null : await parse<AuthTokens>(response)
+    const tokens = refused ? null : await parse<Schema<'LoginResponse'>>(response)
     // Déconnexion pendant l'appel : la réponse ne doit pas rouvrir la session.
     if (session.getRefreshToken() !== refreshToken) return false
     if (!tokens) {
