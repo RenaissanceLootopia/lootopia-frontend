@@ -1,4 +1,4 @@
-import { DocLayout, Page, PageHeader, PageToc } from '../components/ui'
+import { DocLayout, Page, PageHeader, PageToc } from '../../components/ui'
 import './PrivacyPage.css'
 
 const SECTIONS = [

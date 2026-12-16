@@ -1,11 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useLocation } from 'react-router'
-import { ApiError, isNetworkError, MESSAGES } from '../api/errors'
-import type { Credentials } from '../auth/AuthContext'
-import { INVALID_EMAIL, isValidEmail } from '../auth/email'
-import { useAuth } from '../auth/useAuth'
-import { ErrorMessage } from '../components/ErrorMessage/ErrorMessage'
+import { ApiError, isNetworkError, MESSAGES } from '../../api/errors'
+import type { Credentials } from '../../auth/AuthContext'
+import { INVALID_EMAIL, isValidEmail } from '../../auth/email'
+import { useAuth } from '../../auth/useAuth'
+import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
 import {
   AuthLayout,
   Button,
@@ -13,7 +13,7 @@ import {
   PasswordField,
   TextField,
   focusFirstInvalid,
-} from '../components/ui'
+} from '../../components/ui'
 
 /** Transmis par l'inscription : message de succès et e-mail du compte créé. */
 interface LoginLocationState {

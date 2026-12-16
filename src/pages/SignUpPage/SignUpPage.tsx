@@ -1,11 +1,11 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router'
-import { apiRequest } from '../api/httpClient'
-import { ApiError, getErrorMessage, getFieldErrors, isNetworkError } from '../api/errors'
-import type { Schema } from '../api/schema'
-import type { Role } from '../api/session'
-import { INVALID_EMAIL, isValidEmail } from '../auth/email'
+import { apiRequest } from '../../api/httpClient'
+import { ApiError, getErrorMessage, getFieldErrors, isNetworkError } from '../../api/errors'
+import type { Schema } from '../../api/schema'
+import type { Role } from '../../api/session'
+import { INVALID_EMAIL, isValidEmail } from '../../auth/email'
 import {
   AuthLayout,
   Button,
@@ -16,7 +16,7 @@ import {
   TextField,
   focusFirstInvalid,
   useAfterClick,
-} from '../components/ui'
+} from '../../components/ui'
 
 interface FormValues {
   email: string

@@ -1,6 +1,6 @@
 import ArrowLeft from 'lucide-react/icons/arrow-left'
 import SearchX from 'lucide-react/icons/search-x'
-import { ButtonLink, Page, StatusPage } from '../components/ui'
+import { ButtonLink, Page, StatusPage } from '../../components/ui'
 
 export function NotFoundPage() {
   return (

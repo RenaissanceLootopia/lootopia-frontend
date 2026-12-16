@@ -4,13 +4,13 @@ import { RequireAuth } from './auth/RequireAuth'
 import { RequireRole } from './auth/RequireRole'
 import { Layout } from './components/Layout/Layout'
 import { Loading } from './components/ui'
-import { HomePage } from './pages/HomePage'
-import { LoginPage } from './pages/LoginPage'
-import { NotFoundPage } from './pages/NotFoundPage'
-import { PrivacyPage } from './pages/PrivacyPage'
-import { RouteErrorPage } from './pages/RouteErrorPage'
-import { SignUpPage } from './pages/SignUpPage'
-import { UnderConstructionPage } from './pages/UnderConstructionPage'
+import { HomePage } from './pages/HomePage/HomePage'
+import { LoginPage } from './pages/LoginPage/LoginPage'
+import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage'
+import { PrivacyPage } from './pages/PrivacyPage/PrivacyPage'
+import { RouteErrorPage } from './pages/RouteErrorPage/RouteErrorPage'
+import { SignUpPage } from './pages/SignUpPage/SignUpPage'
+import { UnderConstructionPage } from './pages/UnderConstructionPage/UnderConstructionPage'
 
 // Page de démonstration du thème, en développement seulement. La condition porte directement sur
 // import.meta.env.DEV pour que le build de production retire l'import et le fichier
@@ -19,7 +19,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
   ? [
       {
         path: 'demo',
-        lazy: async () => ({ Component: (await import('./pages/demo/DemoPage')).DemoPage }),
+        lazy: async () => ({ Component: (await import('./pages/DemoPage/DemoPage')).DemoPage }),
       },
     ]
   : []
