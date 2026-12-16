@@ -96,7 +96,7 @@ Chaque test qui vérifie une exigence du cahier des charges la cite dans le titr
 
 ## Règles de fusion
 
-Le dépôt est public et ses branches `main` et `develop` sont protégées par des rulesets GitHub (ADR-011 du backend) : fusion uniquement par pull request, contrôles « verifications » et « Validation des commits et du titre » obligatoires et verts, ni force push ni suppression. Sur `main`, seul GitHub Actions peut pousser directement, pour le commit et le tag de version. Après une livraison, `main` revient dans `develop` par une pull request, fusionnée par un commit de fusion.
+Le dépôt est public et ses branches `main` et `develop` sont protégées par des rulesets GitHub (ADR-011 du backend) : fusion uniquement par pull request, contrôles « verifications » et « Validation des commits et du titre » obligatoires et verts, ni force push ni suppression. Sur `main`, seule la clé de déploiement du dépôt peut pousser directement, pour le commit et le tag de version (secret `RELEASE_DEPLOY_KEY`, à utiliser dans le checkout du job de publication). N'ajoutez pas d'autre clé de déploiement. Après une livraison, `main` revient dans `develop` par une pull request, fusionnée par un commit de fusion.
 
 Les rulesets sont décrits dans `.github/rulesets/`. Après une modification (job obligatoire renommé ou ajouté, par exemple), un administrateur de l'organisation les applique avec le script du backend, depuis la racine de ce dépôt :
 
