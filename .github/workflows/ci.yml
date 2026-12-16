@@ -20,7 +20,10 @@ jobs:
   verifications:
     runs-on: ubuntu-latest
     steps:
+      # Tout l'historique, pour comparer la PR à sa branche cible dans le résumé de couverture.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -36,7 +39,23 @@ jobs:
       - name: Vérification des types
         run: npm run typecheck
       - name: Tests
-        run: npm run test
+        run: npm run test:coverage
+      # Résumé du job (projet et fichiers modifiés) et rapport HTML en artefact (LOOT-375).
+      - name: Résumé de couverture
+        if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
+        uses: RenaissanceLootopia/lootopia-ci/coverage@v1.1.0
+        with:
+          format: istanbul
+          report: coverage/coverage-summary.json
+          title: Couverture des tests, frontend
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+      - name: Publier le rapport de couverture
+        if: ${{ !cancelled() && hashFiles('coverage/index.html') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture
+          path: coverage
       # Matrice des exigences (EF, RG, ENF) citées dans les tests, dans le résumé du job et en artefact (LOOT-372).
       - name: Matrice de traçabilité
         if: ${{ !cancelled() }}
