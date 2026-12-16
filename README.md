@@ -25,22 +25,23 @@ Le site s'ouvre sur `http://localhost:5173`. Il appelle directement l'API sur `h
 
 ## Commandes
 
-| Commande               | Effet                                                              |
-| ---------------------- | ------------------------------------------------------------------ |
-| `npm run dev`          | Serveur de développement                                           |
-| `npm run lint`         | Analyse du code (ESLint)                                           |
-| `npm run format`       | Met en forme le code (Prettier)                                    |
-| `npm run format:check` | Vérifie la mise en forme sans rien modifier                        |
-| `npm run typecheck`    | Vérification des types                                             |
-| `npm run test`         | Tests (Vitest et Testing Library)                                  |
-| `npm run build`        | Build de production dans `dist/`                                   |
-| `npm run verify:build` | Vérifie que la page `/demo` est absente de `dist/`                 |
-| `npm run tokens`       | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`      |
-| `npm run api:sync`     | Met à jour la copie du contrat de l'API et régénère ses types      |
-| `npm run api:generate` | Régénère les types depuis la copie du contrat, sans la télécharger |
-| `npm run api:check`    | Vérifie que les types générés correspondent à la copie du contrat  |
-| `npm run tracabilite`  | Affiche la matrice des exigences citées dans les tests             |
-| `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit  |
+| Commande                | Effet                                                              |
+| ----------------------- | ------------------------------------------------------------------ |
+| `npm run dev`           | Serveur de développement                                           |
+| `npm run lint`          | Analyse du code (ESLint)                                           |
+| `npm run format`        | Met en forme le code (Prettier)                                    |
+| `npm run format:check`  | Vérifie la mise en forme sans rien modifier                        |
+| `npm run typecheck`     | Vérification des types                                             |
+| `npm run test`          | Tests (Vitest et Testing Library)                                  |
+| `npm run test:coverage` | Tests avec mesure de la couverture, rapport dans `coverage/`       |
+| `npm run build`         | Build de production dans `dist/`                                   |
+| `npm run verify:build`  | Vérifie que la page `/demo` est absente de `dist/`                 |
+| `npm run tokens`        | Régénère `src/styles/tokens.css` depuis `src/theme/tokens.ts`      |
+| `npm run api:sync`      | Met à jour la copie du contrat de l'API et régénère ses types      |
+| `npm run api:generate`  | Régénère les types depuis la copie du contrat, sans la télécharger |
+| `npm run api:check`     | Vérifie que les types générés correspondent à la copie du contrat  |
+| `npm run tracabilite`   | Affiche la matrice des exigences citées dans les tests             |
+| `npm run check`         | Toutes les vérifications à la suite, à lancer avant chaque commit  |
 
 ## Organisation
 
@@ -94,9 +95,15 @@ Chaque test qui vérifie une exigence du cahier des charges la cite dans le titr
 
 `npm run tracabilite` affiche la matrice exigence, fichier, test. En CI, l'étape « Matrice de traçabilité » la met dans le résumé du job et dans l'artefact `tracabilite` (Markdown et JSON), et signale par une annotation chaque identifiant mal formé (`RG5`, `RG-5`, `EF-01`) sans faire échouer la CI. Le script `scripts/traceability.mjs` est le même dans les deux dépôts : une modification se fait dans les deux. La page Confluence « Traçabilité des exigences », qui regroupe les deux dépôts, se régénère depuis le backend (section « Matrice de traçabilité » de son README).
 
+## Couverture des tests
+
+`npm run test:coverage` lance les tests et mesure la couverture avec `@vitest/coverage-v8`. Il affiche un résumé dans le terminal et écrit le rapport dans `coverage/` : `index.html` à ouvrir dans un navigateur, `coverage-summary.json` pour les outils. Tous les fichiers de `src` sont mesurés, même ceux qu'aucun test n'importe, sauf les tests eux-mêmes et `src/test`, les types générés (`src/api/schema.gen.ts`), la page de démonstration, `src/main.tsx` et `src/api/config.ts`. La liste est dans `vite.config.ts`.
+
+Dans la CI, le job « verifications » lance cette commande à la place de `npm run test`. Il écrit dans son résumé la couverture du projet (lignes et branches) et, sur une pull request, celle des fichiers modifiés, avec l'action `coverage` de lootopia-ci. Le rapport HTML complet est dans l'artefact `couverture` du workflow. Aucun seuil ne fait échouer la CI pour l'instant (ENF-014).
+
 ## Contrôles communs aux deux dépôts
 
-Le contrôle des commits conventionnels (« Validation des commits et du titre ») et la publication des versions (« Publier la version ») ne sont pas écrits dans ce dépôt : ce sont les actions `conventions` et `release` du dépôt [lootopia-ci](https://github.com/RenaissanceLootopia/lootopia-ci), appelées depuis `.github/workflows/conventions.yml` et `ci.yml` dans une version figée par tag (ADR-012 du backend). Seul `.release/version.mjs`, qui met à jour le `package.json` et son verrou, est propre au frontend. Pour corriger un de ces contrôles, ouvrir une pull request dans lootopia-ci, puis passer au nouveau tag ici et dans le backend.
+Le contrôle des commits conventionnels (« Validation des commits et du titre »), la publication des versions (« Publier la version ») et le résumé de couverture ne sont pas écrits dans ce dépôt : ce sont les actions `conventions`, `release` et `coverage` du dépôt [lootopia-ci](https://github.com/RenaissanceLootopia/lootopia-ci), appelées depuis `.github/workflows/conventions.yml` et `ci.yml` dans une version figée par tag (ADR-012 du backend). Seul `.release/version.mjs`, qui met à jour le `package.json` et son verrou, est propre au frontend. Pour corriger un de ces contrôles, ouvrir une pull request dans lootopia-ci, puis passer au nouveau tag ici et dans le backend.
 
 ## Règles de fusion
 
