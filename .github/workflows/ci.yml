@@ -72,12 +72,8 @@ jobs:
         with:
           fetch-depth: 0
           ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
-      - uses: actions/setup-node@v4
+      # Publication commune aux deux dépôts (ADR-012 du backend) ; seul .release/version.mjs est propre au frontend.
+      - uses: RenaissanceLootopia/lootopia-ci/release@v1.0.0
         with:
-          node-version: 24
-      - run: npm ci --prefix .release --ignore-scripts
-      - name: Publier sur GitHub
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FIRST_PRODUCTION: ${{ inputs.first-production }}
-        run: node .release/publish.mjs
+          github-token: ${{ github.token }}
+          first-production: ${{ inputs.first-production }}

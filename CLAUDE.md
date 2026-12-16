@@ -34,6 +34,7 @@ Lire la page Confluence « État de l'application » (espace LOOT, page 2359298)
 ## Conventions
 
 - Les messages de commit et les titres de PR suivent Conventional Commits et se terminent par la clé Jira, par exemple `feat(auth): ajouter la connexion LOOT-352`. Marquer une incompatibilité avec `!` dans le titre ou un pied de page `BREAKING CHANGE:`. Les règles de livraison sont décrites dans [ADR-006](https://github.com/RenaissanceLootopia/lootopia-backend/blob/develop/docs/adr/0006-versionnement-semantique.md).
+- Le contrôle de ces titres et la publication des versions vivent dans le dépôt commun RenaissanceLootopia/lootopia-ci (actions `conventions` et `release`, [ADR-012](https://github.com/RenaissanceLootopia/lootopia-backend/blob/develop/docs/adr/0012-ci-commune.md)), appelé par les deux dépôts avec un tag figé. Une correction s'y fait une fois, puis chaque dépôt passe au nouveau tag. Seul `.release/version.mjs` reste ici.
 
 Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/story/SKILL.md`).
 
