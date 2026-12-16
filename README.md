@@ -39,6 +39,7 @@ Le site s'ouvre sur `http://localhost:5173`. Il appelle directement l'API sur `h
 | `npm run api:sync`     | Met à jour la copie du contrat de l'API et régénère ses types      |
 | `npm run api:generate` | Régénère les types depuis la copie du contrat, sans la télécharger |
 | `npm run api:check`    | Vérifie que les types générés correspondent à la copie du contrat  |
+| `npm run tracabilite`  | Affiche la matrice des exigences citées dans les tests             |
 | `npm run check`        | Toutes les vérifications à la suite, à lancer avant chaque commit  |
 
 ## Organisation
@@ -54,7 +55,7 @@ src/
 ├── test/         configuration et utilitaires de test
 └── routes.tsx    déclaration des routes
 openapi/          copie du contrat OpenAPI du backend
-scripts/          génération des variables CSS, vérification du build, test de synchronisation, mise à jour du contrat
+scripts/          génération des variables CSS, vérification du build, test de synchronisation, mise à jour du contrat, matrice de traçabilité
 ```
 
 ## Session et erreurs
@@ -86,6 +87,12 @@ npm run api:sync -- --url http://localhost:8080/api/docs/openapi.json   # backen
 ```
 
 Les deux premières formes passent par la CLI `gh`, connectée à un compte qui lit le dépôt backend. La troisième sert quand la route n'est pas encore fusionnée côté backend ; repasser ensuite par `npm run api:sync` une fois la PR backend fusionnée. Lancer ensuite `npm run typecheck`, corriger ce qui casse, et committer `openapi/openapi.json` et `src/api/schema.gen.ts` avec la story.
+
+## Matrice de traçabilité
+
+Chaque test qui vérifie une exigence du cahier des charges la cite dans le titre de son `it` ou de son `describe`, par exemple `it('bloque après 5 échecs (RG-23)', ...)`. Format attendu : `EF-001`, `RG-01`, `ENF-001` (trois chiffres pour EF et ENF, deux pour RG). Un commentaire placé juste avant un `it` compte aussi pour lui.
+
+`npm run tracabilite` affiche la matrice exigence, fichier, test. En CI, l'étape « Matrice de traçabilité » la met dans le résumé du job et dans l'artefact `tracabilite` (Markdown et JSON), et signale par une annotation chaque identifiant mal formé (`RG5`, `RG-5`, `EF-01`) sans faire échouer la CI. Le script `scripts/traceability.mjs` est le même dans les deux dépôts : une modification se fait dans les deux. La page Confluence « Traçabilité des exigences », qui regroupe les deux dépôts, se régénère depuis le backend (section « Matrice de traçabilité » de son README).
 
 ## Thème et composants
 
