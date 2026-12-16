@@ -1,16 +1,9 @@
-export type Role = 'JOUEUR' | 'ORGANISATEUR'
+import type { Schema } from './schema'
 
-/** Compte connecté, tel que l'API le renvoie à la connexion et sur GET /api/me. */
-export interface SessionUser {
-  id: string
-  pseudo: string
-  role: Role
-}
-
-export interface AuthTokens {
-  accessToken: string
-  refreshToken: string
-}
+/** Compte connecté, tel que l'API le renvoie à la connexion. */
+export type SessionUser = Schema<'LoggedUser'>
+export type Role = SessionUser['role']
+export type AuthTokens = Pick<Schema<'LoginResponse'>, 'accessToken' | 'refreshToken'>
 
 const REFRESH_TOKEN_KEY = 'lootopia.refreshToken'
 

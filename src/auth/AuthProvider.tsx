@@ -8,13 +8,10 @@ import {
   type ReactNode,
 } from 'react'
 import { apiRequest } from '../api/httpClient'
-import { session, type AuthTokens, type SessionUser } from '../api/session'
+import type { Schema } from '../api/schema'
+import { session } from '../api/session'
 import { AuthContext, type AuthState, type Credentials } from './AuthContext'
 import { restoreSession } from './restoreSession'
-
-interface LoginResponse extends AuthTokens {
-  user: SessionUser
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
@@ -61,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (credentials: Credentials) => {
-      const response = await apiRequest<LoginResponse>('/auth/login', {
+      const response = await apiRequest<Schema<'LoginResponse'>>('/auth/login', {
         method: 'POST',
         body: credentials,
       })
@@ -81,7 +78,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear()
     if (!refreshToken) return
     try {
-      await apiRequest('/auth/logout', { method: 'POST', body: { refreshToken } })
+      const body: Schema<'RefreshRequest'> = { refreshToken }
+      await apiRequest('/auth/logout', { method: 'POST', body })
     } catch {
       // Rien à dire à l'utilisateur : il est déconnecté de cet appareil.
     }

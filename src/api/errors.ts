@@ -1,13 +1,10 @@
-/** Corps d'erreur RFC 9457 renvoyé par l'API (ADR-003). */
-export interface ProblemDetail {
-  type?: string
-  title?: string
-  status?: number
-  detail?: string
-  errors?: { field: string; message: string }[]
-  missing?: string[]
-  retryAfterSeconds?: number
-}
+import type { Schema } from './schema'
+
+/**
+ * Corps d'erreur RFC 9457 renvoyé par l'API (ADR-003). Partiel : un corps illisible ou absent
+ * (proxy, panne) ne laisse que le code HTTP.
+ */
+export type ProblemDetail = Partial<Schema<'ProblemDetail'>>
 
 export class ApiError extends Error {
   readonly kind: 'http' | 'network'

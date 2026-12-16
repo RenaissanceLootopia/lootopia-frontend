@@ -30,6 +30,9 @@ jobs:
         run: npm run lint
       - name: Mise en forme
         run: npm run format:check
+      # Les types générés doivent correspondre à la copie committée du contrat (LOOT-371).
+      - name: Types de l'API à jour
+        run: npm run api:check
       - name: Vérification des types
         run: npm run typecheck
       - name: Tests

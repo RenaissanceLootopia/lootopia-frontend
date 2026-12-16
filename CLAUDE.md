@@ -28,6 +28,7 @@ Lire la page Confluence « État de l'application » (espace LOOT, page 2359298)
 - Aucun état de progression gardé côté client : on redemande toujours la participation à l'API (RG-12).
 - Tous les textes visibles sont en français. Chaque champ a un libellé, tout se fait au clavier, pas de défilement horizontal à 360 px.
 - Pas de `dangerouslySetInnerHTML`.
+- Les types des requêtes et réponses de l'API viennent du contrat : `Schema<'NomDuSchema'>` (`src/api/schema.ts`). Ne jamais écrire à la main un type qui recopie un schéma du contrat, ni modifier `src/api/schema.gen.ts` ou `openapi/openapi.json`. Si un schéma manque ou a changé, lancer `npm run api:sync` (voir le README).
 
 ## Conventions
 

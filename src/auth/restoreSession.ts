@@ -1,6 +1,7 @@
 import { ApiError } from '../api/errors'
 import { apiRequest, refreshSession } from '../api/httpClient'
-import { session, type SessionUser } from '../api/session'
+import type { Schema } from '../api/schema'
+import { session } from '../api/session'
 
 /**
  * Rouvre la session après un rechargement, sans redemander le mot de passe (EF-003). Si l'API ne
@@ -9,7 +10,7 @@ import { session, type SessionUser } from '../api/session'
 export async function restoreSession(): Promise<void> {
   if (!session.getAccessToken() && !(await refreshSession())) return
   try {
-    session.setUser(await apiRequest<SessionUser>('/me'))
+    session.setUser(await apiRequest<Schema<'UserResponse'>>('/me'))
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401) throw error
     session.expire()

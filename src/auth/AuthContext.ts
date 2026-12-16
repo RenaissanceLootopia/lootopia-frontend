@@ -1,10 +1,8 @@
 import { createContext } from 'react'
+import type { Schema } from '../api/schema'
 import type { SessionUser } from '../api/session'
 
-export interface Credentials {
-  email: string
-  password: string
-}
+export type Credentials = Schema<'LoginRequest'>
 
 export interface AuthState {
   /**

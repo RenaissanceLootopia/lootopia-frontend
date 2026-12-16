@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router'
 import { apiRequest } from '../api/httpClient'
 import { ApiError, getErrorMessage, getFieldErrors, isNetworkError } from '../api/errors'
+import type { Schema } from '../api/schema'
 import type { Role } from '../api/session'
 import { INVALID_EMAIL, isValidEmail } from '../auth/email'
 import {
@@ -132,18 +133,16 @@ export function SignUpPage() {
     setGlobalError(null)
     setBusy(true)
     try {
-      await apiRequest('/auth/register', {
-        method: 'POST',
-        body: {
-          email: values.email,
-          pseudo: values.pseudo,
-          password: values.password,
-          role: values.role,
-          // RG-22, RG-27 : l'API refuse un compte sans ces deux accords.
-          acceptTerms: values.terms,
-          ageConfirmed: values.age,
-        },
-      })
+      const body: Schema<'RegisterRequest'> = {
+        email: values.email,
+        pseudo: values.pseudo,
+        password: values.password,
+        role: values.role,
+        // RG-22, RG-27 : l'API refuse un compte sans ces deux accords.
+        acceptTerms: values.terms,
+        ageConfirmed: values.age,
+      }
+      await apiRequest('/auth/register', { method: 'POST', body })
       navigate('/connexion', {
         replace: true,
         state: { flash: 'Compte créé, vous pouvez vous connecter.', email: values.email },
