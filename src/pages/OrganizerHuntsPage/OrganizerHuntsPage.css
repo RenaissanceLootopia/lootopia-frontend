@@ -1,0 +1,180 @@
+/* E-08 Tableau de bord Organisateur. Tableau sur grand écran ; sous 64 rem, chaque chasse devient
+   un bloc empilé pour éviter tout défilement horizontal à 360 px (ENF-004). */
+
+/* La zone reçoit le focus par programme après « Réessayer », jamais au clavier. */
+.organizer-hunts__results:focus {
+  outline: none;
+}
+
+.hunt-table-container {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.hunt-table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hunt-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hunt-table tbody {
+  display: block;
+}
+
+.hunt-table tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+
+.hunt-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.hunt-table th,
+.hunt-table td {
+  display: block;
+  padding: 0;
+  text-align: left;
+  font-weight: var(--weight-regular);
+}
+
+.hunt-table tbody th {
+  flex-basis: 100%;
+}
+
+.hunt-table__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.hunt-table td:empty {
+  display: none;
+}
+
+.hunt-table__actions {
+  flex-basis: 100%;
+}
+
+.hunt-table__skeleton td {
+  flex-basis: 100%;
+}
+
+.hunt-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hunt-cell__title {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.hunt-cell__title:hover,
+.hunt-cell__title:active {
+  color: var(--color-text);
+}
+
+.hunt-cell__missing {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-warning);
+}
+
+.hunt-cell__missing svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (min-width: 64rem) {
+  .hunt-table {
+    display: table;
+  }
+
+  .hunt-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: table-header-group;
+  }
+
+  .hunt-table tbody {
+    display: table-row-group;
+  }
+
+  .hunt-table tr {
+    display: table-row;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .hunt-table th,
+  .hunt-table td,
+  .hunt-table td:empty {
+    display: table-cell;
+    padding: var(--space-3) var(--space-4);
+    vertical-align: middle;
+    border-bottom: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  .hunt-table tbody tr:last-child th,
+  .hunt-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .hunt-table thead th {
+    background: var(--color-surface-sunken);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+  }
+
+  .hunt-table th.hunt-table__number,
+  .hunt-table td.hunt-table__number {
+    text-align: right;
+  }
+
+  /* Sur grand écran, l'en-tête de colonne « Étapes » suffit. */
+  .hunt-table__unit {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hunt-table__date,
+  .hunt-table__actions {
+    white-space: nowrap;
+  }
+
+  .hunt-table__actions {
+    text-align: right;
+  }
+
+  .hunt-table__skeleton td .skeleton--field {
+    width: 7rem;
+    margin-left: auto;
+  }
+}

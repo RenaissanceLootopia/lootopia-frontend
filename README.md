@@ -48,7 +48,7 @@ src/
 ├── api/          client HTTP unique, session, traduction des erreurs, TanStack Query, types générés du contrat
 ├── auth/         contexte de session et gardes de route (connecté, rôle)
 ├── components/   un dossier par composant : Layout/, ErrorMessage/, composants de base (ui/<Nom>/) ; navigation.ts (liens par rôle)
-├── pages/        un fichier ou dossier par écran (E-01 à E-12), démonstration (demo/)
+├── pages/        un dossier par écran (`Nom/Nom.tsx`, `.css`, `.test.tsx`) (E-01 à E-12), démonstration (DemoPage/)
 ├── styles/       styles globaux, polices et variables de design générées
 ├── theme/        variables de design (TypeScript), choix du thème clair ou sombre
 ├── test/         configuration et utilitaires de test

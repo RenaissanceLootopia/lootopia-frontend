@@ -1,4 +1,4 @@
-import { Page, PageHeader } from '../components/ui'
+import { Page, PageHeader } from '../../components/ui'
 
 export function UnderConstructionPage({ title }: { title: string }) {
   return (
