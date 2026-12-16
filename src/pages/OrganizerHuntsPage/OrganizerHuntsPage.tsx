@@ -4,15 +4,15 @@ import Signpost from 'lucide-react/icons/signpost'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
 import { useRef } from 'react'
 import { Link } from 'react-router'
-import { ApiError, isNetworkError } from '../../api/errors'
+import { canRetry } from '../../api/errors'
 import {
   fetchOrganizerHunts,
   missingLabel,
   organizerHuntsQueryKey,
-  type OrganizerHuntStatus,
   type OrganizerHuntSummary,
 } from '../../api/organizerHunts'
 import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
+import { DATE_FORMAT, STATUS_PILLS } from '../../components/huntDisplay'
 import { huntEditorPath, NEW_HUNT_PATH } from '../../components/navigation'
 import {
   ButtonLink,
@@ -22,21 +22,8 @@ import {
   PageHeader,
   Skeleton,
   StatusPill,
-  type HuntStatus,
 } from '../../components/ui'
 import './OrganizerHuntsPage.css'
-
-const STATUS_PILLS: Record<OrganizerHuntStatus, HuntStatus> = {
-  BROUILLON: 'draft',
-  PUBLIEE: 'published',
-  CLOTUREE: 'closed',
-}
-
-const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-})
 
 /** Dernière action sur la chasse, selon son statut (maquette E-08). */
 function lastActivity(hunt: OrganizerHuntSummary): { label: string; date: string } {
@@ -51,11 +38,6 @@ function lastActivity(hunt: OrganizerHuntSummary): { label: string; date: string
 
 function stepUnit(count: number) {
   return count > 1 ? 'étapes' : 'étape'
-}
-
-/** Un 4xx ne changera pas en redemandant ; une coupure réseau ou une panne du serveur, peut-être. */
-function canRetry(error: unknown) {
-  return isNetworkError(error) || (error instanceof ApiError && (error.status ?? 0) >= 500)
 }
 
 function HuntRow({ hunt }: { hunt: OrganizerHuntSummary }) {

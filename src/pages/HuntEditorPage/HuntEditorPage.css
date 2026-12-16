@@ -1,0 +1,59 @@
+/* E-09 Création et édition d'une chasse. Champs sur deux colonnes à partir de 48 rem, une seule
+   colonne en dessous pour éviter tout défilement horizontal à 360 px (ENF-004). */
+
+.hunt-editor__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: calc(-1 * var(--space-3));
+}
+
+/* La zone reçoit le focus par programme après la création, jamais au clavier. */
+.hunt-editor__status:focus {
+  outline: none;
+}
+
+.hunt-editor__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .hunt-editor__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hunt-editor__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.hunt-editor__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hunt-editor__checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.hunt-editor__checklist svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-success);
+}
+
+@media (min-width: 64rem) {
+  .hunt-editor__aside {
+    position: sticky;
+    top: var(--space-5);
+  }
+}

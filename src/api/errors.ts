@@ -24,6 +24,11 @@ export function isNetworkError(error: unknown): boolean {
   return error instanceof ApiError && error.kind === 'network'
 }
 
+/** Un 4xx ne changera pas en redemandant ; une coupure réseau ou une panne du serveur, peut-être. */
+export function canRetry(error: unknown): boolean {
+  return isNetworkError(error) || (error instanceof ApiError && (error.status ?? 0) >= 500)
+}
+
 export const MESSAGES = {
   network: 'Connexion impossible, vérifiez votre réseau ou réessayez dans une minute',
   validation: 'Certains champs ne sont pas valides, corrigez-les puis réessayez.',

@@ -9,7 +9,26 @@ export type OrganizerHuntSummary = Schema<'OrganizerHuntSummary'>
 
 export type OrganizerHuntStatus = OrganizerHuntSummary['status']
 
+/**
+ * Chasse détaillée renvoyée par GET, POST et PUT /api/organizer/hunts. Le contrat déclare
+ * description, location, publishedAt et closedAt en chaîne, mais l'API renvoie null quand ils sont
+ * vides : les lire avec optionalText ou un test de présence.
+ */
+export type OrganizerHunt = Schema<'OrganizerHuntResponse'>
+
+/** Corps de création et de modification (RG-26) ; un champ facultatif absent vaut null. */
+export type HuntRequest = Schema<'HuntRequest'>
+
 export const organizerHuntsQueryKey = ['organizer', 'hunts'] as const
+
+export function organizerHuntQueryKey(huntId: string) {
+  return [...organizerHuntsQueryKey, huntId] as const
+}
+
+/** Texte facultatif de l'API, qui peut valoir null malgré le contrat. */
+export function optionalText(value: string | null | undefined): string {
+  return value ?? ''
+}
 
 /**
  * Chasses de l'Organisateur connecté, de la plus récemment modifiée à la plus ancienne.
@@ -17,6 +36,28 @@ export const organizerHuntsQueryKey = ['organizer', 'hunts'] as const
  */
 export function fetchOrganizerHunts(signal?: AbortSignal) {
   return apiRequest<OrganizerHuntSummary[]>('/organizer/hunts', { signal })
+}
+
+function huntPath(huntId: string) {
+  return `/organizer/hunts/${encodeURIComponent(huntId)}`
+}
+
+/** Une chasse de l'Organisateur connecté ; 403 si elle est à un autre (RG-04), 404 si elle n'existe pas. */
+export function fetchOrganizerHunt(huntId: string, signal?: AbortSignal) {
+  return apiRequest<OrganizerHunt>(huntPath(huntId), { signal })
+}
+
+/** EF-011 : crée la chasse en brouillon, sans étape. */
+export function createOrganizerHunt(body: HuntRequest) {
+  return apiRequest<OrganizerHunt>('/organizer/hunts', { method: 'POST', body })
+}
+
+/**
+ * EF-012 : remplace les informations de la chasse. 409 si le badge change sur une chasse publiée
+ * (RG-20), si sa description est vidée (RG-05) ou si la chasse est clôturée.
+ */
+export function updateOrganizerHunt(huntId: string, body: HuntRequest) {
+  return apiRequest<OrganizerHunt>(huntPath(huntId), { method: 'PUT', body })
 }
 
 const STEP_LABELS: Record<string, (position: number) => string> = {

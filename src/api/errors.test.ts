@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, getErrorMessage, getFieldErrors, MESSAGES } from './errors'
+import { ApiError, canRetry, getErrorMessage, getFieldErrors, MESSAGES } from './errors'
 
 const http = (status: number, problem: object = {}) =>
   new ApiError('http', status, { status, ...problem })
@@ -60,5 +60,15 @@ describe('getErrorMessage (DOC-02 §8)', () => {
       errors: [{ field: 'email', message: "L'e-mail est invalide" }],
     })
     expect(getFieldErrors(error)).toEqual({ email: "L'e-mail est invalide" })
+  })
+})
+
+describe('canRetry', () => {
+  it('propose de réessayer après une coupure réseau ou une panne du serveur, pas après un 4xx', () => {
+    expect(canRetry(new ApiError('network'))).toBe(true)
+    expect(canRetry(http(503))).toBe(true)
+    expect(canRetry(http(404))).toBe(false)
+    expect(canRetry(http(409))).toBe(false)
+    expect(canRetry(new Error('inattendue'))).toBe(false)
   })
 })

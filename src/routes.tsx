@@ -5,6 +5,7 @@ import { RequireRole } from './auth/RequireRole'
 import { Layout } from './components/Layout/Layout'
 import { Loading } from './components/ui'
 import { HomePage } from './pages/HomePage/HomePage'
+import { HuntEditorPage } from './pages/HuntEditorPage/HuntEditorPage'
 import { LoginPage } from './pages/LoginPage/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage'
 import { OrganizerHuntsPage } from './pages/OrganizerHuntsPage/OrganizerHuntsPage'
@@ -69,6 +70,9 @@ export const routes: RouteObject[] = [
             children: [
               { index: true, element: <Navigate to="chasses" replace /> },
               { path: 'chasses', element: <OrganizerHuntsPage /> },
+              // E-09 : création (NEW_HUNT_PATH) et édition (huntEditorPath) d'une chasse.
+              { path: 'chasses/nouvelle', element: <HuntEditorPage /> },
+              { path: 'chasses/:huntId', element: <HuntEditorPage /> },
             ],
           },
         ],
