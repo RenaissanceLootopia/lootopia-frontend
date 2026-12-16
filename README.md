@@ -94,6 +94,10 @@ Chaque test qui vérifie une exigence du cahier des charges la cite dans le titr
 
 `npm run tracabilite` affiche la matrice exigence, fichier, test. En CI, l'étape « Matrice de traçabilité » la met dans le résumé du job et dans l'artefact `tracabilite` (Markdown et JSON), et signale par une annotation chaque identifiant mal formé (`RG5`, `RG-5`, `EF-01`) sans faire échouer la CI. Le script `scripts/traceability.mjs` est le même dans les deux dépôts : une modification se fait dans les deux. La page Confluence « Traçabilité des exigences », qui regroupe les deux dépôts, se régénère depuis le backend (section « Matrice de traçabilité » de son README).
 
+## Contrôles communs aux deux dépôts
+
+Le contrôle des commits conventionnels (« Validation des commits et du titre ») et la publication des versions (« Publier la version ») ne sont pas écrits dans ce dépôt : ce sont les actions `conventions` et `release` du dépôt [lootopia-ci](https://github.com/RenaissanceLootopia/lootopia-ci), appelées depuis `.github/workflows/conventions.yml` et `ci.yml` dans une version figée par tag (ADR-012 du backend). Seul `.release/version.mjs`, qui met à jour le `package.json` et son verrou, est propre au frontend. Pour corriger un de ces contrôles, ouvrir une pull request dans lootopia-ci, puis passer au nouveau tag ici et dans le backend.
+
 ## Règles de fusion
 
 Le dépôt est public et ses branches `main` et `develop` sont protégées par des rulesets GitHub (ADR-011 du backend) : fusion uniquement par pull request, contrôles « verifications » et « Validation des commits et du titre » obligatoires et verts, ni force push ni suppression. Sur `main`, seule la clé de déploiement du dépôt peut pousser directement, pour le commit et le tag de version (secret `RELEASE_DEPLOY_KEY`, à utiliser dans le checkout du job de publication). N'ajoutez pas d'autre clé de déploiement. Après une livraison, `main` revient dans `develop` par une pull request, fusionnée par un commit de fusion.
