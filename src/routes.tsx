@@ -7,6 +7,7 @@ import { Loading } from './components/ui'
 import { HomePage } from './pages/HomePage/HomePage'
 import { LoginPage } from './pages/LoginPage/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage'
+import { OrganizerHuntsPage } from './pages/OrganizerHuntsPage/OrganizerHuntsPage'
 import { PrivacyPage } from './pages/PrivacyPage/PrivacyPage'
 import { RouteErrorPage } from './pages/RouteErrorPage/RouteErrorPage'
 import { SignUpPage } from './pages/SignUpPage/SignUpPage'
@@ -67,7 +68,7 @@ export const routes: RouteObject[] = [
             element: <RequireRole role="ORGANISATEUR" />,
             children: [
               { index: true, element: <Navigate to="chasses" replace /> },
-              { path: 'chasses', element: <UnderConstructionPage title="Mes chasses" /> },
+              { path: 'chasses', element: <OrganizerHuntsPage /> },
             ],
           },
         ],

@@ -11,6 +11,14 @@ export const HOME_PATHS: Record<Role, string> = {
   ORGANISATEUR: '/organisateur/chasses',
 }
 
+/** Création d'une chasse (E-09). */
+export const NEW_HUNT_PATH = '/organisateur/chasses/nouvelle'
+
+/** Édition d'une chasse (E-09), en lecture seule une fois clôturée. */
+export function huntEditorPath(huntId: string) {
+  return `/organisateur/chasses/${encodeURIComponent(huntId)}`
+}
+
 /** Navigation principale par rôle (maquettes, inventaire « En-tête du site »). */
 export const NAV_ITEMS: Record<Role, NavItem[]> = {
   JOUEUR: [
