@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, canRetry, getErrorMessage, getFieldErrors, MESSAGES } from './errors'
+import {
+  ApiError,
+  canRetry,
+  getErrorMessage,
+  getFieldErrors,
+  MESSAGES,
+  pickFieldErrors,
+} from './errors'
 
 const http = (status: number, problem: object = {}) =>
   new ApiError('http', status, { status, ...problem })
@@ -60,6 +67,20 @@ describe('getErrorMessage (DOC-02 §8)', () => {
       errors: [{ field: 'email', message: "L'e-mail est invalide" }],
     })
     expect(getFieldErrors(error)).toEqual({ email: "L'e-mail est invalide" })
+  })
+})
+
+describe('pickFieldErrors', () => {
+  it('ne garde que les champs nommés d’un 400 et ignore les autres erreurs', () => {
+    const error = http(400, {
+      type: '/errors/validation',
+      errors: [
+        { field: 'title', message: 'Trop long' },
+        { field: 'steps', message: 'Limite atteinte' },
+      ],
+    })
+    expect(pickFieldErrors(error, ['title', 'hint'])).toEqual({ title: 'Trop long' })
+    expect(pickFieldErrors(new ApiError('network'), ['title'])).toEqual({})
   })
 })
 

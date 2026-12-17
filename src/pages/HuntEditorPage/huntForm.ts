@@ -1,4 +1,4 @@
-import { getFieldErrors } from '../../api/errors'
+import { pickFieldErrors } from '../../api/errors'
 import { optionalText, type HuntRequest, type OrganizerHunt } from '../../api/organizerHunts'
 
 /** Saisie du formulaire E-09, champ par champ, telle que l'Organisateur la tape. */
@@ -77,12 +77,7 @@ export function toRequest(values: FormValues, hunt?: OrganizerHunt): HuntRequest
 
 /** Erreurs 400 de l'API rangées sous les champs du formulaire (même nom que dans HuntRequest). */
 export function mapApiFieldErrors(error: unknown): FieldErrors {
-  const fields = getFieldErrors(error)
-  const mapped: FieldErrors = {}
-  for (const name of FIELD_NAMES) {
-    if (fields[name]) mapped[name] = fields[name]
-  }
-  return mapped
+  return pickFieldErrors(error, FIELD_NAMES)
 }
 
 /**

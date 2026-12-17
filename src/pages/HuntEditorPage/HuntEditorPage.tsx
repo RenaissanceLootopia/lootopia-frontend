@@ -30,6 +30,7 @@ import {
 import { EditHunt } from './EditHunt'
 import { HuntActivity } from './HuntActivity'
 import { BeforePublishing, PublicationSlot } from './HuntAside'
+import { HuntSteps } from './HuntSteps'
 import {
   DESCRIPTION_REQUIRED_MESSAGE,
   MAX_LENGTHS,
@@ -51,9 +52,15 @@ interface LocationState {
   created?: boolean
 }
 
-/** Version de la chasse affichée : elle change à chaque enregistrement et à chaque changement de statut. */
+/**
+ * Version des informations affichées : elle change avec les informations et le statut, pas avec
+ * updatedAt, que chaque écriture d'étape modifie aussi. Sinon une étape ajoutée effacerait la saisie
+ * en cours dans le formulaire des informations.
+ */
 function huntVersion(hunt?: OrganizerHunt) {
-  return hunt ? `${hunt.updatedAt} ${hunt.status}` : ''
+  return hunt
+    ? JSON.stringify([hunt.title, hunt.description, hunt.location, hunt.badgeLabel, hunt.status])
+    : ''
 }
 
 /**
@@ -294,18 +301,13 @@ function HuntEditor({ hunt }: { hunt?: OrganizerHunt }) {
             )}
           </form>
         </Card>
-        {hunt && (
-          <Card as="section" aria-labelledby="hunt-steps-title">
-            <h2 id="hunt-steps-title">Étapes</h2>
-            <p className="text-muted">L'ajout des étapes sera bientôt disponible sur cette page.</p>
-          </Card>
-        )}
+        {hunt && <HuntSteps hunt={hunt} />}
       </TwoColumns>
     </Page>
   )
 }
 
-/** E-09 : création et édition des informations d'une chasse (EF-011, EF-012). */
+/** E-09 : création et édition d'une chasse, informations (EF-011, EF-012) et étapes (EF-013, EF-014). */
 export function HuntEditorPage() {
   const { huntId } = useParams()
   // La clé repart d'un formulaire neuf quand on passe d'une chasse à une autre.
