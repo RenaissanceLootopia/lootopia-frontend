@@ -29,7 +29,8 @@ import {
 } from '../../components/ui'
 import { EditHunt } from './EditHunt'
 import { HuntActivity } from './HuntActivity'
-import { BeforePublishing, PublicationSlot } from './HuntAside'
+import { BeforePublishing } from './HuntAside'
+import { HuntPublication } from './HuntPublication'
 import { HuntSteps } from './HuntSteps'
 import {
   DESCRIPTION_REQUIRED_MESSAGE,
@@ -44,6 +45,7 @@ import {
   type FormValues,
   type ValidationRules,
 } from './huntForm'
+import { DESCRIPTION_FIELD_ID } from './publication'
 import './HuntEditorPage.css'
 
 const DASHBOARD_PATH = HOME_PATHS.ORGANISATEUR
@@ -219,7 +221,7 @@ function HuntEditor({ hunt }: { hunt?: OrganizerHunt }) {
           )}
         </div>
       )}
-      <TwoColumns aside={creating ? <BeforePublishing /> : <PublicationSlot />}>
+      <TwoColumns aside={hunt ? <HuntPublication hunt={hunt} /> : <BeforePublishing />}>
         <Card as="section" aria-labelledby="hunt-info-title">
           <h2 id="hunt-info-title">Informations</h2>
           <form
@@ -242,6 +244,8 @@ function HuntEditor({ hunt }: { hunt?: OrganizerHunt }) {
               error={errors.title}
             />
             <TextAreaField
+              // Cible du lien « une description » de la zone Publication.
+              id={DESCRIPTION_FIELD_ID}
               className="hunt-editor__wide"
               label="Description"
               name="description"
@@ -292,7 +296,7 @@ function HuntEditor({ hunt }: { hunt?: OrganizerHunt }) {
                     </ButtonLink>
                   </>
                 ) : (
-                  // Secondaire : l'action principale de l'écran sera la publication.
+                  // Secondaire : l'action principale de l'écran est la publication.
                   <Button type="submit" variant="secondary" icon={Save} busy={busy}>
                     Enregistrer les informations
                   </Button>
@@ -307,7 +311,10 @@ function HuntEditor({ hunt }: { hunt?: OrganizerHunt }) {
   )
 }
 
-/** E-09 : création et édition d'une chasse, informations (EF-011, EF-012) et étapes (EF-013, EF-014). */
+/**
+ * E-09 : création et édition d'une chasse, informations (EF-011, EF-012), étapes (EF-013, EF-014)
+ * et publication (EF-016).
+ */
 export function HuntEditorPage() {
   const { huntId } = useParams()
   // La clé repart d'un formulaire neuf quand on passe d'une chasse à une autre.

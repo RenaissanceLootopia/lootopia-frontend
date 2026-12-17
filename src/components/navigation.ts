@@ -11,6 +11,11 @@ export const HOME_PATHS: Record<Role, string> = {
   ORGANISATEUR: '/organisateur/chasses',
 }
 
+/** État de navigation vers E-08 : titre de la chasse qui vient d'être publiée depuis E-09. */
+export interface DashboardState {
+  published?: string
+}
+
 /** Création d'une chasse (E-09). */
 export const NEW_HUNT_PATH = '/organisateur/chasses/nouvelle'
 

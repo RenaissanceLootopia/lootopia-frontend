@@ -1,8 +1,10 @@
 /* E-08 Tableau de bord Organisateur. Tableau sur grand écran ; sous 64 rem, chaque chasse devient
    un bloc empilé pour éviter tout défilement horizontal à 360 px (ENF-004). */
 
-/* La zone reçoit le focus par programme après « Réessayer », jamais au clavier. */
-.organizer-hunts__results:focus {
+/* Ces zones reçoivent le focus par programme (après « Réessayer » ou une publication), jamais au
+   clavier. */
+.organizer-hunts__results:focus,
+.organizer-hunts__notice:focus {
   outline: none;
 }
 

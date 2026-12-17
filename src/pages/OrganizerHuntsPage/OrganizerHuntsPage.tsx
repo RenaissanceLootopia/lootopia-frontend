@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import Plus from 'lucide-react/icons/plus'
 import Signpost from 'lucide-react/icons/signpost'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
-import { useRef } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { canRetry } from '../../api/errors'
 import {
   fetchOrganizerHunts,
@@ -13,17 +13,20 @@ import {
 } from '../../api/organizerHunts'
 import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
 import { DATE_FORMAT, STATUS_PILLS } from '../../components/huntDisplay'
-import { huntEditorPath, NEW_HUNT_PATH } from '../../components/navigation'
+import { huntEditorPath, NEW_HUNT_PATH, type DashboardState } from '../../components/navigation'
 import {
   ButtonLink,
   EmptyState,
   Loading,
+  Message,
   Page,
   PageHeader,
   Skeleton,
   StatusPill,
 } from '../../components/ui'
 import './OrganizerHuntsPage.css'
+
+const NBSP = '\u00a0'
 
 /** Dernière action sur la chasse, selon son statut (maquette E-08). */
 function lastActivity(hunt: OrganizerHuntSummary): { label: string; date: string } {
@@ -139,6 +142,22 @@ export function OrganizerHuntsPage() {
     queryFn: ({ signal }) => fetchOrganizerHunts(signal),
   })
   const resultsRef = useRef<HTMLDivElement>(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Titre de la chasse publiée depuis E-09. L'état de navigation n'est lu qu'à l'arrivée : il
+  // survivrait sinon à un rechargement.
+  const [published] = useState(() => (location.state as DashboardState | null)?.published)
+  const noticeRef = useRef<HTMLDivElement>(null)
+  const noticeHandled = useRef(false)
+
+  useEffect(() => {
+    if (!published || noticeHandled.current) return
+    noticeHandled.current = true
+    // Le bouton de confirmation a disparu avec l'éditeur : le focus va au message, qui est lu.
+    noticeRef.current?.focus()
+    // Effacé de l'historique pour que le message ne revienne pas au rechargement.
+    navigate(location.pathname, { replace: true, state: null })
+  }, [published, location.pathname, navigate])
 
   // Pendant un nouvel essai après une erreur, on montre le chargement plutôt que l'ancienne erreur.
   const loading = query.isPending || (query.isError && query.isFetching)
@@ -196,6 +215,13 @@ export function OrganizerHuntsPage() {
           )
         }
       />
+      {published && (
+        <div ref={noticeRef} className="organizer-hunts__notice" tabIndex={-1}>
+          <Message tone="success" title="Chasse publiée.">
+            {`«${NBSP}${published}${NBSP}» apparaît maintenant dans le catalogue.`}
+          </Message>
+        </div>
+      )}
       <div ref={resultsRef} className="organizer-hunts__results stack" tabIndex={-1}>
         {renderResults()}
       </div>
