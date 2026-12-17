@@ -92,9 +92,73 @@ Points d'attention
 - ce que le relecteur doit regarder de près, ou "Rien de particulier"
 ```
 
-Pas de section "Résumé" qui répète le titre, pas de liste de fichiers modifiés, pas d'emojis, pas de signature Claude.
+Pas de section "Résumé" qui répète le titre, pas de liste de fichiers modifiés, pas d'emojis, pas de signature Claude. La description ne parle pas des captures d'écran : elles arrivent dans un commentaire à part (étape 7), sauf si elles n'ont pas pu être faites.
 
-## 7. Documenter sur Confluence
+## 7. Joindre des captures de ce qui change à l'écran
+
+Le relecteur doit pouvoir vérifier le rendu sans récupérer la branche. Fais cette étape juste après l'ouverture de la PR, seulement si la story change quelque chose de visible : un écran, un état (vide, erreur, chargement, lecture seule...), un composant ou un message. Si rien ne change à l'écran (CI, outillage, documentation, logique sans effet visible), saute l'étape : pas de commentaire de captures, et la description de la PR n'en parle pas.
+
+### Lancer l'application avec le jeu de démonstration
+
+1. Backend : dans lootopia-backend, base Docker Compose démarrée, `./mvnw spring-boot:run -Dspring-boot.run.profiles=demo`. Les comptes `organisateur.demo@lootopia.example` et `joueur.demo@lootopia.example` et leurs mots de passe sont dans la section « Charger le jeu de démonstration » du README backend.
+2. Frontend : `npm run dev` sur la branche de la story (le site lit l'API dans `VITE_API_URL`, `http://localhost:8080/api` par défaut). Lance les deux en arrière-plan et arrête-les à la fin de l'étape.
+3. Dans Chrome (extension Claude in Chrome), ouvre un nouvel onglet sur `http://localhost:5173`, connecte-toi avec le compte de démonstration du rôle concerné et amène l'application dans chaque état touché par la story. Crée les données qui manquent par l'interface (par exemple une chasse en brouillon), jamais avec un compte ou une adresse réelle.
+
+### Capturer
+
+- Pour chaque écran ou état touché : une capture en largeur bureau et une à 360 px, en thème clair. Ajoute le thème sombre (même paire de largeurs) quand la story touche aux couleurs, au CSS ou à un composant de `src/components/ui`. Pour forcer un thème, mets `localStorage.setItem('lootopia.theme', 'dark')` (ou `'light'`) puis recharge la page.
+- Bureau : `computer` avec `action: "screenshot"` et `save_to_disk: true`. L'outil renvoie le chemin du fichier enregistré.
+- 360 px : `resize_window` ne réduit pas toujours le viewport (vérifie `window.innerWidth`). Si la largeur ne change pas, affiche la page dans un cadre de 360 px depuis un onglet du site, avec `javascript_tool` : remplace le contenu de `document.body` par une `iframe` de `360px` de large et environ `780px` de haut dont `src` est le chemin de l'écran (même origine, donc même session). Vérifie que `iframe.contentWindow.innerWidth` vaut 360, amène l'état voulu dans le cadre, puis capture la zone du cadre avec `computer`, `action: "zoom"`, `region: [0, 0, 360, 780]` et `save_to_disk: true`.
+- Avant de garder une image, regarde-la : ni secret, ni jeton, ni mot de passe, ni donnée personnelle réelle, seulement les comptes et données de démonstration. Pas d'outils de développement, de barre d'adresse avec un jeton, ni de formulaire de connexion rempli.
+- Nomme chaque fichier `<ecran>-<etat>-<largeur>[-sombre].<ext>`, en minuscules et sans accents, par exemple `e09-publication-bloquee-360.jpg`.
+
+### Héberger les images
+
+Les images vivent sur la branche orpheline `captures` du dépôt frontend, un dossier `pr-<n>/` par pull request. Elles n'entrent jamais dans `develop` ni `main` : ne les ajoute jamais à la branche de la story. Cette branche ne déclenche pas la CI et aucun ruleset ne la protège. On ne fait pas de ménage après la fusion : les images restent dans l'historique de `captures`.
+
+```bash
+dir=$(mktemp -d)/captures
+if git fetch origin captures 2>/dev/null; then
+  git worktree add --detach "$dir" origin/captures
+else
+  # première fois : branche sans aucun fichier ni historique commun
+  git worktree add --detach "$dir"
+  git -C "$dir" checkout --orphan captures-init
+  git -C "$dir" rm -rfq .
+fi
+mkdir -p "$dir/pr-<n>"
+cp <chemins renvoyés par save_to_disk> "$dir/pr-<n>/"   # puis renomme selon la convention
+git -C "$dir" add pr-<n>
+git -C "$dir" commit -m "docs(captures): captures de la PR frontend #<n> LOOT-xxx"
+git -C "$dir" push origin HEAD:refs/heads/captures
+sha=$(git -C "$dir" rev-parse HEAD)
+git worktree remove --force "$dir"
+git branch -D captures-init 2>/dev/null || true
+```
+
+L'adresse d'une image est `https://raw.githubusercontent.com/RenaissanceLootopia/lootopia-frontend/<sha>/pr-<n>/<fichier>`. Utilise le SHA du commit, pas le nom de la branche : l'adresse ne bouge plus, même si la branche avance. Vérifie qu'elle répond avant de publier : `curl -sI <adresse> | head -1` doit donner un code 200.
+
+### Publier le commentaire
+
+Publie un seul commentaire avec `gh pr comment <n> --repo RenaissanceLootopia/lootopia-frontend --body-file <fichier>`. Une ligne d'introduction, puis pour chaque image une légende courte (écran, état, largeur, thème s'il est sombre) suivie de l'image en Markdown. Par exemple :
+
+```
+Captures faites avec le jeu de démonstration.
+
+E-09 Éditeur, publication bloquée (bureau)
+![E-09 Éditeur, publication bloquée, bureau](https://raw.githubusercontent.com/RenaissanceLootopia/lootopia-frontend/<sha>/pr-<n>/e09-publication-bloquee-bureau.jpg)
+
+E-09 Éditeur, publication bloquée (360 px)
+![E-09 Éditeur, publication bloquée, 360 px](https://raw.githubusercontent.com/RenaissanceLootopia/lootopia-frontend/<sha>/pr-<n>/e09-publication-bloquee-360.jpg)
+```
+
+Même règles que le reste de la story : en français, sans emoji, sans tiret cadratin ni demi-cadratin, sans mention de Claude. Si la PR reçoit ensuite des commits qui changent l'écran, refais les captures concernées dans le même dossier et publie un nouveau commentaire.
+
+### Si les captures sont impossibles
+
+Backend qui ne démarre pas, navigateur non connecté, écran qui ne s'affiche pas : n'insiste pas et ne bloque pas la story. Dis-le au développeur avec la raison, puis ajoute une puce dans « Points d'attention » de la description (`gh pr edit <n> --body-file <fichier>`), par exemple « Pas de captures : le backend ne démarrait pas en local. À vérifier à la main sur l'écran E-09. ». Continue avec l'étape suivante.
+
+## 8. Documenter sur Confluence
 
 Fais cette étape juste après l'ouverture de la pull request, sans attendre sa fusion ni une demande du développeur. Tout ce que tu ajoutes ou modifies porte la mention « en revue, PR frontend #n » (ou « PR backend #n »), avec le lien. Le ménage du point 3 de l'étape 1 retire ces mentions une fois la PR fusionnée : personne n'a à revenir sur la page à la main.
 
@@ -108,8 +172,8 @@ Mets à jour Confluence seulement quand la story change quelque chose que l'équ
 
 N'y recopie pas le code. Écris comme pour un collègue, ou l'agent IA d'un collègue, qui arrive sur le projet sans autre contexte. Sans mention « en revue », un élément est considéré comme fusionné sur `develop`. Si rien n'est à documenter, ne crée rien.
 
-## 8. Clôturer
+## 9. Clôturer
 
 1. Ajoute un commentaire sur le ticket Jira avec le lien de la pull request et, si besoin, ce qui reste à faire.
 2. Passe le ticket au statut "Revue".
-3. Fais au développeur un résumé de trois ou quatre lignes : ce qui est fait, ce qui est testé, les pages Confluence touchées, ce que tu as remarqué hors périmètre.
+3. Fais au développeur un résumé de trois ou quatre lignes : ce qui est fait, ce qui est testé, les captures publiées (ou pourquoi il n'y en a pas), les pages Confluence touchées, ce que tu as remarqué hors périmètre.
