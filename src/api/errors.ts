@@ -106,3 +106,16 @@ export function getFieldErrors(error: unknown): Record<string, string> {
   }
   return fields
 }
+
+/** Messages d'un 400 pour les seuls champs nommés d'un formulaire ; les autres champs sont ignorés. */
+export function pickFieldErrors<Name extends string>(
+  error: unknown,
+  names: readonly Name[],
+): Partial<Record<Name, string>> {
+  const fields = getFieldErrors(error)
+  const picked: Partial<Record<Name, string>> = {}
+  for (const name of names) {
+    if (fields[name]) picked[name] = fields[name]
+  }
+  return picked
+}

@@ -38,7 +38,8 @@ export function fetchOrganizerHunts(signal?: AbortSignal) {
   return apiRequest<OrganizerHuntSummary[]>('/organizer/hunts', { signal })
 }
 
-function huntPath(huntId: string) {
+/** Chemin d'une chasse de l'Organisateur, repris par les routes de ses étapes. */
+export function huntPath(huntId: string) {
   return `/organizer/hunts/${encodeURIComponent(huntId)}`
 }
 
