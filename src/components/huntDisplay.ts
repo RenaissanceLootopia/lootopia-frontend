@@ -8,6 +8,11 @@ export const STATUS_PILLS: Record<OrganizerHuntStatus, HuntStatus> = {
   CLOTUREE: 'closed',
 }
 
+/** Unité après un nombre d'étapes : « 1 étape », « 5 étapes » (E-03, E-08). */
+export function stepUnit(count: number) {
+  return count > 1 ? 'étapes' : 'étape'
+}
+
 /** Date courte des maquettes, « 24 nov. 2026 ». */
 export const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',

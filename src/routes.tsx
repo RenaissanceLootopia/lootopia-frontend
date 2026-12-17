@@ -4,6 +4,7 @@ import { RequireAuth } from './auth/RequireAuth'
 import { RequireRole } from './auth/RequireRole'
 import { Layout } from './components/Layout/Layout'
 import { Loading } from './components/ui'
+import { CatalogPage } from './pages/CatalogPage/CatalogPage'
 import { HomePage } from './pages/HomePage/HomePage'
 import { HuntEditorPage } from './pages/HuntEditorPage/HuntEditorPage'
 import { LoginPage } from './pages/LoginPage/LoginPage'
@@ -57,9 +58,11 @@ export const routes: RouteObject[] = [
           {
             element: <RequireRole role="JOUEUR" />,
             children: [
+              { path: 'catalogue', element: <CatalogPage /> },
+              // E-04 (catalogHuntPath) : détail et Rejoindre au prochain sprint (EF-021, EF-022).
               {
-                path: 'catalogue',
-                element: <UnderConstructionPage title="Catalogue des chasses" />,
+                path: 'catalogue/:huntId',
+                element: <UnderConstructionPage title="Détail de la chasse" />,
               },
               { path: 'mon-espace', element: <UnderConstructionPage title="Mon espace" /> },
             ],

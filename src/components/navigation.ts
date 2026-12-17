@@ -16,6 +16,14 @@ export interface DashboardState {
   published?: string
 }
 
+/**
+ * Détail d'une chasse du catalogue (E-04). Sous /catalogue pour que l'onglet Catalogue reste
+ * actif ; la page est en construction jusqu'au détail et à Rejoindre (EF-021, EF-022).
+ */
+export function catalogHuntPath(huntId: string) {
+  return `${HOME_PATHS.JOUEUR}/${encodeURIComponent(huntId)}`
+}
+
 /** Création d'une chasse (E-09). */
 export const NEW_HUNT_PATH = '/organisateur/chasses/nouvelle'
 

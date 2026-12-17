@@ -12,7 +12,7 @@ import {
   type OrganizerHuntSummary,
 } from '../../api/organizerHunts'
 import { ErrorMessage } from '../../components/ErrorMessage/ErrorMessage'
-import { DATE_FORMAT, STATUS_PILLS } from '../../components/huntDisplay'
+import { DATE_FORMAT, STATUS_PILLS, stepUnit } from '../../components/huntDisplay'
 import { huntEditorPath, NEW_HUNT_PATH, type DashboardState } from '../../components/navigation'
 import {
   ButtonLink,
@@ -37,10 +37,6 @@ function lastActivity(hunt: OrganizerHuntSummary): { label: string; date: string
     return { label: 'Publiée le', date: hunt.publishedAt }
   }
   return { label: 'Modifiée le', date: hunt.updatedAt }
-}
-
-function stepUnit(count: number) {
-  return count > 1 ? 'étapes' : 'étape'
 }
 
 function HuntRow({ hunt }: { hunt: OrganizerHuntSummary }) {
