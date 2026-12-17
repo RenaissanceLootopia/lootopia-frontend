@@ -51,6 +51,15 @@
   color: var(--color-success);
 }
 
+.hunt-editor__checklist .hunt-editor__check--missing svg {
+  color: var(--color-error);
+}
+
+/* La zone reçoit le focus par programme après un refus de publication, jamais au clavier. */
+.hunt-editor__publication-feedback:focus {
+  outline: none;
+}
+
 @media (min-width: 64rem) {
   .hunt-editor__aside {
     position: sticky;

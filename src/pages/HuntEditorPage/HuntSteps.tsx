@@ -19,6 +19,7 @@ import { DeleteStepModal } from './DeleteStepModal'
 import { StepForm } from './StepForm'
 import { StepRow, type StepAction } from './StepRow'
 import { NewStep } from './NewStep'
+import { STEPS_TITLE_ID } from './publication'
 import { MAX_STEPS, isStepsLimitError } from './stepForm'
 import { usePendingFocus } from './usePendingFocus'
 import { useWriteLock } from './useWriteLock'
@@ -251,10 +252,10 @@ export function HuntSteps({ hunt }: { hunt: OrganizerHunt }) {
   }
 
   return (
-    <Card as="section" aria-labelledby="hunt-steps-title">
+    <Card as="section" aria-labelledby={STEPS_TITLE_ID}>
       <div ref={rootRef} className="hunt-steps">
         <div className="hunt-steps__header">
-          <h2 id="hunt-steps-title">Étapes</h2>
+          <h2 id={STEPS_TITLE_ID}>Étapes</h2>
           <span className="text-sm text-muted">
             {steps.length} sur {MAX_STEPS} au maximum
           </span>

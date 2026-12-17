@@ -1,3 +1,4 @@
+import { ApiError } from './errors'
 import { apiRequest } from './httpClient'
 import type { Schema } from './schema'
 
@@ -59,6 +60,32 @@ export function createOrganizerHunt(body: HuntRequest) {
  */
 export function updateOrganizerHunt(huntId: string, body: HuntRequest) {
   return apiRequest<OrganizerHunt>(huntPath(huntId), { method: 'PUT', body })
+}
+
+/**
+ * EF-016 (UC-05) : publie le brouillon et renvoie la chasse en PUBLIEE. 409 si elle est incomplète
+ * (RG-05, voir publicationMissing), déjà publiée ou clôturée.
+ */
+export function publishOrganizerHunt(huntId: string) {
+  return apiRequest<OrganizerHunt>(`${huntPath(huntId)}/publish`, { method: 'POST' })
+}
+
+function isMissingItem(value: unknown): value is MissingItem {
+  if (typeof value !== 'object' || value === null) return false
+  const { code, message } = value as Record<string, unknown>
+  return typeof code === 'string' && typeof message === 'string'
+}
+
+/**
+ * Manques d'un 409 de publication (RG-05), au format de OrganizerHunt.missing ; undefined pour une
+ * autre erreur ou un 409 sans liste (chasse déjà publiée ou clôturée). Le contrat déclare
+ * ProblemDetail.missing en liste de chaînes, mais l'API renvoie des objets MissingItem : seuls les
+ * éléments qui ont un code et un message sont gardés.
+ */
+export function publicationMissing(error: unknown): MissingItem[] | undefined {
+  if (!(error instanceof ApiError) || error.status !== 409) return undefined
+  const missing: unknown = error.problem?.missing
+  return Array.isArray(missing) ? missing.filter(isMissingItem) : undefined
 }
 
 const STEP_LABELS: Record<string, (position: number) => string> = {

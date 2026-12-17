@@ -21,13 +21,3 @@ export function BeforePublishing() {
     </Card>
   )
 }
-
-/** Emplacement de la publication, livrée par une autre story. */
-export function PublicationSlot() {
-  return (
-    <Card as="section" aria-labelledby="hunt-publication-title" className="hunt-editor__aside">
-      <h2 id="hunt-publication-title">Publication</h2>
-      <p className="text-muted">La publication sera bientôt disponible sur cette page.</p>
-    </Card>
-  )
-}
