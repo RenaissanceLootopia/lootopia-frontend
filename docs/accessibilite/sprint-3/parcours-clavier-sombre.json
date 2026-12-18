@@ -1,0 +1,43 @@
+{
+  "title": "Chasse au clavier 45087",
+  "log": [
+    "Connexion au clavier : organisateur.demo@lootopia.example -> /organisateur/chasses",
+    "E-08 -> E-09 création par « Créer une chasse » (Entrée)",
+    "Envoi du formulaire vide, focus ensuite sur : Titre (obligatoire)",
+    "   axe « e09-erreurs » : aucune violation",
+    "Brouillon créé au clavier : /organisateur/chasses/c8881b54-1992-4bf9-b0f8-3abae625a2f5, focus sur : (body)",
+    "Étape 1 ajoutée au clavier, focus ensuite sur : Ajouter une étape",
+    "Étape 2 ajoutée au clavier, focus ensuite sur : Ajouter une étape",
+    "   axe « e09-brouillon-complet » : aucune violation",
+    "Fenêtre de confirmation ouverte, focus sur : Annuler",
+    "   axe « e09-confirmation » : aucune violation",
+    "Focus piégé dans la fenêtre sur 4 tabulations : dans, dans, dans, dans",
+    "Échap ferme la fenêtre, focus rendu à : Publier",
+    "Publication confirmée, retour E-08, focus sur : Chasse publiée. « Chasse au clavier 45087 » apparaît maintenant dans l",
+    "   axe « e08-apres-publication » : aucune violation",
+    "Déconnexion au clavier -> /connexion",
+    "Connexion au clavier : joueur.demo@lootopia.example -> /catalogue",
+    "Carte de la nouvelle chasse atteinte au clavier : Chasse au clavier 45087",
+    "Entrée sur la carte -> /catalogue/c8881b54-1992-4bf9-b0f8-3abae625a2f5",
+    "Éléments focalisés sans indicateur de focus détecté : a « Chasse au clavier 45087 »"
+  ],
+  "axe": [
+    {
+      "name": "e09-erreurs",
+      "violations": []
+    },
+    {
+      "name": "e09-brouillon-complet",
+      "violations": []
+    },
+    {
+      "name": "e09-confirmation",
+      "violations": []
+    },
+    {
+      "name": "e08-apres-publication",
+      "violations": []
+    }
+  ],
+  "noFocusRing": ["a « Chasse au clavier 45087 »"]
+}
