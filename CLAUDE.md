@@ -16,8 +16,8 @@ Lire la page Confluence « État de l'application » (espace LOOT, page 2359298)
 
 - Cahier des charges : `02-cahier-des-charges.md` dans lootopia-backend, en local seulement (ignoré par git). Source de vérité pour les EF-xxx, RG-xx, ENF-xxx et CR-xx.
 - Décisions d'architecture : `docs/adr/` dans lootopia-backend (bientôt dans Confluence). À lire en priorité : ADR-002 (jetons), ADR-003 (format des erreurs), ADR-004 (stack frontend).
-- Backlog : Jira, projet LOOT sur jasonngueguim.atlassian.net (tableau 2). Les stories front ont le label `frontend` (et `design` pour le travail de design) et un titre qui commence par [Front]. Sprint en cours : « LOOT Sprint 3 » (16/12 au 29/12/2026, label `sprint-3`, LOOT-355 à LOOT-367). Les tickets LOOT-338 à LOOT-350 ont été supprimés : ne pas les chercher.
-- Documentation d'équipe : Confluence, espace LOOT. Pages de référence : « État de l'application » (2359298), « Routes de l'API » (2424834) pour le contrat des routes à appeler, « Modèle de données » (2424853), « Conventions » (589825), et une page par sprint, par exemple « Sprint 3 : création et publication de chasse » (2424872).
+- Backlog : Jira, projet LOOT sur jasonngueguim.atlassian.net (tableau 2). Les stories front ont le label `frontend` (et `design` pour le travail de design) et un titre qui commence par [Front]. Sprint en cours : « LOOT Sprint 4 » (18/12/2026 au 15/01/2027, label `sprint-4`, LOOT-388 à LOOT-410). Les tickets au titre `[Décision]` sont des Spikes à trancher en équipe avec leurs questions guidées ; une story front qui en dépend (par exemple l'étape chronométrée) attend la décision. Les tickets LOOT-338 à LOOT-350 ont été supprimés : ne pas les chercher.
+- Documentation d'équipe : Confluence, espace LOOT. Pages de référence : « État de l'application » (2359298), « Routes de l'API » (2424834) pour le contrat des routes à appeler, « Modèle de données » (2424853), « Conventions » (589825), et une page par sprint, par exemple « Sprint 4 : parcours Joueur, étape chronométrée et recette » (3473434).
 - Maquettes : `docs/maquettes` (README avec la liste des 71 états, les messages et l'inventaire des composants). Charte : `docs/charte-graphique.md` et `brand/`.
 
 ## Règles propres au front
@@ -42,5 +42,5 @@ Pour réaliser une story, utiliser le skill `/story LOOT-xxx` (`.claude/skills/s
 - Les commits et pull requests sont au nom du développeur, sans aucune mention de Claude (réglé dans `.claude/settings.json`).
 - Jamais de tiret cadratin ni demi-cadratin dans le code, les commits, les PR, Jira ou Confluence.
 - Aucun secret dans le dépôt.
-- Pour créer une story, utiliser `/jira-story`.
+- Pour créer une story, utiliser `/jira-story`. Les sprints se préparent avec le skill `/sprint` du dépôt backend.
 - Une story qui ajoute un écran, une route front ou un composant partagé met à jour la page Confluence « État de l'application ». La mise à jour se fait dès l'ouverture de la pull request, avec la mention « en revue, PR frontend #n » ; le skill `/story` retire ces mentions au début de la story suivante, une fois la PR fusionnée. Sans cette mention, un élément décrit dans Confluence est fusionné sur `develop`.
